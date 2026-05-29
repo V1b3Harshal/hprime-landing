@@ -1,0 +1,40 @@
+---
+const APP_URL = import.meta.env.PUBLIC_APP_URL || "https://app.hprime.xyz";
+const loginUrl = `${APP_URL}/login`;
+---
+
+<header
+    class="absolute top-0 left-0 right-0 z-50 w-full h-14 md:h-[72px] bg-background/90 md:bg-transparent pointer-events-none"
+>
+    {/* Gradient Overlay (Desktop only - Top to Bottom: Black to Transparent) */}
+    <div
+        class="absolute inset-0 hidden md:block pointer-events-none"
+        style="background: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 100%)"
+    ></div>
+
+    {/* Header Content */}
+    <div class="relative flex justify-between items-center w-full mx-auto px-[4vw] min-[1024px]:px-[6vw] min-[1920px]:px-[2vw] py-0 md:py-3 h-full pointer-events-auto">
+        <div class="transition-transform duration-700 hover:scale-102">
+            <a href="/" class="flex-shrink-0 flex items-center hover:opacity-90 transition-opacity">
+                <div class="relative w-28 h-8 md:w-52 md:h-14 flex items-center">
+                    <img
+                        src="/logo3.svg"
+                        alt="Hprime Logo"
+                        class="h-full w-auto object-contain brightness-200"
+                        loading="eager"
+                    />
+                </div>
+            </a>
+        </div>
+
+        {/* Auth Action */}
+        <div class="transition-opacity duration-700">
+            <a
+                href={loginUrl}
+                class="bg-[#e50914] hover:bg-[#c11119] text-white font-medium transition-colors flex items-center justify-center rounded-full shadow-md text-[14px] md:text-sm lg:text-base h-[32px] md:h-[40px] px-4 md:px-5 lg:h-[48px] lg:px-6"
+            >
+                Sign In
+            </a>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,51 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "Hprime - The Entire World of Cinema, All in One Place.", 
+  description = "Explore a borderless library of trending series and global blockbusters. Always free, always ad-free." 
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hprime.xyz/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/opengraph-image.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://hprime.xyz/" />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content="/opengraph-image.png" />
+    
+    <!-- Preload Fonts to optimize LCP and prevent layout shifts -->
+    <link rel="preload" href="/fonts/NetflixSans-Bold.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="/fonts/NetflixSans-Regular.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="/fonts/NetflixSans-Medium.otf" as="font" type="font/otf" crossorigin />
+  </head>
+  <body class="bg-black text-white antialiased overflow-x-hidden min-h-screen">
+    <slot />
+  </body>
+</html>
