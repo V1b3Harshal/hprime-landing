@@ -217,9 +217,9 @@ const features = [
 
 export const FeaturesSection = () => {
     return (
-        <section className="bg-black py-4 md:py-8 overflow-hidden">
+        <section className="bg-black py-8 md:py-12 overflow-hidden">
             <div className="w-full max-w-[1920px] mx-auto">
-                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-[#e5e5e5] px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw] mb-4 md:mb-6">
+                <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-6 font-sans px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw] select-none">
                     More Reasons to Join
                 </h2>
                 
@@ -227,23 +227,23 @@ export const FeaturesSection = () => {
                     {features.map((feature, index) => (
                         <div 
                             key={index} 
-                            className="relative group p-6 md:p-8 rounded-2xl bg-zinc-950/50 border border-white/5 hover:border-white/20 transition-all duration-500 overflow-hidden min-h-[220px] flex flex-col"
+                            className="relative group p-5 md:p-6 rounded-xl bg-zinc-950/40 border border-white/[0.04] hover:bg-zinc-900/30 hover:border-white/[0.1] transition-all duration-500 overflow-hidden min-h-[200px] flex flex-col"
                         >
-                            {/* Decorative soft glow on hover */}
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-3xl rounded-full -mr-16 -mt-16 group-hover:bg-white/10 transition-colors duration-500" />
+                            {/* Decorative soft red accent glow on hover */}
+                            <div className="absolute top-0 right-0 w-24 h-24 bg-[#E50914]/5 blur-2xl rounded-full -mr-12 -mt-12 group-hover:bg-[#E50914]/10 transition-colors duration-500 pointer-events-none" />
                             
                             <div className="relative z-10 flex flex-col h-full">
-                                <div className="mb-4 flex items-start justify-between">
-                                    <h3 className="text-xl md:text-2xl font-bold text-white leading-tight">
+                                <div className="mb-3 flex items-start justify-between">
+                                    <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
                                         {feature.title}
                                     </h3>
                                 </div>
-                                <p className="text-[#a0a0a0] text-sm md:text-base leading-relaxed mb-6 flex-grow">
+                                <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-4 flex-grow font-normal">
                                     {feature.description}
                                 </p>
                                 
                                 <div className="mt-auto flex justify-end">
-                                    <div className="transform transition-transform duration-500 group-hover:scale-110 drop-shadow-[0_0_15px_rgba(229,9,20,0.3)]">
+                                    <div className="transform transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_0_12px_rgba(229,9,20,0.2)]">
                                         {feature.icon}
                                     </div>
                                 </div>

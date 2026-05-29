@@ -1,0 +1,49 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SiteHeader from '@/components/site-header.astro';
+
+const currentYear = new Date().getFullYear();
+---
+
+<Layout title="DMCA Policy – Hprime" description="DMCA takedown policy for Hprime – cinema discovery platform.">
+  <main class="w-full min-h-screen bg-black text-white">
+    <SiteHeader />
+    <article class="max-w-3xl mx-auto px-6 py-32">
+      <h1 class="text-3xl font-black tracking-tight mb-2">DMCA Policy</h1>
+      <p class="text-white/40 text-xs uppercase tracking-widest mb-10">Last updated: {currentYear}</p>
+
+      <section class="legal-section">
+        <h2>Overview</h2>
+        <p>Hprime respects the intellectual property rights of others and complies with the Digital Millennium Copyright Act (DMCA). Hprime is a metadata and discovery platform — it does <strong>not</strong> host, stream, or distribute copyrighted audiovisual content.</p>
+
+        <h2>Filing a Takedown Notice</h2>
+        <p>If you believe any content on Hprime infringes your copyright, please send a written notice to our designated agent containing:</p>
+        <ul>
+          <li>Identification of the copyrighted work claimed to be infringed.</li>
+          <li>Identification of the material on Hprime that you claim is infringing, with sufficient detail for us to locate it.</li>
+          <li>Your contact information (name, address, telephone, email).</li>
+          <li>A statement that you have a good-faith belief that the disputed use is not authorised by the copyright owner, its agent, or the law.</li>
+          <li>A statement, made under penalty of perjury, that the information in the notice is accurate and that you are the copyright owner or authorised to act on their behalf.</li>
+          <li>Your physical or electronic signature.</li>
+        </ul>
+
+        <h2>DMCA Agent Contact</h2>
+        <p>Email: <a href="mailto:dmca@hprime.xyz">dmca@hprime.xyz</a></p>
+        <p>We will process valid notices promptly and take appropriate action, which may include removing or disabling access to the identified material.</p>
+
+        <h2>Counter-Notification</h2>
+        <p>If you believe material was removed in error, you may file a counter-notification. Counter-notifications must meet the requirements of 17 U.S.C. § 512(g)(3). Send counter-notifications to the same DMCA agent address above.</p>
+      </section>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .legal-section h2     { color: #fff; font-size: 1rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.4rem; }
+  .legal-section p      { color: rgba(255,255,255,0.52); line-height: 1.78; margin-bottom: 0.5rem; font-size: 0.875rem; }
+  .legal-section ul     { color: rgba(255,255,255,0.52); padding-left: 1.25rem; font-size: 0.875rem; line-height: 1.78; }
+  .legal-section ul li  { margin-bottom: 0.35rem; }
+  .legal-section strong { color: rgba(255,255,255,0.75); }
+  .legal-section a      { color: #E50914; text-decoration: none; }
+  .legal-section a:hover { text-decoration: underline; }
+</style>

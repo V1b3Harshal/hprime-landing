@@ -10,6 +10,8 @@ const {
   title = "Hprime - Community-Driven Cinema Discovery & Metadata", 
   description = "Hprime is a community-driven cinema discovery database and movie search index. Explore curated cinema metadata, trending lists, reviews, and cast details in a sleek, ad-free interface." 
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, "https://hprime.xyz").toString();
 ---
 
 <!DOCTYPE html>
@@ -25,17 +27,19 @@ const {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
+    <meta name="keywords" content="Hprime, Hprime TV, movie discovery, cinema metadata, movie database, streaming index, watch movies, trending movies, ad-free cinema, curated cinema lists" />
+    <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://hprime.xyz/" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/opengraph-image.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://hprime.xyz/" />
+    <meta property="twitter:url" content={canonicalUrl} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content="/opengraph-image.png" />

@@ -4,12 +4,13 @@ const loginUrl = `${APP_URL}/login`;
 ---
 
 <header
-    class="absolute top-0 left-0 right-0 z-50 w-full h-14 md:h-[72px] bg-background/90 md:bg-transparent pointer-events-none"
+    class="fixed top-0 left-0 right-0 z-[100] w-full h-14 md:h-[72px] bg-transparent pointer-events-none"
 >
-    {/* Gradient Overlay (Desktop only - Top to Bottom: Black to Transparent) */}
+
+    {/* Gradient mask: dark at top fading to transparent — no blur, no solid bar */}
     <div
-        class="absolute inset-0 hidden md:block pointer-events-none"
-        style="background: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 100%)"
+        class="absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(to bottom, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0) 100%);"
     ></div>
 
     {/* Header Content */}
@@ -31,9 +32,22 @@ const loginUrl = `${APP_URL}/login`;
         <div class="transition-opacity duration-700">
             <a
                 href={loginUrl}
-                class="bg-[#e50914] hover:bg-[#c11119] text-white font-medium transition-colors flex items-center justify-center rounded-full shadow-md text-[14px] md:text-sm lg:text-base h-[32px] md:h-[40px] px-4 md:px-5 lg:h-[48px] lg:px-6"
+                class="relative group flex items-center justify-center w-[36px] h-[36px] md:w-[44px] md:h-[44px] rounded-full bg-white text-black hover:bg-neutral-100 hover:scale-[1.05] transition-all duration-300 shadow-lg hover:shadow-white/5"
+                aria-label="Sign In"
             >
-                Sign In
+                <svg 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    stroke-width="2.5" 
+                    stroke-linecap="round" 
+                    stroke-linejoin="round" 
+                    class="w-[16px] h-[16px] md:w-[20px] md:h-[20px] transition-transform duration-300 group-hover:scale-110"
+                >
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
             </a>
         </div>
     </div>

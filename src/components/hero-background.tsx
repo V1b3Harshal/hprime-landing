@@ -136,9 +136,10 @@ export function HeroBackground({ posters }: { posters: string[] }) {
                 }}
             />
             {/* 4. Bottom Decorative Stage Curve (Netflix Red Curve Separator) */}
-            <div className="absolute inset-x-0 bottom-0 h-[80px] md:h-[100px] overflow-hidden z-30 pointer-events-none">
+            {/* On mobile: h-[50px] so curve stays at the very bottom edge and never crosses CTA */}
+            <div className="absolute inset-x-0 bottom-0 h-[50px] sm:h-[65px] md:h-[100px] overflow-hidden z-30 pointer-events-none">
                 <div
-                    className="absolute w-[150%] left-[-25%] top-0 h-full border-t-[3px] md:border-t-[4px] border-transparent bg-black"
+                    className="absolute w-[150%] left-[-25%] top-0 h-full border-t-[2px] sm:border-t-[3px] md:border-t-[4px] border-transparent bg-black"
                     style={{
                         borderTopLeftRadius: '50% 100%',
                         borderTopRightRadius: '50% 100%',
@@ -152,7 +153,7 @@ export function HeroBackground({ posters }: { posters: string[] }) {
                 >
                     {/* The glowing red/magenta line */}
                     <div
-                        className="absolute inset-x-0 top-[-3px] md:top-[-4px] bottom-0 z-[-1]"
+                        className="absolute inset-x-0 top-[-2px] sm:top-[-3px] md:top-[-4px] bottom-0 z-[-1]"
                         style={{
                             borderTopLeftRadius: '50% 100%',
                             borderTopRightRadius: '50% 100%',

@@ -87,16 +87,16 @@ export function FaqsSection() {
     const currentCategory = categories.find((cat) => cat.id === activeCategory);
 
     return (
-        <section className="relative w-full bg-black py-24 md:py-32 overflow-hidden">
+        <section className="relative w-full bg-black py-8 md:py-12 overflow-hidden">
             {/* Background Glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
             
             <div className="relative z-10 mx-auto max-w-[1920px] px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw]">
-                <div className="flex flex-col items-start gap-2 mb-12 md:mb-16">
-                    <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-[#e5e5e5]">
+                <div className="flex flex-col items-start gap-2 mb-10 md:mb-12">
+                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-sans select-none">
                         Common Questions
                     </h2>
-                    <p className="text-[#a0a0a0] text-sm md:text-base max-w-xl">
+                    <p className="text-neutral-400 text-sm md:text-base max-w-xl">
                         Everything you need to know about the Hprime experience.
                     </p>
                 </div>
@@ -129,7 +129,7 @@ export function FaqsSection() {
                     {/* FAQ Content */}
                     <div className="md:col-span-8 flex flex-col gap-6">
                         {currentCategory && (
-                            <div className="flex items-center gap-2 mb-2 text-red-500/80">
+                            <div className="hidden md:flex items-center gap-2 mb-2 text-red-500/80">
                                 <div className="p-1.5 rounded-lg bg-red-500/10">
                                     {currentCategory.icon}
                                 </div>

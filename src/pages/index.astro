@@ -9,6 +9,7 @@ import { FaqsSection } from '@/components/faqs-section';
 import SiteFooter from '@/components/site-footer.astro';
 import { fetchWithTimeout } from '@/lib/fetch-utils';
 import { Enter } from '@/components/ui/enter';
+import GradualBlur from '@/components/gradual-blur';
 
 const WORKER_URL = import.meta.env.PUBLIC_CONTENT_WORKER_URL || 
                    "https://content-proxy.v1b3-content.workers.dev";
@@ -72,32 +73,59 @@ const posters = await getHeroPosters();
     {/* Navigation */}
     <SiteHeader />
 
+    {/* Page-level blur overlays — fixed to viewport, blur content scrolling behind header/footer edge */}
+    {/* Top: sits at z-90 so it's below the header (z-100) but above all page content */}
+    <GradualBlur
+      client:load
+      target="page"
+      position="top"
+      height="5rem"
+      strength={3}
+      divCount={5}
+      exponential={true}
+      opacity={1}
+      curve="ease-out"
+      style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 90, pointerEvents: 'none' }}
+    />
+    {/* Bottom: blurs content near the bottom edge of the viewport */}
+    <GradualBlur
+      client:load
+      target="page"
+      position="bottom"
+      height="6rem"
+      strength={3}
+      divCount={5}
+      exponential={true}
+      opacity={1}
+      curve="ease-in-out"
+      style={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 50, pointerEvents: 'none' }}
+    />
     {/* Hero Section */}
-    <div class="relative flex flex-col items-center justify-center min-h-[90vh] md:min-h-screen">
+    <div class="relative flex flex-col items-center justify-center min-h-[52vh] md:min-h-[80vh]">
       {/* Animated Masonry Background with glowing vignettes */}
       <div class="absolute inset-0 pointer-events-none">
         <HeroBackground posters={posters} client:load />
       </div>
 
       {/* Brand Hero Content Container */}
-      <div class="relative z-40 w-full max-w-[978px] mx-auto px-4 sm:px-6 pt-32 pb-24 md:py-36 text-center flex flex-col items-center justify-center min-h-[60vh] md:min-h-[80vh]">
+      <div class="relative z-40 w-full max-w-[978px] mx-auto px-4 sm:px-6 pt-30 pb-30 md:pt-32 md:pb-20 text-center flex flex-col items-center justify-center min-h-[40vh] md:min-h-[60vh]">
         
         {/* Difference Blending Title (Netflix Authentic Design Pattern) */}
-        <div class="relative w-full z-50 pointer-events-none mix-blend-difference flex flex-col items-center justify-center will-change-[contents] mb-8">
+        <div class="relative w-full z-50 pointer-events-none mix-blend-difference flex flex-col items-center justify-center will-change-[contents] mb-6 sm:mb-8">
           <Enter duration={0.8} y={20} delay={0.2} client:load>
-            <h1 class="text-[1.85rem] sm:text-[3rem] md:text-[4rem] font-black text-white leading-[1.15] mb-4 sm:mb-6 tracking-tight max-w-[800px]">
+            <h1 class="text-[2.2rem] sm:text-[3.6rem] md:text-[4.6rem] font-black leading-[1.08] mb-4 sm:mb-6 tracking-[-0.04em] max-w-[850px] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">
               Your Portal to Cinema Discovery & Metadata.
             </h1>
           </Enter>
           <Enter duration={0.8} y={20} delay={0.3} client:load>
-            <p class="text-base sm:text-lg md:text-[1.5rem] font-medium text-white max-w-[700px] leading-relaxed">
-              Explore a community-driven database of trending series, global blockbusters, and curated metadata. Completely subscription-free and ad-free.
+            <p class="text-sm sm:text-lg md:text-[1.22rem] font-medium text-zinc-300 max-w-[680px] leading-relaxed tracking-wide drop-shadow-md">
+              Discover trending series, global blockbusters, and curated metadata. Completely ad-free and subscription-free.
             </p>
           </Enter>
         </div>
 
         {/* Signup Call to Action */}
-        <div class="relative z-[60] w-full mt-4">
+        <div class="relative z-[60] w-full mt-2">
           <HeroSignupForm client:load />
         </div>
       </div>
