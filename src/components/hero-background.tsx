@@ -2,9 +2,8 @@
 
 import React from "react"
 import { getTmdbImage } from "@/lib/image-utils"
-import { ImageTrail } from "@/components/ui/image-trail"
 
-export function HeroBackground({ posters, trailImages }: { posters: string[], trailImages?: string[] }) {
+export function HeroBackground({ posters }: { posters: string[] }) {
     if (!posters || posters.length === 0) return null
 
     // Responsive column count: 3 on mobile, 5 on tablet, 8 on desktop
@@ -249,19 +248,6 @@ export function HeroBackground({ posters, trailImages }: { posters: string[], tr
 
                 </div>
             </div>
-
-            {/* Dynamic Image Trail (Only visible on desktop/fine pointer devices) */}
-            {trailImages && trailImages.length > 0 && (
-                <div className="absolute inset-0 z-[25] pointer-events-none hidden lg:block">
-                    <ImageTrail
-                        images={trailImages}
-                        imageWidth={210}
-                        imageHeight={294}
-                        duration={1.6}
-                        threshold={50}
-                    />
-                </div>
-            )}
         </div>
     )
 }

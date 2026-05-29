@@ -28,12 +28,55 @@ interface TrendingSliderProps {
 
 export function TrendingSlider({ items }: TrendingSliderProps) {
     const swiperRef = useRef<SwiperType>(null)
+    const [sliderItems, setSliderItems] = useState<SliderItem[]>(items)
     const [isBeginning, setIsBeginning] = useState(true)
     const [isEnd, setIsEnd] = useState(false)
     const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
         setMounted(true)
+
+        // Background fetch fresh/live trending items on client mount
+        const fetchTrending = async () => {
+            try {
+                const workerUrl = import.meta.env.PUBLIC_CONTENT_WORKER_URL || "https://content-proxy.v1b3-content.workers.dev";
+                const res = await fetch(`${workerUrl}/trending/all/day?language=en-US`);
+                if (!res.ok) return;
+                const json = await res.json();
+
+                let results: any[] = [];
+                if (Array.isArray(json)) {
+                    results = json;
+                } else if (json?.results && Array.isArray(json.results)) {
+                    results = json.results;
+                } else if (json?.data && Array.isArray(json.data)) {
+                    results = json.data;
+                } else if (json?.data?.results && Array.isArray(json.data.results)) {
+                    results = json.data.results;
+                } else if (json?.items && Array.isArray(json.items)) {
+                    results = json.items;
+                }
+
+                if (results && results.length > 0) {
+                    const mapped = results.slice(0, 10).map((item: any) => ({
+                        id: String(item.id),
+                        media_type: String(item.type || item.media_type || item.mediaType || 'movie'),
+                        posterPath: item.posterPath || item.poster_path || undefined,
+                        poster_path: item.poster_path || item.posterPath || undefined,
+                        backdropPath: item.backdropPath || item.backdrop_path || undefined,
+                        backdrop_path: item.backdrop_path || item.backdropPath || undefined,
+                        title: item.title || item.name || undefined,
+                        name: item.name || item.title || undefined,
+                        ...item
+                    }));
+                    setSliderItems(mapped);
+                }
+            } catch (e) {
+                console.error("[TrendingSlider] Background live fetch failed", e);
+            }
+        };
+
+        fetchTrending();
     }, [])
 
     const maskStyle = useMemo(() => {
@@ -101,49 +144,45 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                     0: {
                         slidesPerView: 3.2,
                         spaceBetween: 8,
-                        slidesPerGroup: 1,
-                        slidesOffsetBefore: 20
+                        slidesPerGroup: 1
                     },
                     480: {
                         slidesPerView: 3.8,
                         spaceBetween: 12,
-                        slidesPerGroup: 1,
-                        slidesOffsetBefore: 24
+                        slidesPerGroup: 1
                     },
                     768: {
                         slidesPerView: 4.2,
                         spaceBetween: 24,
-                        slidesPerGroup: 1,
-                        slidesOffsetBefore: 32
+                        slidesPerGroup: 1
                     },
                     1024: {
                         slidesPerView: 5.2,
                         spaceBetween: 32,
-                        slidesPerGroup: 1,
-                        slidesOffsetBefore: 40
+                        slidesPerGroup: 1
                     },
                     1440: {
                         slidesPerView: 5.5,
                         spaceBetween: 32,
-                        slidesPerGroup: 1,
-                        slidesOffsetBefore: 50
+                        slidesPerGroup: 1
                     },
                     1920: {
                         slidesPerView: 6.5,
                         spaceBetween: 32,
-                        slidesPerGroup: 1,
-                        slidesOffsetBefore: 60
+                        slidesPerGroup: 1
                     }
                 }}
                 className="w-full !overflow-visible !py-2 [transform:translateZ(0)]"
                 wrapperClass="swiper-wrapper [transform:translateZ(0)] will-change-transform"
                 style={maskStyle}
             >
-                {items.map((item, index) => {
+                {sliderItems.map((item, index) => {
                     const isMovie = item.media_type === 'movie' || !item.media_type
                     const route = isMovie ? 'movie' : 'tv'
                     const imgPath = item.posterPath || item.poster_path
                     const title = item.title || item.name
+                    const displayRank = index + 1
+                    const isDoubleDigit = displayRank >= 10
 
                     return (
                         <SwiperSlide
@@ -160,7 +199,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                                         <img
                                             src={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
                                             alt={title || ''}
-                                            className="object-cover w-full h-full absolute inset-0"
+                                            className="object-cover w-full h-full absolute inset-0 text-transparent select-none pointer-events-none"
                                             loading={index < 4 ? "eager" : "lazy"}
                                         />
                                     </Enter>
@@ -168,9 +207,16 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                                 </div>
 
                                 {/* The Number (In Front) */}
-                                <div className="absolute left-[-10%] md:left-[-8%] bottom-[8%] md:bottom-[12%] z-10 pointer-events-none select-none">
-                                    <span className="top-10-number transition-all group-hover:text-black">
-                                        {index + 1}
+                                <div className={cn(
+                                    "absolute bottom-[8%] md:bottom-[12%] z-10 pointer-events-none select-none",
+                                    displayRank === 1
+                                        ? "left-[-2%] md:left-[2%]"
+                                        : isDoubleDigit 
+                                            ? "left-[-22%] md:left-[-18%]" 
+                                            : "left-[-12%] md:left-[-10%]"
+                                )}>
+                                    <span className="top-10-number">
+                                        {displayRank}
                                     </span>
                                 </div>
                             </a>

@@ -14,7 +14,6 @@ import {
     TvIcon, 
     HelpCircleIcon 
 } from "lucide-react";
-import { Enter } from "@/components/ui/enter";
 
 const categories = [
     {
@@ -94,77 +93,69 @@ export function FaqsSection() {
             
             <div className="relative z-10 mx-auto max-w-[1920px] px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw]">
                 <div className="flex flex-col items-start gap-2 mb-12 md:mb-16">
-                    <Enter duration={0.4} y={10} blurAmount={10} start="top 95%">
-                        <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-[#e5e5e5]">
-                            Common Questions
-                        </h2>
-                    </Enter>
-                    <Enter duration={0.4} y={10} delay={0.05} blurAmount={10} start="top 95%">
-                        <p className="text-[#a0a0a0] text-sm md:text-base max-w-xl">
-                            Everything you need to know about the Hprime experience.
-                        </p>
-                    </Enter>
+                    <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-[#e5e5e5]">
+                        Common Questions
+                    </h2>
+                    <p className="text-[#a0a0a0] text-sm md:text-base max-w-xl">
+                        Everything you need to know about the Hprime experience.
+                    </p>
                 </div>
 
                 <div className="relative grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
                     {/* Category Selector */}
                     <div className="md:col-span-4 flex flex-col gap-2">
                         <div className="flex md:flex-col overflow-x-auto md:overflow-visible pb-4 md:pb-0 gap-2 scrollbar-hide">
-                            {categories.map((cat, idx) => (
-                                <Enter key={cat.id} duration={0.3} y={5} delay={idx * 0.02} start="top 95%" blurAmount={5}>
-                                    <Button
-                                        onClick={() => setActiveCategory(cat.id)}
-                                        className={`
-                                            w-full justify-start gap-3 h-12 rounded-xl transition-all duration-300
-                                            ${activeCategory === cat.id 
-                                                ? "bg-white/10 text-white shadow-[0_0_20px_rgba(255,255,255,0.05)]" 
-                                                : "text-neutral-500 hover:text-white hover:bg-white/5"}
-                                        `}
-                                        variant="ghost"
-                                    >
-                                        <div className={activeCategory === cat.id ? "text-red-500" : "text-neutral-500"}>
-                                            {cat.icon}
-                                        </div>
-                                        <span className="font-medium tracking-wide">{cat.label}</span>
-                                    </Button>
-                                </Enter>
+                            {categories.map((cat) => (
+                                <Button
+                                    key={cat.id}
+                                    onClick={() => setActiveCategory(cat.id)}
+                                    className={`
+                                        w-full justify-start gap-3 h-12 rounded-xl transition-all duration-300
+                                        ${activeCategory === cat.id 
+                                            ? "bg-white/10 text-white shadow-[0_0_20px_rgba(255,255,255,0.05)]" 
+                                            : "text-neutral-500 hover:text-white hover:bg-white/5"}
+                                    `}
+                                    variant="ghost"
+                                >
+                                    <div className={activeCategory === cat.id ? "text-red-500" : "text-neutral-500"}>
+                                        {cat.icon}
+                                    </div>
+                                    <span className="font-medium tracking-wide">{cat.label}</span>
+                                </Button>
                             ))}
                         </div>
                     </div>
 
                     {/* FAQ Content */}
                     <div className="md:col-span-8 flex flex-col gap-6">
-                        <Enter duration={0.4} y={5} delay={0.1} start="top 95%" blurAmount={5}>
-                            {currentCategory && (
-                                <div className="flex items-center gap-2 mb-2 text-red-500/80">
-                                    <div className="p-1.5 rounded-lg bg-red-500/10">
-                                        {currentCategory.icon}
-                                    </div>
-                                    <span className="font-bold text-xs uppercase tracking-[0.2em]">
-                                        {currentCategory.label}
-                                    </span>
+                        {currentCategory && (
+                            <div className="flex items-center gap-2 mb-2 text-red-500/80">
+                                <div className="p-1.5 rounded-lg bg-red-500/10">
+                                    {currentCategory.icon}
                                 </div>
-                            )}
-                        </Enter>
+                                <span className="font-bold text-xs uppercase tracking-[0.2em]">
+                                    {currentCategory.label}
+                                </span>
+                            </div>
+                        )}
 
                         <Accordion className="space-y-4" collapsible type="single">
-                            {filtered.map((item, idx) => (
-                                <Enter key={item.id} duration={0.4} y={10} delay={0.1 + idx * 0.03} start="top 95%" blurAmount={10}>
-                                    <AccordionItem
-                                        className="border-none bg-neutral-900/40 hover:bg-neutral-900/60 rounded-2xl overflow-hidden transition-all duration-300 group"
-                                        value={item.id.toString()}
-                                    >
-                                        <AccordionTrigger className="px-6 py-5 text-left text-neutral-200 hover:text-white hover:no-underline transition-colors">
-                                            <span className="text-base md:text-lg font-semibold tracking-tight leading-relaxed">
-                                                {item.title}
-                                            </span>
-                                        </AccordionTrigger>
+                            {filtered.map((item) => (
+                                <AccordionItem
+                                    key={item.id}
+                                    className="border-none bg-neutral-900/40 hover:bg-neutral-900/60 rounded-2xl overflow-hidden transition-all duration-300 group"
+                                    value={item.id.toString()}
+                                >
+                                    <AccordionTrigger className="px-6 py-5 text-left text-neutral-200 hover:text-white hover:no-underline transition-colors">
+                                        <span className="text-base md:text-lg font-semibold tracking-tight leading-relaxed">
+                                            {item.title}
+                                        </span>
+                                    </AccordionTrigger>
 
-                                        <AccordionContent className="px-6 pb-6 text-neutral-400 leading-relaxed text-sm md:text-base selection:bg-red-500/30">
-                                            {item.content}
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                </Enter>
+                                    <AccordionContent className="px-6 pb-6 text-neutral-400 leading-relaxed text-sm md:text-base selection:bg-red-500/30">
+                                        {item.content}
+                                    </AccordionContent>
+                                </AccordionItem>
                             ))}
                         </Accordion>
                     </div>

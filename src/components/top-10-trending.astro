@@ -1,58 +1,30 @@
 ---
 import { TrendingSlider } from "./trending-slider";
-import { fetchWithTimeout } from "@/lib/fetch-utils";
 
-const WORKER_URL = import.meta.env.PUBLIC_CONTENT_WORKER_URL || 
-                   import.meta.env.NEXT_PUBLIC_CONTENT_WORKER_URL || 
-                   process.env.NEXT_PUBLIC_CONTENT_WORKER_URL || 
-                   "https://content-proxy.v1b3-content.workers.dev";
-
-async function getTrendingDay() {
-    try {
-        const res = await fetchWithTimeout(`${WORKER_URL}/trending/all/day?language=en-US`);
-        const json = await res.json();
-
-        // Defensive array extraction
-        let results: any[] = [];
-        if (Array.isArray(json)) {
-            results = json;
-        } else if (json?.results && Array.isArray(json.results)) {
-            results = json.results;
-        } else if (json?.data && Array.isArray(json.data)) {
-            results = json.data;
-        } else if (json?.data?.results && Array.isArray(json.data.results)) {
-            results = json.data.results;
-        } else if (json?.items && Array.isArray(json.items)) {
-            results = json.items;
-        }
-
-        return results.slice(0, 10).map((item: any) => ({
-            id: String(item.id),
-            media_type: String(item.type || item.media_type || item.mediaType || 'movie'),
-            posterPath: item.posterPath || item.poster_path || undefined,
-            poster_path: item.poster_path || item.posterPath || undefined,
-            backdropPath: item.backdropPath || item.backdrop_path || undefined,
-            backdrop_path: item.backdrop_path || item.backdropPath || undefined,
-            title: item.title || item.name || undefined,
-            name: item.name || item.title || undefined,
-            ...item
-        }));
-    } catch (e) {
-        console.error("[Astro SSR] Failed to fetch top 10 trending", e);
-        return [];
-    }
-}
-
-const items = await getTrendingDay();
+const fallbackItems = [
+    { id: "939243", media_type: "movie", poster_path: "/b04wUQo9U9T3mFqF6t2wYvGfR4w.jpg", title: "Sonic the Hedgehog 3" },
+    { id: "1022789", media_type: "movie", poster_path: "/vpnVM9B6NMmQjWe6aoaaOKoNrzg.jpg", title: "Inside Out 2" },
+    { id: "533535", media_type: "movie", poster_path: "/8cdWjvG4hUg2ypBMfgIKhPGqH2J.jpg", title: "Deadpool & Wolverine" },
+    { id: "912649", media_type: "movie", poster_path: "/9cqN025wZg6S6qFO21P15y6AFn5.jpg", title: "Venom: The Last Dance" },
+    { id: "693134", media_type: "movie", poster_path: "/rU6sHcvvtyIIlD64789v.jpg", title: "Dune: Part Two" },
+    { id: "762441", media_type: "movie", poster_path: "/x0o74sP6M2g7S043p4pS19UqJ.jpg", title: "A Quiet Place: Day One" },
+    { id: "653346", media_type: "movie", poster_path: "/z1p3443zVwR1E9646bS14WnU.jpg", title: "Kingdom of the Planet of the Apes" },
+    { id: "519182", media_type: "movie", poster_path: "/w27843zVwR1E9646bS14WnU.jpg", title: "Despicable Me 4" },
+    { id: "823464", media_type: "movie", poster_path: "/gi2yt8tSsnkIU.jpg", title: "Godzilla x Kong: The New Empire" },
+    { id: "15037", media_type: "tv", poster_path: "/1XS18u4mJzV.jpg", title: "The Boys" }
+].map(item => ({
+    ...item,
+    posterPath: item.poster_path,
+    backdropPath: item.poster_path,
+    name: item.title
+}));
 ---
 
-{items && items.length > 0 && (
-    <section className="w-full relative z-40 bg-transparent pt-4 pb-8 md:pt-8 md:pb-12 overflow-hidden">
-        <div className="w-full max-w-[1920px] mx-auto">
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-[#e5e5e5] px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw] mb-4 md:mb-6">
-                Trending Now
-            </h2>
-            <TrendingSlider items={items} client:visible />
-        </div>
-    </section>
-)}
+<section class="w-full relative z-40 bg-transparent pt-4 pb-8 md:pt-8 md:pb-12 overflow-hidden">
+    <div class="w-full max-w-[1920px] mx-auto">
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-6 font-sans px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw] select-none">
+            Trending Now
+        </h2>
+        <TrendingSlider items={fallbackItems} client:load />
+    </div>
+</section>
