@@ -7,9 +7,11 @@ export function HeroSignupForm() {
         const formData = new FormData(e.currentTarget)
         const email = formData.get("email") as string
 
+        const APP_URL = import.meta.env.PUBLIC_APP_URL || "https://app.hprime.xyz"
+
         if (email) {
             // Redirect to Next.js app signup on app.hprime.xyz subdomain with query param
-            window.location.href = `https://app.hprime.xyz/signup?email=${encodeURIComponent(email)}`
+            window.location.href = `${APP_URL}/signup?email=${encodeURIComponent(email)}`
         }
     }
 
@@ -17,7 +19,7 @@ export function HeroSignupForm() {
         <div className="flex flex-col items-center w-full px-4 sm:px-0">
             <div className="w-full text-center animate-in fade-in slide-in-from-bottom-2 duration-700">
                 <h3 className="text-sm sm:text-lg md:text-[1.3rem] font-normal text-white mb-4 sm:mb-6 drop-shadow-lg font-sans text-center max-w-[800px] mx-auto leading-relaxed">
-                    Ready to watch? Enter your email to create a free account.
+                    Ready to explore? Enter your email to create a free account.
                 </h3>
             </div>
             <form onSubmit={handleSubmit} className="w-full max-w-[600px] flex flex-col sm:flex-row gap-3 sm:gap-2 items-center justify-center mt-2 group">

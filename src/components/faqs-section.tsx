@@ -29,8 +29,8 @@ const categories = [
     },
     {
         icon: <ZapIcon className="size-4" />,
-        id: "streaming",
-        label: "Streaming",
+        id: "discovery",
+        label: "Discovery",
     },
     {
         icon: <HelpCircleIcon className="size-4" />,
@@ -44,37 +44,37 @@ const faqs = [
         id: 1,
         category: "general",
         title: "Is Hprime really free?",
-        content: "Yes, Hprime is a community-driven project dedicated to providing zero-cost, ad-free access to cinema metadata and streaming portals. No credit card or subscription is ever required.",
+        content: "Yes, Hprime is a community-driven project dedicated to providing zero-cost, ad-free access to cinema metadata, trending lists, and discovery tools. No credit card or subscription is ever required.",
     },
     {
         id: 2,
         category: "general",
         title: "How is it different from Netflix or Prime?",
-        content: "Unlike traditional services, Hprime is a borderless portal that aggregates information and high-quality streaming sources from across the web. We don't host content; we provide the smartest way to find and watch it in one place.",
+        content: "Unlike traditional subscription apps, Hprime focuses entirely on global cinema discovery, reviews, and high-fidelity movie/show metadata. It serves as a unified, sleek search index and smart recommendation portal without paywalls or ads.",
     },
     {
         id: 3,
-        category: "streaming",
+        category: "discovery",
         title: "What devices does it support?",
         content: "Hprime works beautifully on any modern web browser (Chrome, Firefox, Safari, Edge) across PC, Tablets, and Mobile phones. Our platform is optimized for a fast, responsive experience on every screen size.",
     },
     {
         id: 4,
-        category: "streaming",
+        category: "discovery",
         title: "Are there any advertisements?",
-        content: "No. We believe in a pure cinematic experience. Hprime will always remain ad-free and tracking-lite to ensure your viewing journey is fast and uninterrupted.",
+        content: "No. We believe in a pure cinematic experience. Hprime will always remain ad-free and tracking-lite to ensure your discovery and exploration journey is fast and uninterrupted.",
     },
     {
         id: 7,
         category: "support",
-        title: "How do I report a broken link?",
-        content: "If you encounter a source that isn't working, you can use the 'Global Feedback' button (the floating badge) to report it. Our system automatically logs the error, and we verify sources regularly.",
+        title: "How do I report incorrect or missing metadata?",
+        content: "If you spot incorrect metadata, missing cast details, or an issue with information, you can use the 'Global Feedback' button (the floating badge) to report it. Our community moderators verify and update metadata regularly.",
     },
     {
         id: 8,
         category: "support",
-        title: "Can I request a movie or show?",
-        content: "We are constantly expanding our library. While we don't have a direct request form yet, our smart engine prioritizes trending global content to ensure you always have something new to watch.",
+        title: "Can I request a movie or show to be indexed?",
+        content: "We are constantly expanding our index. While we don't have a direct request form yet, our smart engine dynamically prioritizes trending global content to ensure you always have access to the latest titles.",
     },
 ];
 

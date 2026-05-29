@@ -3,7 +3,7 @@ import React from "react";
 const features = [
   {
     title: "Everything in One Place",
-    description: "Navigate a high-performance interface that brings together all your favorite streaming services in one centralized, premium hub.",
+    description: "Navigate a high-performance interface that indexes curated cinema metadata, reviews, cast bios, and ratings in one centralized, premium hub.",
     icon: (
       <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-12 h-12 md:w-16 md:h-16">
         <g id="television-core-small">
@@ -49,7 +49,7 @@ const features = [
   },
   {
     title: "Subscription-Free & Ad-Free",
-    description: "Enjoy absolutely zero recurring fees, hidden costs, or invasive advertisements across our entire global library.",
+    description: "Enjoy absolutely zero recurring fees, hidden costs, or invasive advertisements across our entire global cinema directory.",
     icon: (
       <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-12 h-12 md:w-16 md:h-16">
         <g id="download-core-small">
@@ -95,8 +95,8 @@ const features = [
     ),
   },
   {
-    title: "Global Multi-Language Library",
-    description: "Explore a borderless catalog of international cinema and TV, featuring extensive subtitle support for every region.",
+    title: "Global Cinema Index",
+    description: "Explore a borderless catalog of international movies and TV shows, complete with localized metadata, cast lists, and trailers.",
     icon: (
       <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-12 h-12 md:w-16 md:h-16">
         <g id="telescope-core-small">
@@ -152,8 +152,8 @@ const features = [
     ),
   },
   {
-    title: "Watch Anywhere, Anytime",
-    description: "Stream high-bitrate 4K content seamlessly on any device, with optimized performance for mobile, tablet, and TV.",
+    title: "Access Anywhere, Anytime",
+    description: "Browse and discover titles seamlessly on any device, with optimized performance for mobile, tablet, and desktop.",
     icon: (
       <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-12 h-12 md:w-16 md:h-16">
         <g id="profiles-core-small">

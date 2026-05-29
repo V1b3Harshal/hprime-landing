@@ -7,8 +7,8 @@ interface Props {
 }
 
 const { 
-  title = "Hprime - The Entire World of Cinema, All in One Place.", 
-  description = "Explore a borderless library of trending series and global blockbusters. Always free, always ad-free." 
+  title = "Hprime - Community-Driven Cinema Discovery & Metadata", 
+  description = "Hprime is a community-driven cinema discovery database and movie search index. Explore curated cinema metadata, trending lists, reviews, and cast details in a sleek, ad-free interface." 
 } = Astro.props;
 ---
 
@@ -45,7 +45,7 @@ const {
     <link rel="preload" href="/fonts/NetflixSans-Regular.otf" as="font" type="font/otf" crossorigin />
     <link rel="preload" href="/fonts/NetflixSans-Medium.otf" as="font" type="font/otf" crossorigin />
   </head>
-  <body class="bg-black text-white antialiased overflow-x-hidden min-h-screen">
+  <body class="bg-black text-white antialiased overflow-x-hidden min-h-screen font-sans">
     <slot />
   </body>
 </html>
