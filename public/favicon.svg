@@ -1,58 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <!-- Vibrant, rich, premium cinematic gradients -->
-    <linearGradient id="neon-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF3E47" />
-      <stop offset="50%" stop-color="#FF007F" />
-      <stop offset="100%" stop-color="#7A0016" />
-    </linearGradient>
-    <linearGradient id="glass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.15" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
-    </linearGradient>
-    <linearGradient id="play-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#FF8A90" />
-    </linearGradient>
-    
-    <!-- Multi-stage drop shadow for neon glass glow -->
-    <filter id="cinematic-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#FF007F" flood-opacity="0.4" />
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#FF3E47" flood-opacity="0.3" />
+    <!-- Ultra-soft, highly diffused cinematic shadow filter to avoid any hard edges -->
+    <filter id="soft-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.45 0"/>
     </filter>
+
+    <!-- Faint atmospheric ambient glow behind the emblem for premium tab depth -->
+    <filter id="glow-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="40" />
+    </filter>
+
+    <!-- Clip Paths for clean shadow overlays without bleeding outside shapes -->
+    <clipPath id="left-pillar-clip">
+      <path d="M 96,32 L 184,32 L 184,480 L 96,480 Z" />
+    </clipPath>
+
+    <clipPath id="crossbar-clip">
+      <path d="M 96,290 L 184,190 L 340,235 L 340,335 Z" />
+    </clipPath>
+
+    <!-- H-Emblem clip boundary for the elegant diagonal light sheen -->
+    <clipPath id="h-logo-clip">
+      <path d="M 96,32 L 184,32 L 184,480 L 96,480 Z" />
+      <path d="M 96,290 L 184,190 L 340,235 L 340,335 Z" />
+      <path d="M 328,32 L 416,32 L 416,480 L 328,480 Z" />
+    </clipPath>
+
+    <!-- Elegant Rose Sheen for high-end cinematic highlight -->
+    <linearGradient id="rose-sheen" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5F6" stop-opacity="0.18" />
+      <stop offset="25%" stop-color="#FFDCE0" stop-opacity="0.08" />
+      <stop offset="50%" stop-color="#FFF5F6" stop-opacity="0" />
+    </linearGradient>
   </defs>
 
-  <!-- Dark glassmorphic background plate with subtle gradient border -->
-  <rect x="24" y="24" width="464" height="464" rx="130" fill="#050507" stroke="url(#neon-glow)" stroke-width="12" />
-  
-  <!-- Subtle futuristic grid or scanner lines across the icon background to make it look advanced -->
-  <g opacity="0.15">
-    <line x1="24" y1="120" x2="488" y2="120" stroke="#FF3E47" stroke-width="2" />
-    <line x1="24" y1="220" x2="488" y2="220" stroke="#FF3E47" stroke-width="2" />
-    <line x1="24" y1="320" x2="488" y2="320" stroke="#FF3E47" stroke-width="2" />
-    <line x1="24" y1="420" x2="488" y2="420" stroke="#FF3E47" stroke-width="2" />
-    <line x1="120" y1="24" x2="120" y2="488" stroke="#FF3E47" stroke-width="2" />
-    <line x1="220" y1="24" x2="220" y2="488" stroke="#FF3E47" stroke-width="2" />
-    <line x1="320" y1="24" x2="320" y2="488" stroke="#FF3E47" stroke-width="2" />
-    <line x1="420" y1="24" x2="420" y2="488" stroke="#FF3E47" stroke-width="2" />
+  <!-- Atmospheric Background Glow (extremely soft and faint) -->
+  <circle cx="256" cy="256" r="150" fill="#E50914" opacity="0.05" filter="url(#glow-blur)" />
+
+  <!-- ========================================================= -->
+  <!-- 3D RIBBON FOLDED 'H' EMBLEM (SLEEK & TALL PROPORTIONS)     -->
+  <!-- ========================================================= -->
+  <g id="h-emblem">
+
+    <!-- 1. LEFT PILLAR: Solid Brand Ruby-Red with Flat Bottom -->
+    <g id="left-pillar">
+      <path d="M 96,32 L 184,32 L 184,480 L 96,480 Z" fill="#E50914" />
+      <!-- Ultra-fine, subtle edge highlight -->
+      <path d="M 97,32 L 97,480" stroke="#FFA3A8" stroke-width="1" opacity="0.2" />
+    </g>
+
+    <!-- 2. CROSSBAR: Richer Dark Red Diagonal Ribbon Folds over Left Pillar -->
+    <g id="crossbar">
+      <!-- Soft diffused shadow cast onto Left Pillar -->
+      <path d="M 96,290 L 184,190 L 340,235 L 340,335 Z" fill="#000000" filter="url(#soft-shadow)" clip-path="url(#left-pillar-clip)" transform="translate(-3, 5)" />
+      
+      <!-- Solid Richer Red Crossbar representing folding depth -->
+      <path d="M 96,290 L 184,190 L 340,235 L 340,335 Z" fill="#AE060D" />
+      
+      <!-- Soft fold crease highlight -->
+      <line x1="96" y1="290" x2="184" y2="190" stroke="#FFAAB0" stroke-width="1.2" opacity="0.45" />
+    </g>
+
+    <!-- 3. RIGHT PILLAR: Solid Brand Ruby-Red Folds over Crossbar with Flat Bottom -->
+    <g id="right-pillar">
+      <!-- Soft diffused shadow cast onto Crossbar -->
+      <path d="M 328,32 L 328,480" stroke="#000000" stroke-width="28" filter="url(#soft-shadow)" clip-path="url(#crossbar-clip)" />
+      
+      <!-- Solid Brand Ruby-Red Pillar -->
+      <path d="M 328,32 L 416,32 L 416,480 L 328,480 Z" fill="#E50914" />
+      
+      <!-- Ultra-fine, subtle edge highlight -->
+      <path d="M 329,32 L 329,480" stroke="#FFF0F2" stroke-width="1.2" opacity="0.25" />
+    </g>
+
   </g>
 
-  <!-- Glowing emblem elements -->
-  <g filter="url(#cinematic-glow)">
-    <!-- Left vertical bar of H: designed as a sleek, angled cinematic pillar -->
-    <path d="M120 110 C120 98.9543 128.954 90 140 90 H176 C187.046 90 196 98.9543 196 110 V402 C196 413.046 187.046 422 176 422 H140 C128.954 422 120 413.046 120 402 V110 Z" fill="url(#neon-glow)" />
-    
-    <!-- Right vertical bar of H: matching angled cinematic pillar -->
-    <path d="M316 110 C316 98.9543 324.954 90 336 90 H372 C383.046 90 392 98.9543 392 110 V402 C392 413.046 383.046 422 372 422 H336 C324.954 422 316 413.046 316 402 V110 Z" fill="url(#neon-glow)" />
-    
-    <!-- Connecting crossbar, split in two around a floating neon central play icon -->
-    <path d="M196 236 H240 V276 H196 Z" fill="url(#neon-glow)" opacity="0.9" />
-    <path d="M272 236 H316 V276 H272 Z" fill="url(#neon-glow)" opacity="0.9" />
-    
-    <!-- Floating Play Button Emblem in the center of the H: sharp, glowing white/pink neon triangle representing Streaming -->
-    <path d="M236 216 L292 256 L236 296 Z" fill="url(#play-grad)" />
-    
-    <!-- Subtle glass reflection diagonal overlay crossing the entire icon for ultra-premium look -->
-    <path d="M24 24 L488 488 L488 420 L92 24 Z" fill="url(#glass-grad)" />
-  </g>
+  <!-- ========================================================= -->
+  <!-- DIAGONAL PREMIUM SHEEN OVERLAY                            -->
+  <!-- ========================================================= -->
+  <!-- Faint, cinematic light reflection slice clipped inside the H -->
+  <path d="M 0,0 L 340,0 L 170,512 L 0,512 Z" fill="url(#rose-sheen)" clip-path="url(#h-logo-clip)" />
+
 </svg>
