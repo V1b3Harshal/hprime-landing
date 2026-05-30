@@ -191,19 +191,19 @@ export const FeaturesSection = () => {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#192247] to-[#111322] p-6 pb-24 min-h-[300px] flex flex-col justify-between"
+              className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#192247] to-[#111322] p-5 pb-20 sm:p-6 sm:pb-24 min-h-[170px] sm:min-h-[300px] flex flex-col justify-between"
             >
               <div>
-                <h3 className="text-2xl font-bold text-white tracking-tight leading-snug mb-3">
+                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug mb-2 sm:mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-[#c5c5c5] text-base leading-relaxed font-normal">
+                <p className="text-[#c5c5c5] text-sm sm:text-base leading-relaxed font-normal">
                   {feature.description}
                 </p>
               </div>
 
               {/* Absolutely positioned icon at the bottom-right */}
-              <div className="absolute bottom-4 right-4 w-16 h-16 flex items-center justify-center">
+              <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center">
                 {feature.icon}
               </div>
             </div>
