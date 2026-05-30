@@ -193,17 +193,17 @@ export const FeaturesSection = () => {
               key={index}
               className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between hover:from-[#1d2752] hover:to-[#13162b] transition-all duration-300 select-none"
             >
-              <div className="pr-14 sm:pr-20">
-                <h3 className="text-[17px] sm:text-2xl font-bold text-white tracking-tight leading-snug mb-1 sm:mb-2 font-sans">
+              <div className="w-full">
+                <h3 className="text-[16px] sm:text-[21px] font-bold text-white tracking-tight leading-none mb-2 font-sans whitespace-nowrap overflow-hidden text-ellipsis">
                   {feature.title}
                 </h3>
-                <p className="text-[#c5c5c5] text-xs sm:text-base leading-snug sm:leading-relaxed font-normal font-sans">
+                <p className="text-[#c5c5c5] text-xs sm:text-[15px] leading-snug sm:leading-relaxed font-normal font-sans pr-12 sm:pr-16">
                   {feature.description}
                 </p>
               </div>
 
-              {/* Absolutely positioned icon at the bottom-right, scaled up beautifully */}
-              <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center pointer-events-none select-none transition-transform duration-300 group-hover:scale-110">
+              {/* Absolutely positioned icon at the bottom-right, perfectly proportioned */}
+              <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center pointer-events-none select-none transition-transform duration-300 group-hover:scale-110">
                 {feature.icon}
               </div>
             </div>
