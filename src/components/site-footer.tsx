@@ -270,15 +270,19 @@ export function SiteFooter() {
 
   useGSAP(() => {
     if (!wrapperRef.current) return;
+
+    // Giant text parallax — scrub is fine, it's decorative
     gsap.fromTo(giantRef.current,
       { y: "6vh", scale: 0.9, opacity: 0 },
       { y: "0vh", scale: 1, opacity: 1, ease: "power1.out",
         scrollTrigger: { trigger: wrapperRef.current, start: "top 95%", end: "bottom bottom", scrub: 1.0 } }
     );
+
+    // Content reveal — fire-once so it always plays regardless of scroll distance
     gsap.fromTo([headingRef.current, contentRef.current],
-      { y: 35, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.12, ease: "power3.out",
-        scrollTrigger: { trigger: wrapperRef.current, start: "top 65%", end: "bottom bottom", scrub: 0.8 } }
+      { y: 28, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.12, duration: 0.7, ease: "power3.out",
+        scrollTrigger: { trigger: wrapperRef.current, start: "top 85%", toggleActions: "play none none none", once: true } }
     );
   }, { scope: wrapperRef });
 
@@ -297,11 +301,11 @@ export function SiteFooter() {
       {/* Curtain wrapper — Premium and responsive height */}
       <div
         ref={wrapperRef}
-        className="relative w-full h-[390px] sm:h-[310px] md:h-[34vh]"
+        className="relative w-full min-h-[390px] sm:min-h-[340px] md:min-h-[360px]"
         style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
       >
         <footer
-          className="hprime-footer-root fixed bottom-0 left-0 w-full flex flex-col justify-between overflow-hidden bg-black text-white h-[390px] sm:h-[310px] md:h-[34vh]"
+          className="hprime-footer-root fixed bottom-0 left-0 w-full flex flex-col justify-between overflow-hidden bg-black text-white min-h-[390px] sm:min-h-[340px] md:min-h-[360px]"
           aria-label="Site footer"
         >
           {/* Aurora glow effect */}
