@@ -5,7 +5,7 @@ const features = [
     title: "Everything in One Place",
     description: "Navigate a high-performance interface that indexes curated cinema metadata, reviews, cast bios, and ratings in one centralized, premium hub.",
     icon: (
-      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-12 h-12 md:w-16 md:h-16">
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-full h-full">
         <g id="television-core-small">
           <path fillRule="evenodd" clipRule="evenodd" d="M37.2 53.3992C37.2 52.7365 36.6628 52.1992 36 52.1992H34.8C34.1373 52.1992 33.6 52.7365 33.6 53.3992V56.2636C33.6 56.9129 33.0834 57.4433 32.4347 57.4739C30.3013 57.5744 28.1719 57.7834 26.0546 58.1011L19.444 59.0926C18.2692 59.2688 17.4 60.2782 17.4 61.4662V62.0992C17.4 62.4304 17.6686 62.6992 18 62.6992H52.8C53.1314 62.6992 53.4 62.4304 53.4 62.0992V61.4662C53.4 60.2782 52.5309 59.2688 51.3561 59.0926L44.7454 58.1011C42.6282 57.7834 40.4987 57.5744 38.3653 57.4739C37.7167 57.4433 37.2 56.9129 37.2 56.2636V53.3992Z" fill="url(#paint0_radial_tv)"/>
           <path d="M18.6 60.7388C18.6 60.2306 18.9587 59.796 19.4602 59.711C22.0196 59.2775 29.7585 58.0508 35.4 58.0508C41.0415 58.0508 48.7804 59.2775 51.3398 59.711C51.8412 59.796 52.2 60.2306 52.2 60.7388C52.2 60.902 52.0575 61.0268 51.8967 61.0004C50.1219 60.707 40.9704 59.2409 35.4 59.2409C29.8295 59.2409 20.678 60.707 18.9033 61.0004C18.7425 61.0268 18.6 60.902 18.6 60.7388Z" fill="url(#paint1_radial_tv)"/>
@@ -41,7 +41,7 @@ const features = [
     title: "Subscription-Free & Ad-Free",
     description: "Enjoy absolutely zero recurring fees, hidden costs, or invasive advertisements across our entire global cinema directory.",
     icon: (
-      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-12 h-12 md:w-16 md:h-16">
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-full h-full">
         <g id="download-core-small">
           <path id="Vector" d="M36 70.2008C54.8882 70.2008 70.2001 54.8889 70.2001 36.0008C70.2001 17.1126 54.8882 1.80078 36 1.80078C17.1119 1.80078 1.80005 17.1126 1.80005 36.0008C1.80005 54.8889 17.1119 70.2008 36 70.2008Z" fill="url(#paint0_radial_download)"/>
           <path id="Vector_2" opacity="0.4" d="M64.7658 36.195C65.5206 51.5916 53.7908 63.5824 38.5668 62.977C23.3428 62.3722 10.3893 49.4 9.63446 34.0034C8.87954 18.6068 20.6091 6.61594 35.8331 7.22116C51.0571 7.82638 64.0104 20.7984 64.7658 36.195Z" fill="url(#paint1_radial_download)"/>
@@ -81,7 +81,7 @@ const features = [
     title: "Global Cinema Index",
     description: "Explore a borderless catalog of international movies and TV shows, complete with localized metadata, cast lists, and trailers.",
     icon: (
-      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-12 h-12 md:w-16 md:h-16">
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-full h-full">
         <g id="telescope-core-small">
           <path id="Vector" d="M24.0492 36.6016L33.6 46.3898L17.8029 56.8633C17.8029 56.8633 15.8891 57.6983 13.625 55.2638C11.361 52.8293 12.1235 51.238 12.1235 51.238L24.0492 36.6016Z" fill="url(#paint0_radial_everywhere)"/>
           <path id="Vector_2" d="M25.0344 34.1992L36 46.151L25.0616 53.8043C25.0616 53.8043 21.8289 55.0984 18.0987 51.0172C14.3686 46.9358 15.9198 44.5105 15.9198 44.5105L25.0344 34.1992Z" fill="url(#paint1_radial_everywhere)"/>
@@ -129,7 +129,7 @@ const features = [
     title: "Access Anywhere, Anytime",
     description: "Browse and discover titles seamlessly on any device, with optimized performance for mobile, tablet, and desktop.",
     icon: (
-      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-12 h-12 md:w-16 md:h-16">
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-full h-full">
         <g id="profiles-core-small">
           <path id="Vector" d="M10.8 15.6008C10.8 12.9499 12.949 10.8008 15.5999 10.8008H40.8C43.4509 10.8008 45.6 12.9498 45.6 15.6008V40.8007C45.6 43.4516 43.4509 45.6007 40.8 45.6007H15.6C12.949 45.6007 10.8 43.4517 10.8 40.8007V15.6008Z" fill="url(#paint0_radial_kids)"/>
           <path id="Vector_2" d="M9.59998 14.4016C9.59998 11.7506 11.749 9.60162 14.4 9.60156H39.6C42.251 9.60156 44.4 11.7506 44.4 14.4016V39.6015C44.4 42.2525 42.251 44.4015 39.6 44.4015H14.4C11.749 44.4016 9.59998 42.2525 9.59998 39.6015V14.4016Z" fill="url(#paint1_radial_kids)"/>
@@ -191,19 +191,19 @@ export const FeaturesSection = () => {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#192247] to-[#111322] p-5 pb-20 sm:p-6 sm:pb-24 min-h-[170px] sm:min-h-[300px] flex flex-col justify-between"
+              className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between hover:from-[#1d2752] hover:to-[#13162b] transition-all duration-300 select-none"
             >
-              <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug mb-2 sm:mb-3">
+              <div className="pr-14 sm:pr-20">
+                <h3 className="text-[17px] sm:text-2xl font-bold text-white tracking-tight leading-snug mb-1 sm:mb-2 font-sans">
                   {feature.title}
                 </h3>
-                <p className="text-[#c5c5c5] text-sm sm:text-base leading-relaxed font-normal">
+                <p className="text-[#c5c5c5] text-xs sm:text-base leading-snug sm:leading-relaxed font-normal font-sans">
                   {feature.description}
                 </p>
               </div>
 
-              {/* Absolutely positioned icon at the bottom-right */}
-              <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center">
+              {/* Absolutely positioned icon at the bottom-right, scaled up beautifully */}
+              <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center pointer-events-none select-none transition-transform duration-300 group-hover:scale-110">
                 {feature.icon}
               </div>
             </div>
