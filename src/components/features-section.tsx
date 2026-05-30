@@ -191,7 +191,7 @@ export const FeaturesSection = () => {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between hover:from-[#1d2752] hover:to-[#13162b] transition-all duration-300 select-none"
+              className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between select-none"
             >
               <div className="w-full">
                 <h3 className="text-[16px] sm:text-[21px] font-bold text-white tracking-tight leading-none mb-2 font-sans whitespace-nowrap overflow-hidden text-ellipsis">
@@ -203,7 +203,7 @@ export const FeaturesSection = () => {
               </div>
 
               {/* Absolutely positioned icon at the bottom-right, perfectly proportioned */}
-              <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center pointer-events-none select-none transition-transform duration-300 group-hover:scale-110">
+              <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center pointer-events-none select-none">
                 {feature.icon}
               </div>
             </div>

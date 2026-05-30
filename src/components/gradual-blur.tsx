@@ -186,7 +186,6 @@ const GradualBlur: React.FC<GradualBlurProps> = props => {
       opacity: isVisible ? 1 : 0,
       transition: config.animated ? `opacity ${config.duration} ${config.easing}` : undefined,
       zIndex: isPageTarget ? config.zIndex + 100 : config.zIndex,
-      ...config.style
     };
 
     if (isVertical) {
@@ -202,7 +201,10 @@ const GradualBlur: React.FC<GradualBlurProps> = props => {
       baseStyle.top = 0;
       baseStyle.bottom = 0;
     }
-    return baseStyle;
+    return {
+      ...baseStyle,
+      ...config.style
+    };
   }, [config, responsiveHeight, responsiveWidth, isVisible]);
 
   const { hoverIntensity, animated, onAnimationComplete, duration } = config as any;

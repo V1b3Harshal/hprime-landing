@@ -1,9 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 128 128">
-    <path d="M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z" />
-    <style>
-        path { fill: #000; }
-        @media (prefers-color-scheme: dark) {
-            path { fill: #FFF; }
-        }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- Deep premium metallic red gradient for ultimate contrast and high-end feel -->
+    <linearGradient id="hprime-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3E47" />
+      <stop offset="50%" stop-color="#E50914" />
+      <stop offset="100%" stop-color="#8E050B" />
+    </linearGradient>
+    <!-- Soft glowing drop shadow for maximum depth on both dark and light browser theme bars -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#E50914" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Premium circular glowing dark shield to house the logo, making it clean and robust -->
+  <rect x="16" y="16" width="480" height="480" rx="240" fill="#060606" stroke="url(#hprime-red)" stroke-width="12" />
+  <rect x="28" y="28" width="456" height="456" rx="228" fill="#0A0A0B" />
+  
+  <g filter="url(#shadow)">
+    <g transform="translate(16, 16)">
+      <!-- Left Pillar of custom cinematic 'H' -->
+      <path d="M120 100 C120 88.9543 128.954 80 140 80 H180 C191.046 80 200 88.9543 200 100 V380 C200 391.046 191.046 400 180 400 H140 C128.954 400 120 391.046 120 380 V100 Z" fill="url(#hprime-red)" />
+      
+      <!-- Right Pillar of custom cinematic 'H' -->
+      <path d="M280 100 C280 88.9543 288.954 80 300 80 H340 C351.046 80 360 88.9543 360 100 V380 C360 391.046 351.046 400 340 400 H300 C288.954 400 280 391.046 280 380 V100 Z" fill="url(#hprime-red)" />
+      
+      <!-- Dynamic crossbar with modern wedge styling to symbolize movie reels/shutter gates -->
+      <path d="M200 200 L280 230 V280 L200 250 Z" fill="url(#hprime-red)" />
+      
+      <!-- Premium reflective sheen layer for visual interest -->
+      <path d="M200 200 L280 230 V245 L200 215 Z" fill="#FFA3A7" opacity="0.6" stroke-linecap="round" />
+    </g>
+  </g>
 </svg>
