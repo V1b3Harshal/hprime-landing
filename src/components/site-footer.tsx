@@ -332,17 +332,14 @@ export function SiteFooter() {
                 <span className="text-white/10 select-none text-[8px]">•</span>
                 <a href="/dmca" className="hover:text-white transition-colors uppercase text-[10px] tracking-widest font-sans">DMCA Policy</a>
               </nav>
-            </div>
-          </div>
 
-          {/* Premium Bottom footer bar — padded generously to elevate elements completely out of the bottom blur zone */}
-          <div className="relative z-[60] w-full pt-8 px-6 md:px-12 border-t border-white/[0.04] flex items-center justify-center mt-4">
-            {/* Made with Love Badge (No Glassmorphism, Flat and clean!) */}
-            <div className="fp-love-badge px-5 py-2 flex items-center gap-2 select-none">
-              <span className="text-white/40 text-[9px] font-bold uppercase tracking-wider">Crafted with</span>
-              <span className="fp-heartbeat text-sm text-[#E50914] inline-block">❤</span>
-              <span className="text-white/40 text-[9px] font-bold uppercase tracking-wider">by</span>
-              <span className="text-white font-black text-[10px] tracking-wider uppercase ml-0.5">Harshal</span>
+              {/* Made with Love Badge (No Glassmorphism, Flat and clean!) */}
+              <div className="fp-love-badge px-5 py-2 flex items-center gap-2 select-none mt-2">
+                <span className="text-white/40 text-[9px] font-bold uppercase tracking-wider">Crafted with</span>
+                <span className="fp-heartbeat text-sm text-[#E50914] inline-block">❤</span>
+                <span className="text-white/40 text-[9px] font-bold uppercase tracking-wider">by</span>
+                <span className="text-white font-black text-[10px] tracking-wider uppercase ml-0.5">Harshal</span>
+              </div>
             </div>
           </div>
         </footer>
