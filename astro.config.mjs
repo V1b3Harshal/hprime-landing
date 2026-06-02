@@ -8,6 +8,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   integrations: [react()],
 
+  server: {
+    port: 4501,
+  },
+
   vite: {
     plugins: [tailwindcss()]
   }
