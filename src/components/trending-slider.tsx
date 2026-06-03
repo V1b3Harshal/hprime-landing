@@ -31,53 +31,12 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
     const [sliderItems, setSliderItems] = useState<SliderItem[]>(items)
     const [isBeginning, setIsBeginning] = useState(true)
     const [isEnd, setIsEnd] = useState(false)
-    const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
-        setMounted(true)
 
-        // Background fetch fresh/live trending items on client mount
-        const fetchTrending = async () => {
-            try {
-                const workerUrl = import.meta.env.PUBLIC_CONTENT_WORKER_URL || "https://content-proxy.v1b3-content.workers.dev";
-                const res = await fetch(`${workerUrl}/trending/all/day?language=en-US`);
-                if (!res.ok) return;
-                const json = await res.json();
-
-                let results: any[] = [];
-                if (Array.isArray(json)) {
-                    results = json;
-                } else if (json?.results && Array.isArray(json.results)) {
-                    results = json.results;
-                } else if (json?.data && Array.isArray(json.data)) {
-                    results = json.data;
-                } else if (json?.data?.results && Array.isArray(json.data.results)) {
-                    results = json.data.results;
-                } else if (json?.items && Array.isArray(json.items)) {
-                    results = json.items;
-                }
-
-                if (results && results.length > 0) {
-                    const mapped = results.slice(0, 10).map((item: any) => ({
-                        id: String(item.id),
-                        media_type: String(item.type || item.media_type || item.mediaType || 'movie'),
-                        posterPath: item.posterPath || item.poster_path || undefined,
-                        poster_path: item.poster_path || item.posterPath || undefined,
-                        backdropPath: item.backdropPath || item.backdrop_path || undefined,
-                        backdrop_path: item.backdrop_path || item.backdropPath || undefined,
-                        title: item.title || item.name || undefined,
-                        name: item.name || item.title || undefined,
-                        ...item
-                    }));
-                    setSliderItems(mapped);
-                }
-            } catch (e) {
-                console.error("[TrendingSlider] Background live fetch failed", e);
-            }
-        };
-
-        fetchTrending();
-    }, [])
+        // Client-side fetch removed to prioritize SSR data and avoid late loading flashes.
+        // Data is now fetched at build/SSR time by Astro and passed as `items`.
+    }, [items])
 
     const maskStyle = useMemo(() => {
         if (isBeginning) return { WebkitMaskImage: 'linear-gradient(to right, black 85%, transparent 100%)', maskImage: 'linear-gradient(to right, black 85%, transparent 100%)' }
@@ -88,8 +47,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
     return (
         <div className={cn(
             "relative group/slider px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw]",
-            "transition-opacity duration-500",
-            mounted ? "opacity-100" : "opacity-0"
+            "opacity-100"
         )}>
             {/* Left Button */}
             <button
