@@ -4,7 +4,6 @@ import { Navigation } from 'swiper/modules'
 import type { Swiper as SwiperType } from 'swiper'
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "../lib/utils"
-import { Enter } from "./ui/enter"
 
 // Import Swiper styles
 import 'swiper/css'
@@ -153,14 +152,14 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                             >
                                 {/* The Poster (Behind Number) */}
                                 <div className="relative z-0 w-full h-full rounded-[8px] md:rounded-[16px] overflow-hidden transition-all duration-400 group-hover:scale-100 border border-white/5 bg-zinc-950 [transform:translateZ(0)]">
-                                    <Enter duration={1} blurAmount={0} y={0} delay={Math.min(index * 0.05, 0.5)} className="w-full h-full block relative">
+                                    <div className="w-full h-full block relative">
                                         <img
                                             src={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
                                             alt={title || ''}
                                             className="object-cover w-full h-full absolute inset-0 text-transparent select-none pointer-events-none"
                                             loading={index < 4 ? "eager" : "lazy"}
                                         />
-                                    </Enter>
+                                    </div>
                                     <div className="absolute inset-0 ring-0 group-hover:ring-0 pointer-events-none transition-all duration-300 rounded-[8px] md:rounded-[16px]" />
                                 </div>
 
