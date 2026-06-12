@@ -42,14 +42,14 @@ const faqs = [
     {
         id: 1,
         category: "general",
-        title: "Is Hprime really free?",
-        content: "Yes, Hprime is a community-driven project dedicated to providing zero-cost, ad-free access to cinema metadata, trending lists, and discovery tools. No credit card or subscription is ever required.",
+        title: "Is Hprime free to use?",
+        content: "Yes! Hprime is a community-driven platform. Creating an account is completely free — no credit card required. Some premium features may be introduced in the future.",
     },
     {
         id: 2,
         category: "general",
-        title: "How is it different from Netflix or Prime?",
-        content: "Unlike traditional subscription apps, Hprime focuses entirely on global cinema discovery, reviews, and high-fidelity movie/show metadata. It serves as a unified, sleek search index and smart recommendation portal without paywalls or ads.",
+        title: "How is Hprime different from other platforms?",
+        content: "Hprime combines discovery, tracking, and community in one place. Think of it as your personal cinema companion — you get smart recommendations, trending lists, detailed cast & crew info, and a beautiful interface to explore global entertainment.",
     },
     {
         id: 3,
@@ -60,8 +60,8 @@ const faqs = [
     {
         id: 4,
         category: "discovery",
-        title: "Are there any advertisements?",
-        content: "No. We believe in a pure cinematic experience. Hprime will always remain ad-free and tracking-lite to ensure your discovery and exploration journey is fast and uninterrupted.",
+        title: "Can I track movies and shows I've watched?",
+        content: "Absolutely! Hprime lets you build your personal watchlist, mark titles as watched, and get recommendations based on your taste. Your cinema journey is always saved.",
     },
     {
         id: 7,

@@ -38,8 +38,8 @@ const features = [
     ),
   },
   {
-    title: "Subscription-Free & Ad-Free",
-    description: "Enjoy absolutely zero recurring fees, hidden costs, or invasive advertisements across our entire global cinema directory.",
+    title: "Community-Powered & Open",
+    description: "Built by cinema lovers, for cinema lovers. Join a growing community that curates, discovers, and experiences the best of global entertainment together.",
     icon: (
       <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-full h-full">
         <g id="download-core-small">
@@ -78,8 +78,8 @@ const features = [
     ),
   },
   {
-    title: "Global Cinema Index",
-    description: "Explore a borderless catalog of international movies and TV shows, complete with localized metadata, cast lists, and trailers.",
+    title: "Global Cinema Library",
+    description: "Explore a borderless catalog of international movies and TV shows, complete with localized details, cast lists, and trailers.",
     icon: (
       <svg width="72" height="72" viewBox="0 0 72 72" fill="none" className="w-full h-full">
         <g id="telescope-core-small">
