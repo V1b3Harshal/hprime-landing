@@ -147,7 +147,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                             className="flex items-center [transform:translateZ(0)] will-change-transform"
                         >
                             <a
-                                href={`https://app.hprime.xyz/?mediaId=${item.id}&mediaType=${route}`}
+                                href="https://app.hprime.xyz/"
                                 className="relative block w-full aspect-[5/7] group select-none overflow-visible"
                             >
                                 {/* The Poster (Behind Number) */}
