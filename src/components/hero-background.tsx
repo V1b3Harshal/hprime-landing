@@ -6,10 +6,13 @@ import { getTmdbImage } from "@/lib/image-utils"
 export function HeroBackground({ posters }: { posters: string[] }) {
     if (!posters || posters.length === 0) return null
 
-    // Responsive column count: 3 on mobile, 5 on tablet, 8 on desktop
+    // Always render 8 column DOM nodes; CSS hides the extra ones per breakpoint.
+    // Mobile shows 3, tablet shows 5, desktop shows all 8.
     const columnCount = 8;
-    const minItemsPerColumn = 12;
-    // ensure enough loop items to populate screen safely (if posters array is small)
+
+    // 8 unique items per column is plenty — they're duplicated for the infinite loop,
+    // giving 16 items total per track, more than enough to fill the screen.
+    const minItemsPerColumn = 8;
     const itemsPerColumn = Math.max(minItemsPerColumn, Math.ceil(posters.length / columnCount) + 2);
 
     const columns: string[][] = Array.from({ length: columnCount }, () => [])
@@ -22,6 +25,9 @@ export function HeroBackground({ posters }: { posters: string[] }) {
             }
         }
     }
+
+    // Slightly varied durations so columns don't feel mechanically in-sync
+    const durations = [180, 210, 160, 200, 175, 220, 165, 195]
 
     return (
         <div className="absolute inset-0 w-full h-full bg-black overflow-hidden">
@@ -36,7 +42,7 @@ export function HeroBackground({ posters }: { posters: string[] }) {
                 .masonry-grid {
                     display: grid;
                     grid-template-columns: repeat(3, 1fr);
-                    gap: 12px;
+                    gap: 6px;
                     height: 100%;
                     overflow: hidden;
                 }
@@ -44,99 +50,123 @@ export function HeroBackground({ posters }: { posters: string[] }) {
                 @media (min-width: 768px) {
                     .masonry-grid {
                         grid-template-columns: repeat(5, 1fr);
+                        gap: 10px;
                     }
                 }
 
                 @media (min-width: 1280px) {
                     .masonry-grid {
                         grid-template-columns: repeat(8, 1fr);
+                        gap: 12px;
                     }
                 }
 
-                /* Scroll Animations */
+                /*
+                 * CRITICAL FIX: Hide excess columns per breakpoint.
+                 *
+                 * Without this, all 8 column divs get placed into a 3-column grid
+                 * on mobile, generating 3 implicit rows — each row only gets ~33%
+                 * of the container height instead of 100%, completely breaking the
+                 * vertical scroll animation.
+                 *
+                 * By hiding columns beyond the active breakpoint count, the grid
+                 * always has exactly the right number of children to fill one row.
+                 */
+
+                /* Mobile: show columns 1–3, hide 4–8 */
+                .scroll-column:nth-child(n+4) {
+                    display: none;
+                }
+
+                /* Tablet: show columns 1–5, hide 6–8 */
+                @media (min-width: 768px) {
+                    .scroll-column:nth-child(n+4) {
+                        display: block;
+                    }
+                    .scroll-column:nth-child(n+6) {
+                        display: none;
+                    }
+                }
+
+                /* Desktop: show all 8 */
+                @media (min-width: 1280px) {
+                    .scroll-column:nth-child(n+6) {
+                        display: block;
+                    }
+                }
+
+                /* Scroll Animation */
                 @keyframes scrollVertical {
-                    0% { transform: translateY(0) translateZ(0); }
+                    0%   { transform: translateY(0)    translateZ(0); }
                     100% { transform: translateY(-50%) translateZ(0); }
                 }
 
                 .scroll-track {
                     animation: scrollVertical linear infinite;
                     line-height: 0;
-                    will-change: transform;
                     transform: translateZ(0);
+                    /* Limit will-change to tablet+ to spare mobile GPU */
+                }
+
+                @media (min-width: 768px) {
+                    .scroll-track {
+                        will-change: transform;
+                    }
                 }
 
                 /* Hover Triggers */
-                .group:hover .overlay-bg {
+                .bg-poster-group:hover .overlay-bg {
                     opacity: 1 !important;
                 }
-                .group:hover .overlay-content {
+                .bg-poster-group:hover .overlay-content {
                     opacity: 1 !important;
                     transform: translateY(0) scale(1) !important;
-                }
-
-                /* Entry Animations */
-                @keyframes fadeIn {
-                    from { opacity: 0; }
-                    to { opacity: 1; }
-                }
-                @keyframes slideUp {
-                    from { opacity: 0; transform: translateY(20px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
-                
-                .animate-fade-in {
-                    opacity: 0;
-                    animation: fadeIn 0.8s ease forwards;
-                    animation-fill-mode: forwards;
-                }
-                .animate-slide-up {
-                    opacity: 0;
-                    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
                 }
             `}</style>
 
 
-            {/* 1. Main Dark Scrim (Bottom to Top fade with dense stops) */}
+            {/* 1. Main Dark Scrim (Bottom to Top fade) */}
             <div
                 className="absolute inset-0 z-20 pointer-events-none mix-blend-multiply"
                 style={{
                     background: `linear-gradient(
-                        0deg, 
+                        0deg,
                         rgba(0, 0, 0, 0.9) 0%,
-                        rgba(0, 0, 0, 0.75) 20%, 
-                        rgba(0, 0, 0, 0.6) 50%, 
+                        rgba(0, 0, 0, 0.75) 20%,
+                        rgba(0, 0, 0, 0.6) 50%,
                         rgba(0, 0, 0, 0.4) 80%,
                         rgba(0, 0, 0, 0.2) 100%
                     )`
                 }}
             />
+
             {/* 2. Side Reddish Vignette/Glows (Netflix style) */}
             <div
                 className="absolute inset-x-0 h-full z-20 pointer-events-none mix-blend-overlay"
                 style={{
                     background: `
-                    radial-gradient(40% 50% at 0% 50%, rgba(70, 21, 24, 0.8) 0%, rgba(0, 0, 0, 0) 100%), 
+                    radial-gradient(40% 50% at 0% 50%, rgba(70, 21, 24, 0.8) 0%, rgba(0, 0, 0, 0) 100%),
                     radial-gradient(40% 50% at 100% 50%, rgba(70, 21, 24, 0.8) 0%, rgba(0, 0, 0, 0) 100%)
                     `
                 }}
             />
+
             {/* 3. Top Header Fade (Top to Bottom) */}
             <div
-                className="absolute inset-x-0 top-0 h-[20vh] md:h-[30vh] z-20 pointer-events-none text-red-50"
+                className="absolute inset-x-0 top-0 h-[20vh] md:h-[30vh] z-20 pointer-events-none"
                 style={{
                     background: `linear-gradient(
                         180deg,
-                        rgba(0, 0, 0, 0.9) 0%, 
-                        rgba(0, 0, 0, 0.7) 25%, 
-                        rgba(0, 0, 0, 0.4) 50%, 
-                        rgba(0, 0, 0, 0.1) 75%, 
+                        rgba(0, 0, 0, 0.9) 0%,
+                        rgba(0, 0, 0, 0.7) 25%,
+                        rgba(0, 0, 0, 0.4) 50%,
+                        rgba(0, 0, 0, 0.1) 75%,
                         rgba(0, 0, 0, 0) 100%
                     )`
                 }}
             />
-            {/* 4. Bottom Decorative Stage Curve (Netflix Red Curve Separator) */}
-            {/* On mobile: h-[50px] so curve stays at the very bottom edge and never crosses CTA */}
+
+            {/* 4. Bottom Decorative Stage Curve */}
             <div className="absolute inset-x-0 bottom-0 h-[50px] sm:h-[65px] md:h-[100px] overflow-hidden z-30 pointer-events-none">
                 <div
                     className="absolute w-[150%] left-[-25%] top-0 h-full border-t-[2px] sm:border-t-[3px] md:border-t-[4px] border-transparent bg-black"
@@ -145,8 +175,8 @@ export function HeroBackground({ posters }: { posters: string[] }) {
                         borderTopRightRadius: '50% 100%',
                         backgroundClip: 'padding-box',
                         backgroundImage: `radial-gradient(
-                            50% 500% at 50% -420%, 
-                            rgba(64, 97, 231, 0.4) 80%, 
+                            50% 500% at 50% -420%,
+                            rgba(64, 97, 231, 0.4) 80%,
                             rgba(0, 0, 0, 1) 100%
                         )`
                     }}
@@ -158,11 +188,11 @@ export function HeroBackground({ posters }: { posters: string[] }) {
                             borderTopLeftRadius: '50% 100%',
                             borderTopRightRadius: '50% 100%',
                             background: `linear-gradient(
-                                to right, 
-                                rgba(33, 13, 22, 0) 10%, 
-                                rgba(184, 40, 105, 1) 40%, 
-                                rgba(229, 9, 20, 1) 50%, 
-                                rgba(184, 40, 105, 1) 60%, 
+                                to right,
+                                rgba(33, 13, 22, 0) 10%,
+                                rgba(184, 40, 105, 1) 40%,
+                                rgba(229, 9, 20, 1) 50%,
+                                rgba(184, 40, 105, 1) 60%,
                                 rgba(33, 13, 22, 0) 90%
                             )`
                         }}
@@ -173,13 +203,13 @@ export function HeroBackground({ posters }: { posters: string[] }) {
             {/* MASONRY LOOP SLIDING SECTION */}
             <div className="masonry-wrapper absolute inset-0 z-10 opacity-40 md:opacity-50">
                 <div className="masonry-grid">
-                    
-                    {columns.map((colPosters, i) => {
-                        // Alternate directions as per user HTML example
-                        const direction = i % 2 === 0 ? "normal" : "reverse"
-                        const duration = "500s"
 
-                        // Duplicate array to achieve -50% endless scroll magic
+                    {columns.map((colPosters, i) => {
+                        // Alternate scroll directions for visual interest
+                        const direction = i % 2 === 0 ? "normal" : "reverse"
+                        const duration = `${durations[i] ?? 180}s`
+
+                        // Duplicate the array — the track scrolls to -50% then loops seamlessly
                         const continuousList = [...colPosters, ...colPosters]
 
                         return (
@@ -190,8 +220,9 @@ export function HeroBackground({ posters }: { posters: string[] }) {
                                     height: '100%',
                                     overflow: 'hidden',
                                     position: 'relative',
-                                    maskImage: 'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
-                                    WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
+                                    // Fade edges so cards don't hard-clip at top/bottom
+                                    maskImage: 'linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)',
+                                    WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)',
                                     minWidth: 0
                                 }}
                             >
@@ -207,39 +238,29 @@ export function HeroBackground({ posters }: { posters: string[] }) {
                                     {continuousList.map((poster, index) => (
                                         <div
                                             key={index}
-                                            className="relative block overflow-hidden group"
+                                            className="relative block overflow-hidden bg-poster-group"
                                             style={{
-                                                marginBottom: '12px',
-                                                borderRadius: '21px',
-                                                cursor: 'pointer',
-                                                backgroundColor: '#0a0a0a'
+                                                // Tighter on mobile, full gap on desktop
+                                                marginBottom: '6px',
+                                                borderRadius: '10px',
+                                                backgroundColor: '#0a0a0a',
+                                                flexShrink: 0
                                             }}
                                         >
                                             <img
-                                                src={getTmdbImage(poster, 'w342') || undefined}
+                                                src={getTmdbImage(poster, 'w185') || undefined}
                                                 alt="Poster"
-                                                loading="lazy"
+                                                /*
+                                                 * First image of each column is likely above the fold —
+                                                 * load it eagerly so it paints immediately.
+                                                 * The duplicated set (index >= colPosters.length) is
+                                                 * offscreen, so keep those lazy.
+                                                 */
+                                                loading={index === 0 ? "eager" : "lazy"}
                                                 decoding="async"
-                                                className="w-full h-auto block transition-transform duration-700 group-hover:scale-110 object-cover"
+                                                className="w-full h-auto block object-cover"
+                                                style={{ display: 'block' }}
                                             />
-
-                                            <div
-                                                className="absolute inset-0 flex flex-col justify-end p-6 overlay-bg pointer-events-none"
-                                                style={{
-                                                    background: 'linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%)',
-                                                    opacity: 0,
-                                                    transition: 'opacity 0.3s ease'
-                                                }}
-                                            >
-                                                <div
-                                                    className="overlay-content pointer-events-none"
-                                                    style={{
-                                                        opacity: 0,
-                                                        transform: 'translateY(20px)',
-                                                        transition: 'all 0.3s ease'
-                                                    }}
-                                                />
-                                            </div>
                                         </div>
                                     ))}
                                 </div>
