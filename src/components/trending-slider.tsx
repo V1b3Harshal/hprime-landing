@@ -99,13 +99,23 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                 }}
                 breakpoints={{
                     0: {
-                        slidesPerView: 3.2,
+                        slidesPerView: 2.2,
                         spaceBetween: 8,
                         slidesPerGroup: 1
                     },
+                    380: {
+                        slidesPerView: 2.7,
+                        spaceBetween: 10,
+                        slidesPerGroup: 1
+                    },
                     480: {
-                        slidesPerView: 3.8,
+                        slidesPerView: 3.2,
                         spaceBetween: 12,
+                        slidesPerGroup: 1
+                    },
+                    640: {
+                        slidesPerView: 3.8,
+                        spaceBetween: 16,
                         slidesPerGroup: 1
                     },
                     768: {
