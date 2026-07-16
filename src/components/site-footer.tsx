@@ -78,12 +78,12 @@ export function SiteFooter() {
     <footer className="w-full px-4 py-16 md:px-6 bg-black relative z-[60]">
       <div
         ref={outerRef}
-        className="mx-auto max-w-7xl overflow-hidden bg-neutral-900/10"
+        className="mx-auto max-w-7xl overflow-hidden bg-neutral-900/30"
       >
         <div className="p-1">
           <div
             ref={innerRef}
-            className="bg-neutral-950/60 shadow-2xl"
+            className="bg-zinc-900/40 shadow-2xl"
           >
             <div className="px-6 py-12 sm:px-8 md:px-12 md:py-16">
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">

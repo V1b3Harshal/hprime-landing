@@ -212,7 +212,7 @@ const FeatureCard = ({ feature }: { feature: typeof features[0] }) => {
 
 export const FeaturesSection = () => {
   return (
-    <section className="bg-black py-12 md:py-16 overflow-hidden">
+    <section id="features" className="bg-black py-12 md:py-16 overflow-hidden">
       <div className="w-full max-w-[1920px] mx-auto">
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-8 font-sans px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw] select-none">
           More Reasons to Join
