@@ -299,10 +299,11 @@ export function useSquircle<T extends HTMLElement = HTMLDivElement>({
     const element = ref.current
     if (!element) return
 
-    let lastWidth = element.offsetWidth || 100
-    let lastHeight = element.offsetHeight || 40
+    let lastWidth = 0
+    let lastHeight = 0
 
     const updateSquircle = (w: number, h: number) => {
+      if (w <= 0 || h <= 0) return
       // 1. Always apply clip-path so all backgrounds and children are rounded to squircle
       const path = generateSquirclePath(w, h, radius, smoothing)
       element.style.clipPath = `path('${path}')`
