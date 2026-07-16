@@ -35,11 +35,24 @@ const loginUrl = `${APP_URL}/login`;
                 <Button
                     client:load
                     variant="ghost"
-                    radius={20}
-                    smoothing={0.8}
-                    className="bg-white text-black hover:bg-zinc-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] hover:scale-[1.03] py-2 md:py-2.5 px-5 md:px-6 font-bold text-xs md:text-sm tracking-wide uppercase transition-all duration-300 ease-out"
+                    radius={24}
+                    smoothing={0.85}
+                    className="bg-white text-black hover:bg-zinc-100 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] hover:scale-[1.03] py-2 md:py-2.5 px-5 md:px-6 font-bold text-xs md:text-sm tracking-wide uppercase transition-all duration-300 ease-out group"
                 >
-                    Sign In
+                    <span>Sign In</span>
+                    <svg 
+                        xmlns="http://www.w3.org/2000/svg" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        stroke-width="2" 
+                        stroke-linecap="round" 
+                        stroke-linejoin="round" 
+                        class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
                 </Button>
             </a>
         </div>
