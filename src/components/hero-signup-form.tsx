@@ -1,6 +1,11 @@
 "use client"
 
 import React, { useState } from "react"
+import { TextField } from "@/components/tailgrids/core/text-field"
+import { Label } from "@/components/tailgrids/core/label"
+import { Input } from "@/components/tailgrids/core/input"
+import { Description } from "@/components/tailgrids/core/description"
+import { Button } from "@/components/tailgrids/core/button"
 
 // RFC 5321 compliant email regex — blocks obvious junk/XSS payloads
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/
@@ -56,6 +61,7 @@ export function HeroSignupForm() {
     }
 
     const hasError = touched && !!error
+    const inputState = touched ? (error ? "error" : (value ? "success" : "default")) : "default"
 
     return (
         <div className="flex flex-col items-center w-full px-3 sm:px-0">
@@ -87,55 +93,59 @@ export function HeroSignupForm() {
                 }
             `}</style>
 
-            <form
-                onSubmit={handleSubmit}
-                noValidate
-                className={`w-full max-w-[460px] flex items-center bg-zinc-900/90 border rounded-lg p-1 sm:p-1.5 transition-all duration-300 shadow-2xl mx-auto ${
-                    hasError
-                        ? "border-red-500/70 ring-2 ring-red-500/20"
-                        : "border-white/10 focus-within:border-white/40 focus-within:ring-2 focus-within:ring-white/10"
-                }`}
-            >
-                <input
-                    id="hero-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    maxLength={MAX_EMAIL_LENGTH}
-                    value={value}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="Email address"
-                    aria-label="Email address"
-                    aria-invalid={hasError}
-                    className="flex-1 bg-transparent px-3 sm:px-5 py-2 sm:py-2.5 text-white placeholder:text-zinc-500 text-xs sm:text-sm outline-none min-w-0"
-                    style={{
-                        // Belt-and-suspenders autofill bg fix for non-webkit browsers
-                        backgroundColor: "transparent",
-                        color: "#ffffff",
-                    }}
-                />
-                <button
-                    type="submit"
-                    className="bg-[#e50914] hover:bg-[#c11119] text-white text-[11px] sm:text-sm font-bold py-2 sm:py-2.5 px-3 sm:px-6 rounded-md flex items-center gap-1 sm:gap-1.5 transition-all duration-200 active:scale-95 whitespace-nowrap cursor-pointer shrink-0"
-                >
-                    <span>Get Started</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-3 h-3 sm:w-4 sm:h-4">
-                        <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                </button>
+            <form onSubmit={handleSubmit} noValidate className="w-full max-w-[460px] mx-auto">
+                <TextField className="grid gap-2">
+                    <Label htmlFor="hero-email" className="sr-only">Email Address</Label>
+                    <div className="flex flex-col sm:flex-row gap-2.5 w-full items-stretch">
+                        <div className="relative flex-1">
+                            <Input
+                                id="hero-email"
+                                name="email"
+                                type="email"
+                                inputMode="email"
+                                autoComplete="email"
+                                autoCapitalize="none"
+                                autoCorrect="off"
+                                spellCheck={false}
+                                maxLength={MAX_EMAIL_LENGTH}
+                                value={value}
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                placeholder="Email address"
+                                aria-label="Email address"
+                                aria-invalid={inputState === "error"}
+                                state={inputState}
+                                className="h-full py-3"
+                                style={{
+                                    backgroundColor: "rgba(24, 24, 27, 0.8)",
+                                    color: "#ffffff",
+                                }}
+                            />
+                        </div>
+                        <Button
+                            type="submit"
+                            variant={inputState === "success" ? "success" : "primary"}
+                            size="lg"
+                            className="py-3 px-6 h-full flex items-center justify-center gap-2 group"
+                        >
+                            <span>Get Started</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5">
+                                <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </Button>
+                    </div>
+                    {inputState === "error" && (
+                        <Description state="error" className="flex items-center gap-1.5 px-1 animate-pulse">
+                            <span>⚠️</span> {error}
+                        </Description>
+                    )}
+                    {inputState === "success" && (
+                        <Description state="success" className="flex items-center gap-1.5 px-1">
+                            <span>✨</span> Email is valid! Press Enter or Click Get Started.
+                        </Description>
+                    )}
+                </TextField>
             </form>
-
-            {/* Inline error message */}
-            {hasError && (
-                <p className="mt-1.5 text-[11px] text-red-400 text-left w-full max-w-[460px] px-1">
-                    {error}
-                </p>
-            )}
 
             {/* Premium Social Proof Avatar Section */}
             <div className="hero-social-proof mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 select-none">
