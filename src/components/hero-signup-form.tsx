@@ -86,8 +86,8 @@ export function HeroSignupForm() {
                     : "rgba(255, 255, 255, 0.1)"
     }
     const containerRef = useSquircle<HTMLDivElement>({
-        radius: 12,
-        smoothing: 0.6,
+        radius: 24,
+        smoothing: 0.85,
         border: borderConfig
     })
 
@@ -163,7 +163,8 @@ export function HeroSignupForm() {
                             type="submit"
                             variant={inputState === "success" ? "success" : "primary"}
                             size="md"
-                            radius={8}
+                            radius={20}
+                            smoothing={0.8}
                             className="py-2.5 sm:py-3 px-5 sm:px-6 flex items-center justify-center gap-2 group"
                         >
                             <span>Get Started</span>
