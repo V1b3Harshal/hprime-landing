@@ -307,6 +307,7 @@ export function useSquircle<T extends HTMLElement = HTMLDivElement>({
       // 1. Always apply clip-path so all backgrounds and children are rounded to squircle
       const path = generateSquirclePath(w, h, radius, smoothing)
       element.style.clipPath = `path('${path}')`
+      element.style.borderRadius = '0px'
 
       // 2. Handle border SVG overlay (appended as last child so it sits on top)
       const existing = element.querySelector('.cornerkit-border')

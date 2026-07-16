@@ -191,7 +191,7 @@ const FeatureCard = ({ feature }: { feature: typeof features[0] }) => {
   return (
     <div
       ref={cardRef}
-      className="relative overflow-hidden bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between select-none rounded-[24px]"
+      className="relative overflow-hidden bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between select-none"
     >
       <div className="w-full">
         <h3 className="text-[16px] sm:text-[21px] font-bold text-white tracking-tight leading-none mb-2 font-sans whitespace-nowrap overflow-hidden text-ellipsis">
