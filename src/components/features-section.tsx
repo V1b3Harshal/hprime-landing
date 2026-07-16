@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { useSquircle } from "@/lib/squircle";
 
 const features = [
   {
@@ -179,6 +182,30 @@ const features = [
   },
 ];
 
+const FeatureCard = ({ feature }: { feature: typeof features[0] }) => {
+  const cardRef = useSquircle<HTMLDivElement>({ radius: 20, smoothing: 0.6 });
+  return (
+    <div
+      ref={cardRef}
+      className="relative overflow-hidden bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between select-none"
+    >
+      <div className="w-full">
+        <h3 className="text-[16px] sm:text-[21px] font-bold text-white tracking-tight leading-none mb-2 font-sans whitespace-nowrap overflow-hidden text-ellipsis">
+          {feature.title}
+        </h3>
+        <p className="text-[#c5c5c5] text-xs sm:text-[15px] leading-snug sm:leading-relaxed font-normal font-sans pr-12 sm:pr-16">
+          {feature.description}
+        </p>
+      </div>
+
+      {/* Absolutely positioned icon at the bottom-right, perfectly proportioned */}
+      <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center pointer-events-none select-none">
+        {feature.icon}
+      </div>
+    </div>
+  );
+};
+
 export const FeaturesSection = () => {
   return (
     <section className="bg-black py-12 md:py-16 overflow-hidden">
@@ -189,24 +216,7 @@ export const FeaturesSection = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw]">
           {features.map((feature, index) => (
-            <div
-              key={index}
-              className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between select-none"
-            >
-              <div className="w-full">
-                <h3 className="text-[16px] sm:text-[21px] font-bold text-white tracking-tight leading-none mb-2 font-sans whitespace-nowrap overflow-hidden text-ellipsis">
-                  {feature.title}
-                </h3>
-                <p className="text-[#c5c5c5] text-xs sm:text-[15px] leading-snug sm:leading-relaxed font-normal font-sans pr-12 sm:pr-16">
-                  {feature.description}
-                </p>
-              </div>
-
-              {/* Absolutely positioned icon at the bottom-right, perfectly proportioned */}
-              <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center pointer-events-none select-none">
-                {feature.icon}
-              </div>
-            </div>
+            <FeatureCard key={index} feature={feature} />
           ))}
         </div>
       </div>

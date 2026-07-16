@@ -1,11 +1,10 @@
-"use client"
-
 import React, { useState } from "react"
 import { TextField } from "@/components/tailgrids/core/text-field"
 import { Label } from "@/components/tailgrids/core/label"
-import { Input } from "@/components/tailgrids/core/input"
 import { Description } from "@/components/tailgrids/core/description"
 import { Button } from "@/components/tailgrids/core/button"
+import { useSquircle } from "@/lib/squircle"
+import { cn } from "@/lib/utils"
 
 // RFC 5321 compliant email regex — blocks obvious junk/XSS payloads
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/
@@ -26,6 +25,7 @@ export function HeroSignupForm() {
     const [touched, setTouched] = useState(false)
     const [focused, setFocused] = useState(false)
     const [submitAttempted, setSubmitAttempted] = useState(false)
+
 
     const validate = (email: string): string | null => {
         if (!email) return "Email is required."
@@ -75,6 +75,28 @@ export function HeroSignupForm() {
     const showError = !!error && (focused || submitAttempted)
     const inputState = showError ? "error" : (value && !validate(value) ? "success" : "default")
 
+    const borderConfig = {
+        width: 1,
+        color: inputState === "error"
+            ? "rgba(239, 68, 68, 0.7)"
+            : inputState === "success"
+                ? "rgba(16, 185, 129, 0.7)"
+                : focused
+                    ? "rgba(255, 255, 255, 0.4)"
+                    : "rgba(255, 255, 255, 0.1)"
+    }
+    const containerRef = useSquircle<HTMLDivElement>({
+        radius: 12,
+        smoothing: 0.6,
+        border: borderConfig
+    })
+
+    const containerStateStyles = {
+        default: "focus-within:ring-4 focus-within:ring-white/5",
+        error: "focus-within:ring-4 focus-within:ring-red-500/10",
+        success: "focus-within:ring-4 focus-within:ring-emerald-500/10"
+    }
+
     return (
         <div className="flex flex-col items-center w-full px-3 sm:px-0">
             {/* Autofill override — browser injects its own bg-color; this beats it */}
@@ -108,38 +130,41 @@ export function HeroSignupForm() {
             <form onSubmit={handleSubmit} noValidate className="w-full max-w-[460px] mx-auto">
                 <TextField className="grid gap-2">
                     <Label htmlFor="hero-email" className="sr-only">Email Address</Label>
-                    <div className="flex flex-col sm:flex-row gap-2.5 w-full items-stretch">
-                        <div className="relative flex-1">
-                            <Input
-                                id="hero-email"
-                                name="email"
-                                type="email"
-                                inputMode="email"
-                                autoComplete="email"
-                                autoCapitalize="none"
-                                autoCorrect="off"
-                                spellCheck={false}
-                                maxLength={MAX_EMAIL_LENGTH}
-                                value={value}
-                                onChange={handleChange}
-                                onFocus={handleFocus}
-                                onBlur={handleBlur}
-                                placeholder="Email address"
-                                aria-label="Email address"
-                                aria-invalid={showError}
-                                state={inputState}
-                                className="h-full py-3"
-                                style={{
-                                    backgroundColor: "rgba(24, 24, 27, 0.8)",
-                                    color: "#ffffff",
-                                }}
-                            />
-                        </div>
+                    <div
+                        ref={containerRef}
+                        className={cn(
+                            "w-full flex items-center bg-zinc-950/80 p-1 sm:p-1.5 transition-all duration-300 shadow-2xl",
+                            containerStateStyles[inputState]
+                        )}
+                    >
+                        <input
+                            id="hero-email"
+                            name="email"
+                            type="email"
+                            inputMode="email"
+                            autoComplete="email"
+                            autoCapitalize="none"
+                            autoCorrect="off"
+                            spellCheck={false}
+                            maxLength={MAX_EMAIL_LENGTH}
+                            value={value}
+                            onChange={handleChange}
+                            onFocus={handleFocus}
+                            onBlur={handleBlur}
+                            placeholder="Email address"
+                            aria-label="Email address"
+                            aria-invalid={showError}
+                            className="flex-1 bg-transparent px-4 py-2 sm:py-3 text-white placeholder:text-zinc-500 text-xs sm:text-sm outline-none border-none focus:ring-0"
+                            style={{
+                                color: "#ffffff",
+                            }}
+                        />
                         <Button
                             type="submit"
                             variant={inputState === "success" ? "success" : "primary"}
-                            size="lg"
-                            className="py-3 px-6 h-full flex items-center justify-center gap-2 group"
+                            size="md"
+                            radius={8}
+                            className="py-2.5 sm:py-3 px-5 sm:px-6 flex items-center justify-center gap-2 group"
                         >
                             <span>Get Started</span>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5">
@@ -159,6 +184,7 @@ export function HeroSignupForm() {
                     )}
                 </TextField>
             </form>
+
 
             {/* Premium Social Proof Avatar Section */}
             <div className="hero-social-proof mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 select-none">

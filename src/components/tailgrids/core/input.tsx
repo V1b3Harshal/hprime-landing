@@ -2,14 +2,20 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { useSquircle } from "@/lib/squircle"
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   state?: "default" | "success" | "error"
+  radius?: number
+  smoothing?: number
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, state = "default", ...props }, ref) => {
-    const baseStyles = "w-full bg-zinc-900/80 border rounded-lg px-4 py-2.5 sm:py-3 text-white placeholder:text-zinc-500 text-xs sm:text-sm outline-none transition-all duration-300 shadow-inner"
+  ({ className, state = "default", radius = 8, smoothing = 0.6, ...props }, ref) => {
+    const inputRef = useSquircle<HTMLInputElement>({ radius, smoothing })
+    React.useImperativeHandle(ref, () => inputRef.current!)
+
+    const baseStyles = "w-full bg-zinc-900/80 border px-4 py-2.5 sm:py-3 text-white placeholder:text-zinc-500 text-xs sm:text-sm outline-none transition-all duration-300 shadow-inner"
     
     const stateStyles = {
       default: "border-white/10 focus:border-white/40 focus:ring-4 focus:ring-white/5",
@@ -19,7 +25,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <input
-        ref={ref}
+        ref={inputRef}
         className={cn(baseStyles, stateStyles[state], className)}
         {...props}
       />
@@ -27,3 +33,4 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   }
 )
 Input.displayName = "Input"
+

@@ -1,9 +1,75 @@
+"use client"
+
 import React, { useState, useEffect, useRef, useMemo } from "react"
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation } from 'swiper/modules'
 import type { Swiper as SwiperType } from 'swiper'
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "../lib/utils"
+import { useSquircle } from "@/lib/squircle"
+
+const MovieCard = ({ item, index, imgPath, title, displayRank, isDoubleDigit }: {
+    item: SliderItem
+    index: number
+    imgPath?: string
+    title?: string
+    displayRank: number
+    isDoubleDigit: boolean
+}) => {
+    const [radius, setRadius] = useState(16)
+    useEffect(() => {
+        const handleResize = () => {
+            setRadius(window.innerWidth < 768 ? 8 : 16)
+        }
+        handleResize()
+        window.addEventListener('resize', handleResize)
+        return () => window.removeEventListener('resize', handleResize)
+    }, [])
+
+    const posterRef = useSquircle<HTMLDivElement>({
+        radius,
+        smoothing: 0.6,
+        border: { width: 1, color: "rgba(255, 255, 255, 0.05)" }
+    })
+
+    return (
+        <a
+            href="https://app.hprime.xyz/"
+            className="relative block w-full aspect-[5/7] group select-none overflow-visible"
+        >
+            {/* The Poster (Behind Number) */}
+            <div
+                ref={posterRef}
+                className="relative z-0 w-full h-full overflow-hidden transition-all duration-400 group-hover:scale-100 bg-zinc-950 [transform:translateZ(0)]"
+            >
+                <div className="w-full h-full block relative">
+                    <img
+                        src={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
+                        alt={title || ''}
+                        className="object-cover w-full h-full absolute inset-0 text-transparent select-none pointer-events-none"
+                        loading={index < 4 ? "eager" : "lazy"}
+                    />
+                </div>
+                <div className="absolute inset-0 ring-0 group-hover:ring-0 pointer-events-none transition-all duration-300" />
+            </div>
+
+            {/* The Number (In Front) */}
+            <div className={cn(
+                "absolute bottom-[8%] md:bottom-[12%] z-10 pointer-events-none select-none",
+                displayRank === 1
+                    ? "left-[-2%] md:left-[2%]"
+                    : isDoubleDigit 
+                        ? "left-[-22%] md:left-[-18%]" 
+                        : "left-[-12%] md:left-[-10%]"
+            )}>
+                <span className="top-10-number">
+                    {displayRank}
+                </span>
+            </div>
+        </a>
+    )
+}
+
 
 // Import Swiper styles
 import 'swiper/css'
@@ -156,40 +222,18 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                             key={item.id}
                             className="flex items-center [transform:translateZ(0)] will-change-transform"
                         >
-                            <a
-                                href="https://app.hprime.xyz/"
-                                className="relative block w-full aspect-[5/7] group select-none overflow-visible"
-                            >
-                                {/* The Poster (Behind Number) */}
-                                <div className="relative z-0 w-full h-full rounded-[8px] md:rounded-[16px] overflow-hidden transition-all duration-400 group-hover:scale-100 border border-white/5 bg-zinc-950 [transform:translateZ(0)]">
-                                    <div className="w-full h-full block relative">
-                                        <img
-                                            src={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
-                                            alt={title || ''}
-                                            className="object-cover w-full h-full absolute inset-0 text-transparent select-none pointer-events-none"
-                                            loading={index < 4 ? "eager" : "lazy"}
-                                        />
-                                    </div>
-                                    <div className="absolute inset-0 ring-0 group-hover:ring-0 pointer-events-none transition-all duration-300 rounded-[8px] md:rounded-[16px]" />
-                                </div>
-
-                                {/* The Number (In Front) */}
-                                <div className={cn(
-                                    "absolute bottom-[8%] md:bottom-[12%] z-10 pointer-events-none select-none",
-                                    displayRank === 1
-                                        ? "left-[-2%] md:left-[2%]"
-                                        : isDoubleDigit 
-                                            ? "left-[-22%] md:left-[-18%]" 
-                                            : "left-[-12%] md:left-[-10%]"
-                                )}>
-                                    <span className="top-10-number">
-                                        {displayRank}
-                                    </span>
-                                </div>
-                            </a>
+                            <MovieCard
+                                item={item}
+                                index={index}
+                                imgPath={imgPath}
+                                title={title}
+                                displayRank={displayRank}
+                                isDoubleDigit={isDoubleDigit}
+                            />
                         </SwiperSlide>
                     )
                 })}
+
             </Swiper>
         </div>
     )
