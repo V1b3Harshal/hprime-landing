@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Button } from "./tailgrids/core/button"
+import { useSquircle } from "@/lib/squircle"
 
 // Icons
 const IconAndroid = () => (
@@ -47,6 +48,17 @@ const IconReddit = () => (
 )
 
 export function SiteFooter() {
+  const outerRef = useSquircle<HTMLDivElement>({
+    radius: 28,
+    smoothing: 0.85,
+    border: { width: 2, color: "rgba(255, 255, 255, 0.08)" }
+  })
+
+  const innerRef = useSquircle<HTMLDivElement>({
+    radius: 24,
+    smoothing: 0.85
+  })
+
   const SOCIALS = [
     { href: "https://instagram.com", label: "Instagram", icon: <IconInstagram /> },
     { href: "https://twitter.com", label: "Twitter", icon: <IconTwitter /> },
@@ -55,106 +67,169 @@ export function SiteFooter() {
     { href: "https://reddit.com", label: "Reddit", icon: <IconReddit /> },
   ]
 
+  const NAVIGATION = [
+    { label: "Home", href: "/" },
+    { label: "Trending", href: "#trending" },
+    { label: "Features", href: "#features" },
+    { label: "FAQs", href: "#faqs" },
+  ]
+
   return (
-    <div className="relative w-full bg-black z-[60]">
-      <footer
-        className="relative w-full flex flex-col justify-between overflow-hidden bg-black text-white pt-12 pb-32 md:pb-44 z-[60]"
-        aria-label="Site footer"
+    <footer className="w-full px-4 py-16 md:px-6 bg-black relative z-[60]">
+      <div
+        ref={outerRef}
+        className="mx-auto max-w-7xl overflow-hidden bg-neutral-900/10"
       >
-        {/* Aurora glow effect */}
-        <div className="absolute left-1/2 top-1/2 h-[45vh] w-[65vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-red-950/10 blur-[80px] pointer-events-none z-0" />
+        <div className="p-1">
+          <div
+            ref={innerRef}
+            className="bg-neutral-950/60 shadow-2xl"
+          >
+            <div className="px-6 py-12 sm:px-8 md:px-12 md:py-16">
+              <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+                
+                {/* Brand & Downloads Section */}
+                <div className="flex flex-col items-start lg:col-span-6">
+                  <div className="mb-6 flex items-center">
+                    <img
+                      src="/logo3.svg"
+                      alt="Hprime Logo"
+                      className="h-8 w-auto object-contain brightness-200"
+                      loading="lazy"
+                    />
+                  </div>
+                  
+                  <p className="text-zinc-400 mb-8 max-w-md text-sm leading-relaxed">
+                    Your All-in-One Cinema Experience. Discover trending series, global blockbusters, and hidden gems. Track, explore, and experience cinema like never before.
+                  </p>
 
-        {/* Giant watermark: Perfectly aligned at the bottom */}
-        <div
-          className="absolute bottom-10 md:bottom-[-20px] left-1/2 -translate-x-1/2 whitespace-nowrap z-0 select-none text-[clamp(100px,24vw,440px)] font-black tracking-tighter leading-none text-white/[0.03] pointer-events-none"
-          aria-hidden="true"
-        >
-          HPRIME
-        </div>
+                  <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto">
+                    <a
+                      href="https://app.hprime.xyz"
+                      aria-label="Download Hprime App for Android Mobile"
+                      className="w-full sm:w-auto block"
+                    >
+                      <Button
+                        variant="secondary"
+                        radius={20}
+                        smoothing={0.8}
+                        className="w-full py-3 px-6 flex items-center gap-3 text-left justify-start"
+                      >
+                        <IconAndroid />
+                        <div className="text-left leading-tight">
+                          <span className="block text-[8px] tracking-wider uppercase text-white/40 font-bold">GET IT FOR</span>
+                          <span className="block text-xs font-black text-white tracking-wide">Android Mobile</span>
+                        </div>
+                      </Button>
+                    </a>
 
-        {/* Main active content area */}
-        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 sm:px-12 md:px-16 w-full max-w-6xl mx-auto">
-          <div className="flex flex-col items-center gap-5 sm:gap-8 w-full">
-            
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-5 lg:gap-12 w-full">
-              
-              {/* Premium Android Phone and TV Download Badges using standard Button components */}
-              <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 justify-center w-full sm:w-auto">
-                <a
-                  href="https://app.hprime.xyz"
-                  aria-label="Download Hprime App for Android Mobile"
-                  className="w-[220px] sm:w-auto block"
-                >
-                  <Button
-                    variant="secondary"
-                    radius={24}
-                    smoothing={0.85}
-                    className="w-full py-3 px-6 flex items-center gap-3 text-left justify-start"
-                  >
-                    <IconAndroid />
-                    <div className="text-left leading-tight">
-                      <span className="block text-[8px] tracking-wider uppercase text-white/40 font-bold">GET IT FOR</span>
-                      <span className="block text-xs font-black text-white tracking-wide">Android Mobile</span>
-                    </div>
-                  </Button>
-                </a>
+                    <a
+                      href="https://app.hprime.xyz"
+                      aria-label="Download Hprime App for Android TV & Fire TV"
+                      className="w-full sm:w-auto block"
+                    >
+                      <Button
+                        variant="secondary"
+                        radius={20}
+                        smoothing={0.8}
+                        className="w-full py-3 px-6 flex items-center gap-3 text-left justify-start"
+                      >
+                        <IconAndroidTV />
+                        <div className="text-left leading-tight">
+                          <span className="block text-[8px] tracking-wider uppercase text-white/40 font-bold">INSTALL ON</span>
+                          <span className="block text-xs font-black text-white tracking-wide">Android TV / Fire TV</span>
+                        </div>
+                      </Button>
+                    </a>
+                  </div>
+                </div>
 
-                <a
-                  href="https://app.hprime.xyz"
-                  aria-label="Download Hprime App for Android TV & Fire TV"
-                  className="w-[220px] sm:w-auto block"
-                >
-                  <Button
-                    variant="secondary"
-                    radius={24}
-                    smoothing={0.85}
-                    className="w-full py-3 px-6 flex items-center gap-3 text-left justify-start"
-                  >
-                    <IconAndroidTV />
-                    <div className="text-left leading-tight">
-                      <span className="block text-[8px] tracking-wider uppercase text-white/40 font-bold">INSTALL ON</span>
-                      <span className="block text-xs font-black text-white tracking-wide">Android TV / Fire TV</span>
-                    </div>
-                  </Button>
-                </a>
+                {/* Navigation & Community Links */}
+                <div className="lg:col-span-6 flex flex-col sm:flex-row justify-end gap-16 md:gap-24">
+                  {/* Navigation Column */}
+                  <div className="flex flex-col gap-4">
+                    <h4 className="text-white text-sm font-bold uppercase tracking-wider">
+                      Explore
+                    </h4>
+                    <ul className="flex flex-col gap-3">
+                      {NAVIGATION.map((link, index) => (
+                        <li key={index}>
+                          <a
+                            href={link.href}
+                            className="text-zinc-400 hover:text-white text-sm transition-colors font-medium"
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Connect / Socials Column */}
+                  <div className="flex flex-col gap-4">
+                    <h4 className="text-white text-sm font-bold uppercase tracking-wider">
+                      Community
+                    </h4>
+                    <ul className="flex flex-col gap-3">
+                      {SOCIALS.map((link, index) => (
+                        <li key={index}>
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-zinc-400 hover:text-white text-sm transition-colors font-medium flex items-center gap-2"
+                          >
+                            {link.icon}
+                            <span>{link.label}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
-
-              {/* Social Icons row */}
-              <div className="flex items-center gap-3 sm:gap-4 justify-center">
-                {SOCIALS.map(({ href, label, icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-900 border border-white/5 text-zinc-400 hover:text-white hover:border-white/20 transition-all duration-200"
-                  >
-                    {icon}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Legal Links */}
-            <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-2 text-xs font-semibold text-white/45 tracking-wider select-none w-full">
-              <a href="/privacy" className="hover:text-white transition-colors uppercase text-[10px] tracking-widest font-sans">Privacy Policy</a>
-              <span className="text-white/10 select-none text-[8px]">•</span>
-              <a href="/terms" className="hover:text-white transition-colors uppercase text-[10px] tracking-widest font-sans">Terms of Service</a>
-              <span className="text-white/10 select-none text-[8px]">•</span>
-              <a href="/dmca" className="hover:text-white transition-colors uppercase text-[10px] tracking-widest font-sans">DMCA Policy</a>
-            </nav>
-
-            {/* Made with Love Badge */}
-            <div className="px-5 py-2 flex items-center gap-2 select-none mt-2 rounded-full border border-white/5 bg-zinc-950/40 text-white">
-              <span className="text-white/40 text-[9px] font-bold uppercase tracking-wider">Crafted with</span>
-              <span className="text-sm text-[#E50914] animate-pulse">❤</span>
-              <span className="text-white/40 text-[9px] font-bold uppercase tracking-wider">by</span>
-              <span className="text-white font-black text-[10px] tracking-wider uppercase ml-0.5">Harshal</span>
             </div>
           </div>
         </div>
-      </footer>
-    </div>
+
+        {/* Bottom Bar: Copyright & Legal */}
+        <div className="bg-neutral-950/80 border-t border-white/5 px-6 py-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4 z-10 relative">
+          <p className="text-zinc-500 text-sm">
+            &copy; 2026 Hprime. All rights reserved.
+          </p>
+
+          {/* Crafted with love badge */}
+          <div className="px-5 py-2 flex items-center gap-2 select-none rounded-full border border-white/5 bg-zinc-950/40 text-white">
+            <span className="text-white/40 text-[9px] font-bold uppercase tracking-wider">Crafted with</span>
+            <span className="text-sm text-[#E50914] animate-pulse">❤</span>
+            <span className="text-white/40 text-[9px] font-bold uppercase tracking-wider">by</span>
+            <span className="text-white font-black text-[10px] tracking-wider uppercase ml-0.5">Harshal</span>
+          </div>
+
+          <div className="text-zinc-500 flex flex-wrap items-center gap-4 text-xs font-semibold select-none">
+            <a
+              href="/privacy"
+              className="hover:text-white transition-colors uppercase tracking-widest font-sans"
+            >
+              Privacy Policy
+            </a>
+            <span className="bg-white/10 h-3 w-px"></span>
+            <a
+              href="/terms"
+              className="hover:text-white transition-colors uppercase tracking-widest font-sans"
+            >
+              Terms of Service
+            </a>
+            <span className="bg-white/10 h-3 w-px"></span>
+            <a
+              href="/dmca"
+              className="hover:text-white transition-colors uppercase tracking-widest font-sans"
+            >
+              DMCA Policy
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
   )
 }
