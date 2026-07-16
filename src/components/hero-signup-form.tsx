@@ -76,7 +76,7 @@ export function HeroSignupForm() {
     const inputState = showError ? "error" : (value && !validate(value) ? "success" : "default")
 
     const borderConfig = {
-        width: 1,
+        width: 2,
         color: inputState === "error"
             ? "rgba(239, 68, 68, 0.7)"
             : inputState === "success"
