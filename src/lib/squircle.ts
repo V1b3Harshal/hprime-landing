@@ -197,24 +197,12 @@ export interface UseSquircleOptions {
   border?: BorderConfig
 }
 
-function shouldOmitBackground(backgroundColor: string | undefined): boolean {
-  if (!backgroundColor) return true
-  const lowerColor = backgroundColor.toLowerCase().trim()
-  return (
-    lowerColor === 'transparent' ||
-    lowerColor === 'rgba(0, 0, 0, 0)' ||
-    lowerColor === 'rgba(0,0,0,0)'
-  )
-}
-
 export function createBorderSVG(
   width: number,
   height: number,
   radius: number,
   smoothing: number,
-  border: BorderConfig,
-  backgroundColor: string | undefined,
-  backgroundImage: string | undefined
+  border: BorderConfig
 ): SVGSVGElement | null {
   if (typeof document === 'undefined') return null
   if (!border || border.width <= 0) return null
@@ -237,17 +225,9 @@ export function createBorderSVG(
   svg.style.height = '100%'
   svg.style.pointerEvents = 'none'
   svg.style.overflow = 'hidden'
-  svg.style.zIndex = '-1'
+  svg.style.zIndex = '10' // Overlay on top of content to avoid bleeding
 
   const defs = document.createElementNS(SVG_NS, 'defs')
-
-  const clipId = 'ck-clip-' + Math.random().toString(36).substring(2, 11)
-  const clipPathEl = document.createElementNS(SVG_NS, 'clipPath')
-  clipPathEl.setAttribute('id', clipId)
-  const clipPath = document.createElementNS(SVG_NS, 'path')
-  clipPath.setAttribute('d', pathData)
-  clipPathEl.appendChild(clipPath)
-  defs.appendChild(clipPathEl)
 
   let strokeValue = color
   if (gradient && gradient.length >= 2) {
@@ -275,17 +255,6 @@ export function createBorderSVG(
 
   svg.appendChild(defs)
 
-  // Background fill
-  if (!shouldOmitBackground(backgroundColor)) {
-    const bgPath = document.createElementNS(SVG_NS, 'path')
-    bgPath.setAttribute('d', pathData)
-    bgPath.setAttribute('fill', backgroundColor!)
-    bgPath.setAttribute('stroke', backgroundColor!)
-    bgPath.setAttribute('stroke-width', '0.5')
-    bgPath.setAttribute('clip-path', `url(#${clipId})`)
-    svg.appendChild(bgPath)
-  }
-
   // Border path
   const borderPath = document.createElementNS(SVG_NS, 'path')
   borderPath.setAttribute('fill', 'none')
@@ -299,8 +268,8 @@ export function createBorderSVG(
     borderPath.setAttribute('stroke-linecap', 'round')
   } else {
     borderPath.setAttribute('d', pathData)
+    // Double the stroke width because half of it gets clipped by the parent's clip-path
     borderPath.setAttribute('stroke-width', String(borderWidth * 2))
-    borderPath.setAttribute('clip-path', `url(#${clipId})`)
 
     if (style === 'dashed') {
       borderPath.setAttribute('stroke-dasharray', '8 4')
@@ -334,49 +303,25 @@ export function useSquircle<T extends HTMLElement = HTMLDivElement>({
     let lastHeight = element.offsetHeight || 40
 
     const updateSquircle = (w: number, h: number) => {
-      // Remove any existing SVG borders first
+      // 1. Always apply clip-path so all backgrounds and children are rounded to squircle
+      const path = generateSquirclePath(w, h, radius, smoothing)
+      element.style.clipPath = `path('${path}')`
+
+      // 2. Handle border SVG overlay (appended as last child so it sits on top)
       const existing = element.querySelector('.cornerkit-border')
       if (existing) existing.remove()
 
       if (border && border.width > 0) {
-        // SVG-based border mode (eliminates anti-aliased edge fringes)
-        element.style.clipPath = ""
-
-        const style = window.getComputedStyle(element)
-        const bg = element.dataset['squircleOrigBg'] || style.backgroundColor
-        const bgImg = element.dataset['squircleOrigBgImg'] || style.backgroundImage
-
-        if (!element.dataset['squircleOrigBg']) {
-          element.dataset['squircleOrigBg'] = style.backgroundColor
-          element.dataset['squircleOrigBgImg'] = style.backgroundImage
-        }
-
-        const borderSvg = createBorderSVG(w, h, radius, smoothing, border, bg, bgImg)
+        const borderSvg = createBorderSVG(w, h, radius, smoothing, border)
         if (borderSvg) {
-          element.insertBefore(borderSvg, element.firstChild)
+          element.appendChild(borderSvg)
         }
-
-        element.style.setProperty('background-color', 'transparent', 'important')
-        element.style.setProperty('background-image', 'none', 'important')
-        element.style.setProperty('border-color', 'transparent', 'important')
-
+        
+        // Make sure position and stacking context are set up for overlay positioning
+        const style = window.getComputedStyle(element)
         const computedPosition = style.position
         if (computedPosition === 'static' || computedPosition === '') {
           element.style.position = 'relative'
-        }
-        element.style.isolation = 'isolate'
-      } else {
-        // Standard clip-path mode
-        const path = generateSquirclePath(w, h, radius, smoothing)
-        element.style.clipPath = `path('${path}')`
-
-        // Restore original background styles if present
-        const origBg = element.dataset['squircleOrigBg']
-        if (origBg) {
-          element.style.removeProperty('background-color')
-          element.style.removeProperty('background-image')
-          delete element.dataset['squircleOrigBg']
-          delete element.dataset['squircleOrigBgImg']
         }
       }
     }
@@ -405,14 +350,6 @@ export function useSquircle<T extends HTMLElement = HTMLDivElement>({
         ref.current.style.clipPath = ""
         const existing = ref.current.querySelector('.cornerkit-border')
         if (existing) existing.remove()
-        
-        const origBg = ref.current.dataset['squircleOrigBg']
-        if (origBg) {
-          ref.current.style.removeProperty('background-color')
-          ref.current.style.removeProperty('background-image')
-          delete ref.current.dataset['squircleOrigBg']
-          delete ref.current.dataset['squircleOrigBgImg']
-        }
       }
     }
   }, [radius, smoothing, borderConfigStr])

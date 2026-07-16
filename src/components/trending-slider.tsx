@@ -16,20 +16,10 @@ const MovieCard = ({ item, index, imgPath, title, displayRank, isDoubleDigit }: 
     displayRank: number
     isDoubleDigit: boolean
 }) => {
-    const [radius, setRadius] = useState(16)
-    useEffect(() => {
-        const handleResize = () => {
-            setRadius(window.innerWidth < 768 ? 8 : 16)
-        }
-        handleResize()
-        window.addEventListener('resize', handleResize)
-        return () => window.removeEventListener('resize', handleResize)
-    }, [])
-
     const posterRef = useSquircle<HTMLDivElement>({
-        radius,
-        smoothing: 0.6,
-        border: { width: 1, color: "rgba(255, 255, 255, 0.05)" }
+        radius: 24,
+        smoothing: 0.85,
+        border: { width: 2, color: "rgba(255, 255, 255, 0.08)" }
     })
 
     return (

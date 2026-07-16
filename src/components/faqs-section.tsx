@@ -16,21 +16,6 @@ import {
 } from "lucide-react";
 import { useSquircle } from "@/lib/squircle";
 
-const FaqAccordionItem = React.forwardRef<
-    React.ElementRef<typeof AccordionItem>,
-    React.ComponentPropsWithoutRef<typeof AccordionItem>
->(({ className, ...props }, ref) => {
-    const squircleRef = useSquircle<HTMLDivElement>({ radius: 16, smoothing: 0.6 })
-    React.useImperativeHandle(ref, () => squircleRef.current!)
-    return (
-        <AccordionItem
-            ref={squircleRef}
-            className={className}
-            {...props}
-        />
-    )
-})
-FaqAccordionItem.displayName = "FaqAccordionItem"
 
 
 const categories = [
@@ -94,6 +79,35 @@ const faqs = [
         content: "We are constantly expanding our index. While we don't have a direct request form yet, our smart engine dynamically prioritizes trending global content to ensure you always have access to the latest titles.",
     },
 ];
+
+const FaqCard = ({ item }: { item: typeof faqs[0] }) => {
+    const squircleRef = useSquircle<HTMLDivElement>({
+        radius: 24,
+        smoothing: 0.85,
+        border: { width: 2, color: "rgba(255, 255, 255, 0.08)" }
+    })
+    return (
+        <div
+            ref={squircleRef}
+            className="border-none bg-neutral-900/40 hover:bg-neutral-900/60 overflow-hidden transition-all duration-300 group"
+        >
+            <AccordionItem
+                value={item.id.toString()}
+                className="border-none"
+            >
+                <AccordionTrigger className="px-6 py-5 text-left text-neutral-200 hover:text-white hover:no-underline transition-colors">
+                    <span className="text-base md:text-lg font-semibold tracking-tight leading-relaxed">
+                        {item.title}
+                    </span>
+                </AccordionTrigger>
+
+                <AccordionContent className="px-6 pb-6 text-neutral-400 leading-relaxed text-sm md:text-base selection:bg-red-500/30">
+                    {item.content}
+                </AccordionContent>
+            </AccordionItem>
+        </div>
+    )
+}
 
 export function FaqsSection() {
     const [activeCategory, setActiveCategory] = React.useState("all");
@@ -159,22 +173,7 @@ export function FaqsSection() {
 
                         <Accordion className="space-y-4" collapsible type="single">
                             {filtered.map((item) => (
-                                <FaqAccordionItem
-                                    key={item.id}
-                                    className="border-none bg-neutral-900/40 hover:bg-neutral-900/60 overflow-hidden transition-all duration-300 group"
-                                    value={item.id.toString()}
-                                >
-
-                                    <AccordionTrigger className="px-6 py-5 text-left text-neutral-200 hover:text-white hover:no-underline transition-colors">
-                                        <span className="text-base md:text-lg font-semibold tracking-tight leading-relaxed">
-                                            {item.title}
-                                        </span>
-                                    </AccordionTrigger>
-
-                                    <AccordionContent className="px-6 pb-6 text-neutral-400 leading-relaxed text-sm md:text-base selection:bg-red-500/30">
-                                        {item.content}
-                                    </AccordionContent>
-                                </FaqAccordionItem>
+                                <FaqCard key={item.id} item={item} />
                             ))}
                         </Accordion>
                     </div>

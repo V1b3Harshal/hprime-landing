@@ -184,9 +184,9 @@ const features = [
 
 const FeatureCard = ({ feature }: { feature: typeof features[0] }) => {
   const cardRef = useSquircle<HTMLDivElement>({
-    radius: 20,
-    smoothing: 0.6,
-    border: { width: 1, color: "rgba(255, 255, 255, 0.08)" }
+    radius: 24,
+    smoothing: 0.85,
+    border: { width: 2, color: "rgba(255, 255, 255, 0.08)" }
   });
   return (
     <div
