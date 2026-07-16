@@ -191,7 +191,7 @@ const FeatureCard = ({ feature }: { feature: typeof features[0] }) => {
   return (
     <div
       ref={cardRef}
-      className="relative overflow-hidden bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between select-none"
+      className="relative overflow-hidden bg-gradient-to-br from-[#192247] to-[#111322] p-5 sm:p-6 min-h-[140px] sm:min-h-[200px] flex flex-col justify-between select-none rounded-[24px]"
     >
       <div className="w-full">
         <h3 className="text-[16px] sm:text-[21px] font-bold text-white tracking-tight leading-none mb-2 font-sans whitespace-nowrap overflow-hidden text-ellipsis">
@@ -212,13 +212,13 @@ const FeatureCard = ({ feature }: { feature: typeof features[0] }) => {
 
 export const FeaturesSection = () => {
   return (
-    <section id="features" className="bg-black py-12 md:py-16 overflow-hidden">
+    <section id="features" className="bg-black py-4 md:py-8 lg:py-10 overflow-hidden">
       <div className="w-full max-w-[1920px] mx-auto">
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-8 font-sans px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw] select-none">
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3 md:mb-4 font-sans px-6 md:px-16 lg:px-[9.25rem] select-none">
           More Reasons to Join
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-16 lg:px-[9.25rem]">
           {features.map((feature, index) => (
             <FeatureCard key={index} feature={feature} />
           ))}

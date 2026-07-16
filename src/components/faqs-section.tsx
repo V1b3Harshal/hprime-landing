@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react"
 import {
     Accordion,
@@ -5,116 +7,104 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/components/ui/accordion"
-import { useSquircle } from "@/lib/squircle"
 
 const faqs = [
     {
-        id: 1,
+        id: "item-1",
         title: "Is Hprime free to use?",
         content: "Yes! Hprime is a community-driven platform. Creating an account is completely free — no credit card required. Some premium features may be introduced in the future.",
     },
     {
-        id: 2,
+        id: "item-2",
         title: "How is Hprime different from other platforms?",
         content: "Hprime combines discovery, tracking, and community in one place. Think of it as your personal cinema companion — you get smart recommendations, trending lists, detailed cast & crew info, and a beautiful interface to explore global entertainment.",
     },
     {
-        id: 3,
+        id: "item-3",
         title: "What devices does it support?",
         content: "Hprime works beautifully on any modern web browser (Chrome, Firefox, Safari, Edge) across PC, Tablets, and Mobile phones. Our platform is optimized for a fast, responsive experience on every screen size.",
     },
     {
-        id: 4,
+        id: "item-4",
         title: "Can I track movies and shows I've watched?",
         content: "Absolutely! Hprime lets you build your personal watchlist, mark titles as watched, and get recommendations based on your taste. Your cinema journey is always saved.",
     },
     {
-        id: 7,
+        id: "item-5",
         title: "How do I report incorrect or missing metadata?",
         content: "If you spot incorrect metadata, missing cast details, or an issue with information, you can use the 'Global Feedback' button (the floating badge) to report it. Our community moderators verify and update metadata regularly.",
     },
     {
-        id: 8,
+        id: "item-6",
         title: "Can I request a movie or show to be indexed?",
         content: "We are constantly expanding our index. While we don't have a direct request form yet, our smart engine dynamically prioritizes trending global content to ensure you always have access to the latest titles.",
     },
 ]
 
-const FaqAccordionItem = ({ item }: { item: typeof faqs[0] }) => {
-    const itemRef = useSquircle<HTMLDivElement>({
-        radius: 24,
-        smoothing: 0.85,
-        border: { width: 2, color: "rgba(255, 255, 255, 0.08)" }
-    })
-
-    return (
-        <AccordionItem
-            ref={itemRef}
-            value={item.id.toString()}
-            className="border-none bg-neutral-900/40 hover:bg-neutral-900/60 overflow-hidden transition-all duration-300 group"
-        >
-            <AccordionTrigger className="px-6 py-5 text-left text-neutral-200 hover:text-white hover:no-underline transition-colors [&>svg]:hidden">
-                <span className="text-base md:text-lg font-semibold tracking-tight leading-relaxed pr-4 flex-1">
-                    {item.title}
-                </span>
-                <div className="text-zinc-500 ml-auto flex shrink-0 items-center justify-center">
-                    {/* Plus SVG */}
-                    <svg 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        width="16" 
-                        height="16" 
-                        viewBox="0 0 24 24" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        strokeWidth="2.5" 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        className="block size-4 group-data-[state=open]:hidden transition-transform duration-200"
-                    >
-                        <line x1="12" y1="5" x2="12" y2="19"></line>
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                    {/* Minus SVG */}
-                    <svg 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        width="16" 
-                        height="16" 
-                        viewBox="0 0 24 24" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        strokeWidth="2.5" 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        className="hidden size-4 group-data-[state=open]:block transition-transform duration-200"
-                    >
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                </div>
-            </AccordionTrigger>
-            <AccordionContent className="px-6 pb-6 text-neutral-400 leading-relaxed text-sm md:text-base selection:bg-red-500/30">
-                {item.content}
-            </AccordionContent>
-        </AccordionItem>
-    )
-}
-
 export function FaqsSection() {
     return (
-        <section id="faqs" className="mx-auto w-full max-w-4xl px-4 py-16 md:py-24 bg-black relative z-[60]">
-            <div className="mb-12 flex flex-col items-center text-center">
-                <span className="bg-zinc-800/60 border border-white/5 text-zinc-300 mb-6 inline-flex items-center rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider">
-                    General Support
-                </span>
-                <h2 className="text-white max-w-2xl text-3xl font-black tracking-tight md:text-5xl leading-tight">
+        <section id="faqs" className="w-full bg-black py-4 md:py-10 lg:py-12 relative z-[60] font-sans">
+            <div className="w-full max-w-[1920px] mx-auto">
+                <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3 md:mb-4 font-sans px-6 md:px-16 lg:px-[9.25rem] select-none text-left">
                     Frequently Asked Questions
                 </h2>
+                
+                <div className="px-6 md:px-16 lg:px-[9.25rem]">
+                    <Accordion type="single" collapsible defaultValue="item-1" className="w-full flex flex-col gap-2 font-sans">
+                        {faqs.map((faq) => (
+                            <AccordionItem
+                                key={faq.id}
+                                value={faq.id}
+                                className="bg-zinc-900/20 border-b border-white/5 px-6 rounded-none transition-all duration-300 group font-sans"
+                            >
+                                <AccordionTrigger className="group flex items-center py-6 hover:no-underline [&>svg]:hidden font-sans">
+                                    <span className="text-white pr-4 text-left text-base font-bold md:text-lg tracking-tight font-sans">
+                                        {faq.title}
+                                    </span>
+                                    <div className="text-zinc-400 ml-auto flex shrink-0 items-center justify-center">
+                                        {/* Plus SVG */}
+                                        <svg 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            width="16" 
+                                            height="16" 
+                                            viewBox="0 0 24 24" 
+                                            fill="none" 
+                                            stroke="currentColor" 
+                                            strokeWidth="2.5" 
+                                            strokeLinecap="round" 
+                                            strokeLinejoin="round" 
+                                            className="block size-4 group-data-[state=open]:hidden transition-transform duration-200"
+                                        >
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                        {/* Minus SVG */}
+                                        <svg 
+                                            xmlns="http://www.w3.org/2000/svg" 
+                                            width="16" 
+                                            height="16" 
+                                            viewBox="0 0 24 24" 
+                                            fill="none" 
+                                            stroke="currentColor" 
+                                            strokeWidth="2.5" 
+                                            strokeLinecap="round" 
+                                            strokeLinejoin="round" 
+                                            className="hidden group-data-[state=open]:block size-4 transition-transform duration-200"
+                                        >
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </div>
+                                </AccordionTrigger>
+                                <AccordionContent className="pt-0 pb-6 font-sans">
+                                    <p className="text-zinc-400 text-sm leading-relaxed md:text-base selection:bg-red-500/30 font-sans">
+                                        {faq.content}
+                                    </p>
+                                </AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
+                </div>
             </div>
-
-            <Accordion type="single" collapsible className="w-full space-y-4">
-                {faqs.map((faq) => (
-                    <FaqAccordionItem key={faq.id} item={faq} />
-                ))}
-            </Accordion>
         </section>
     )
 }

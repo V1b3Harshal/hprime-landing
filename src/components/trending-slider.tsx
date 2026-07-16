@@ -1,69 +1,7 @@
 "use client"
 
-import React, { useState, useEffect, useRef, useMemo } from "react"
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation } from 'swiper/modules'
-import type { Swiper as SwiperType } from 'swiper'
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import React, { useState, useEffect, useRef } from "react"
 import { cn } from "../lib/utils"
-import { useSquircle } from "@/lib/squircle"
-
-const MovieCard = ({ item, index, imgPath, title, displayRank, isDoubleDigit }: {
-    item: SliderItem
-    index: number
-    imgPath?: string
-    title?: string
-    displayRank: number
-    isDoubleDigit: boolean
-}) => {
-    const posterRef = useSquircle<HTMLDivElement>({
-        radius: 24,
-        smoothing: 0.85,
-        border: { width: 2, color: "rgba(255, 255, 255, 0.08)" }
-    })
-
-    return (
-        <a
-            href="https://app.hprime.xyz/"
-            className="relative block w-full aspect-[5/7] group select-none overflow-visible"
-        >
-            {/* The Poster (Behind Number) */}
-            <div
-                ref={posterRef}
-                className="relative z-0 w-full h-full overflow-hidden transition-all duration-400 group-hover:scale-100 bg-zinc-950 [transform:translateZ(0)]"
-            >
-                <div className="w-full h-full block relative">
-                    <img
-                        src={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
-                        alt={title || ''}
-                        className="object-cover w-full h-full absolute inset-0 text-transparent select-none pointer-events-none"
-                        loading={index < 4 ? "eager" : "lazy"}
-                    />
-                </div>
-                <div className="absolute inset-0 ring-0 group-hover:ring-0 pointer-events-none transition-all duration-300" />
-            </div>
-
-            {/* The Number (In Front) */}
-            <div className={cn(
-                "absolute bottom-[8%] md:bottom-[12%] z-10 pointer-events-none select-none",
-                displayRank === 1
-                    ? "left-[-2%] md:left-[2%]"
-                    : isDoubleDigit 
-                        ? "left-[-22%] md:left-[-18%]" 
-                        : "left-[-12%] md:left-[-10%]"
-            )}>
-                <span className="top-10-number">
-                    {displayRank}
-                </span>
-            </div>
-        </a>
-    )
-}
-
-
-// Import Swiper styles
-import 'swiper/css'
-import 'swiper/css/navigation'
 
 interface SliderItem {
     id: string | number;
@@ -77,154 +15,298 @@ interface SliderItem {
     [key: string]: unknown;
 }
 
+const MovieCard = ({ item, index, imgPath, title, displayRank }: {
+    item: SliderItem
+    index: number
+    imgPath?: string
+    title?: string
+    displayRank: number
+}) => {
+    return (
+        <a
+            href="https://app.hprime.xyz/"
+            className="relative block w-full h-full group select-none overflow-visible font-sans"
+            style={{
+                transition: "transform 0.2s ease-in-out",
+                cursor: "pointer",
+            }}
+        >
+            {/* Movie Poster Thumbnail with fluid inline SVG squaricle clipping */}
+            <div className="relative z-10 w-full h-full bg-zinc-950 font-sans">
+                {/* Mobile SVG Image with Squircle Clip */}
+                <svg viewBox="0 0 120 168" className="block md:hidden w-full h-full select-none pointer-events-none">
+                    <defs>
+                        <clipPath id={`clip-mobile-${displayRank}`}>
+                            <path d="M 90.4 0 c 12.77 0 19.15 0 23.51 3.43 a 16 16 0 0 1 2.66 2.66 c 3.43 4.36 3.43 10.74 3.43 23.51 L 120 138.4 c 0 12.77 0 19.15 -3.43 23.51 a 16 16 0 0 1 -2.66 2.66 c -4.36 3.43 -10.74 3.43 -23.51 3.43 L 29.6 168 c -12.77 0 -19.15 0 -23.51 -3.43 a 16 16 0 0 1 -2.66 -2.66 c -3.43 -4.36 -3.43 -10.74 -3.43 -23.51 L 0 29.6 c 0 -12.77 0 -19.15 3.43 -23.51 a 16 16 0 0 1 2.66 -2.66 c 4.36 -3.43 10.74 -3.43 23.51 -3.43 Z" />
+                        </clipPath>
+                    </defs>
+                    <image
+                        href={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
+                        width="120"
+                        height="168"
+                        preserveAspectRatio="xMidYMid slice"
+                        clipPath={`url(#clip-mobile-${displayRank})`}
+                        className="w-full h-full select-none pointer-events-none"
+                    />
+                    <path
+                        fill="none"
+                        stroke="rgba(255, 255, 255, 0.08)"
+                        strokeWidth="4" 
+                        d="M 90.4 0 c 12.77 0 19.15 0 23.51 3.43 a 16 16 0 0 1 2.66 2.66 c 3.43 4.36 3.43 10.74 3.43 23.51 L 120 138.4 c 0 12.77 0 19.15 -3.43 23.51 a 16 16 0 0 1 -2.66 2.66 c -4.36 3.43 -10.74 3.43 -23.51 3.43 L 29.6 168 c -12.77 0 -19.15 0 -23.51 -3.43 a 16 16 0 0 1 -2.66 -2.66 c -3.43 -4.36 -3.43 -10.74 -3.43 -23.51 L 0 29.6 c 0 -12.77 0 -19.15 3.43 -23.51 a 16 16 0 0 1 2.66 -2.66 c 4.36 -3.43 10.74 -3.43 23.51 -3.43 Z"
+                        vectorEffect="non-scaling-stroke"
+                    />
+                </svg>
+
+                {/* Tablet SVG Image with Squircle Clip */}
+                <svg viewBox="0 0 160 224" className="hidden md:block lg:hidden w-full h-full select-none pointer-events-none">
+                    <defs>
+                        <clipPath id={`clip-tablet-${displayRank}`}>
+                            <path d="M 123 0 c 15.96 0 23.94 0 29.38 4.29 a 20 20 0 0 1 3.32 3.32 c 4.29 5.45 4.29 13.42 4.29 29.38 L 160 187 c 0 15.96 0 23.94 -4.29 29.38 a 20 20 0 0 1 -3.32 3.32 c -5.45 4.29 -13.42 4.29 -29.38 4.29 L 37 224 c -15.96 0 -23.94 0 -29.38 -4.29 a 20 20 0 0 1 -3.32 -3.32 c -4.29 -5.45 -4.29 -13.42 -4.29 -29.38 L 0 37 c 0 -15.96 0 -23.94 4.29 -29.38 a 20 20 0 0 1 3.32 -3.32 c 5.45 -4.29 13.42 -4.29 29.38 -4.29 Z" />
+                        </clipPath>
+                    </defs>
+                    <image
+                        href={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
+                        width="160"
+                        height="224"
+                        preserveAspectRatio="xMidYMid slice"
+                        clipPath={`url(#clip-tablet-${displayRank})`}
+                        className="w-full h-full select-none pointer-events-none"
+                    />
+                    <path
+                        fill="none"
+                        stroke="rgba(255, 255, 255, 0.08)"
+                        strokeWidth="4" 
+                        d="M 123 0 c 15.96 0 23.94 0 29.38 4.29 a 20 20 0 0 1 3.32 3.32 c 4.29 5.45 4.29 13.42 4.29 29.38 L 160 187 c 0 15.96 0 23.94 -4.29 29.38 a 20 20 0 0 1 -3.32 3.32 c -5.45 4.29 -13.42 4.29 -29.38 4.29 L 37 224 c -15.96 0 -23.94 0 -29.38 -4.29 a 20 20 0 0 1 -3.32 -3.32 c -4.29 -5.45 -4.29 -13.42 -4.29 -29.38 L 0 37 c 0 -15.96 0 -23.94 4.29 -29.38 a 20 20 0 0 1 3.32 -3.32 c 5.45 -4.29 13.42 -4.29 29.38 -4.29 Z"
+                        vectorEffect="non-scaling-stroke"
+                    />
+                </svg>
+
+                {/* Desktop SVG Image with Squircle Clip */}
+                <svg viewBox="0 0 200 280" className="hidden lg:block w-full h-full select-none pointer-events-none">
+                    <defs>
+                        <clipPath id={`clip-desktop-${displayRank}`}>
+                            <path d="M 151.9 0 c 20.74 0 31.12 0 38.2 5.58 a 26 26 0 0 1 4.32 4.32 c 5.58 7.08 5.58 17.45 5.58 38.2 L 200 231.9 c 0 20.74 0 31.12 -5.58 38.2 a 26 26 0 0 1 -4.32 4.32 c -7.08 5.58 -17.45 5.58 -38.2 5.58 L 48.1 280 c -20.74 0 -31.12 0 -38.2 -5.58 a 26 26 0 0 1 -4.32 -4.32 c -5.58 -7.08 -5.58 -17.45 -5.58 -38.2 L 0 48.1 c 0 -20.74 0 -31.12 5.58 -38.2 a 26 26 0 0 1 4.32 -4.32 c 7.08 -5.58 17.45 -5.58 38.2 -5.58 Z" />
+                        </clipPath>
+                    </defs>
+                    <image
+                        href={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
+                        width="200"
+                        height="280"
+                        preserveAspectRatio="xMidYMid slice"
+                        clipPath={`url(#clip-desktop-${displayRank})`}
+                        className="w-full h-full select-none pointer-events-none"
+                    />
+                    <path
+                        fill="none"
+                        stroke="rgba(255, 255, 255, 0.08)"
+                        strokeWidth="4" 
+                        d="M 151.9 0 c 20.74 0 31.12 0 38.2 5.58 a 26 26 0 0 1 4.32 4.32 c 5.58 7.08 5.58 17.45 5.58 38.2 L 200 231.9 c 0 20.74 0 31.12 -5.58 38.2 a 26 26 0 0 1 -4.32 4.32 c -7.08 5.58 -17.45 5.58 -38.2 5.58 L 48.1 280 c -20.74 0 -31.12 0 -38.2 -5.58 a 26 26 0 0 1 -4.32 -4.32 c -5.58 -7.08 -5.58 -17.45 -5.58 -38.2 L 0 48.1 c 0 -20.74 0 -31.12 5.58 -38.2 a 26 26 0 0 1 4.32 -4.32 c 7.08 -5.58 17.45 -5.58 38.2 -5.58 Z"
+                        vectorEffect="non-scaling-stroke"
+                    />
+                </svg>
+            </div>
+
+            {/* Giant Rank Number Overlay */}
+            <span
+                className="absolute z-25 bottom-0 left-[-0.75rem] md:left-[-1.1rem] lg:left-[-1.5rem] font-sans text-[4.5rem] md:text-[5.5rem] lg:text-[7rem]"
+            >
+                <span className="relative" style={{ boxSizing: "border-box" }}>
+                    <span
+                        className="sr-only"
+                        style={{
+                            boxSizing: "border-box",
+                            overflow: "hidden",
+                            whiteSpace: "nowrap",
+                            clip: "rect(0px, 0px, 0px, 0px)",
+                            clipPath: "inset(50%)",
+                            height: "1px",
+                            position: "absolute",
+                            width: "1px",
+                        }}
+                    >
+                        {displayRank}
+                    </span>
+                    <span
+                        aria-hidden="true"
+                        style={{
+                            boxSizing: "border-box",
+                            WebkitTextStroke: "0.0625rem rgb(255, 255, 255)",
+                            lineHeight: 1,
+                            display: "inline-block",
+                            height: "1em",
+                            position: "relative",
+                            fontWeight: 700,
+                            color: "rgb(0, 0, 0)",
+                            textShadow: "rgba(0, 0, 0, 0.5) 0px 0px 1.5rem",
+                            fontFamily: '"Netflix Sans", "Helvetica Neue", "Segoe UI", Roboto, Ubuntu, sans-serif',
+                        }}
+                    >
+                        {displayRank}
+                    </span>
+                </span>
+            </span>
+        </a>
+    )
+}
+
 interface TrendingSliderProps {
     items: SliderItem[]
 }
 
 export function TrendingSlider({ items }: TrendingSliderProps) {
-    const swiperRef = useRef<SwiperType>(null)
-    const [sliderItems, setSliderItems] = useState<SliderItem[]>(items)
+    const containerRef = useRef<HTMLDivElement>(null)
     const [isBeginning, setIsBeginning] = useState(true)
     const [isEnd, setIsEnd] = useState(false)
 
-    useEffect(() => {
+    const checkScroll = () => {
+        const el = containerRef.current
+        if (!el) return
+        setIsBeginning(el.scrollLeft <= 8)
+        setIsEnd(el.scrollWidth - el.clientWidth - el.scrollLeft <= 8)
+    }
 
-        // Client-side fetch removed to prioritize SSR data and avoid late loading flashes.
-        // Data is now fetched at build/SSR time by Astro and passed as `items`.
+    useEffect(() => {
+        const el = containerRef.current
+        if (!el) return
+        el.addEventListener("scroll", checkScroll, { passive: true })
+        
+        // Initial check after paint
+        setTimeout(checkScroll, 150)
+
+        window.addEventListener("resize", checkScroll)
+
+        return () => {
+            el.removeEventListener("scroll", checkScroll)
+            window.removeEventListener("resize", checkScroll)
+        }
     }, [items])
 
-    const maskStyle = useMemo(() => {
-        if (isBeginning) return { WebkitMaskImage: 'linear-gradient(to right, black 85%, transparent 100%)', maskImage: 'linear-gradient(to right, black 85%, transparent 100%)' }
-        if (isEnd) return { WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 100%)', maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 100%)' }
-        return { WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)', maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)' }
-    }, [isBeginning, isEnd])
+    const scroll = (direction: "left" | "right") => {
+        const el = containerRef.current
+        if (!el) return
+        const scrollAmount = el.clientWidth * 0.75
+        el.scrollBy({
+            left: direction === "left" ? -scrollAmount : scrollAmount,
+            behavior: "smooth"
+        })
+    }
 
     return (
-        <div className={cn(
-            "relative group/slider px-[4vw] md:px-[6vw] lg:px-[8vw] min-[1440px]:px-[10vw] min-[1920px]:px-[12vw]",
-            "opacity-100"
-        )}>
-            {/* Left Button */}
-            <button
-                onClick={() => swiperRef.current?.slidePrev()}
-                className={cn(
-                    "absolute z-30 flex items-center justify-center transition-all duration-300",
-                    "top-1/2 -translate-y-1/2",
-                    "left-[1vw] md:left-[3vw] lg:left-[5vw]",
-                    "w-[24px] h-[60px] md:h-[80px] rounded-[256px]",
-                    "bg-white/10 hover:bg-white/20 md:bg-gray-500/40 md:hover:bg-gray-500/60 backdrop-blur-sm",
-                    "text-white",
-                    "cursor-pointer flex",
-                    isBeginning && "opacity-0 pointer-events-none"
-                )}
-                disabled={isBeginning}
-            >
-                <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
-            </button>
-
-            {/* Right Button */}
-            <button
-                onClick={() => swiperRef.current?.slideNext()}
-                className={cn(
-                    "absolute z-30 flex items-center justify-center transition-all duration-300",
-                    "top-1/2 -translate-y-1/2",
-                    "right-[1vw] md:right-[3vw] lg:right-[5vw]",
-                    "w-[24px] h-[60px] md:h-[80px] rounded-[256px]",
-                    "bg-white/10 hover:bg-white/20 md:bg-gray-500/40 md:hover:bg-gray-500/60 backdrop-blur-sm",
-                    "text-white",
-                    "cursor-pointer flex",
-                    isEnd && "opacity-0 pointer-events-none"
-                )}
-                disabled={isEnd}
-            >
-                <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
-            </button>
-
-            <Swiper
-                modules={[Navigation]}
-                onBeforeInit={(swiper: SwiperType) => {
-                    swiperRef.current = swiper
-                }}
-                onAfterInit={(swiper: SwiperType) => {
-                    setIsBeginning(swiper.isBeginning)
-                    setIsEnd(swiper.isEnd)
-                }}
-                onSlideChange={(swiper: SwiperType) => {
-                    setIsBeginning(swiper.isBeginning)
-                    setIsEnd(swiper.isEnd)
-                }}
-                breakpoints={{
-                    0: {
-                        slidesPerView: 2.2,
-                        spaceBetween: 8,
-                        slidesPerGroup: 1
-                    },
-                    380: {
-                        slidesPerView: 2.7,
-                        spaceBetween: 10,
-                        slidesPerGroup: 1
-                    },
-                    480: {
-                        slidesPerView: 3.2,
-                        spaceBetween: 12,
-                        slidesPerGroup: 1
-                    },
-                    640: {
-                        slidesPerView: 3.8,
-                        spaceBetween: 16,
-                        slidesPerGroup: 1
-                    },
-                    768: {
-                        slidesPerView: 4.2,
-                        spaceBetween: 24,
-                        slidesPerGroup: 1
-                    },
-                    1024: {
-                        slidesPerView: 5.2,
-                        spaceBetween: 32,
-                        slidesPerGroup: 1
-                    },
-                    1440: {
-                        slidesPerView: 5.5,
-                        spaceBetween: 32,
-                        slidesPerGroup: 1
-                    },
-                    1920: {
-                        slidesPerView: 6.5,
-                        spaceBetween: 32,
-                        slidesPerGroup: 1
+        <div className="relative group/slider w-full font-sans max-w-[1920px] mx-auto">
+            {/* Custom Styles for Responsive Squircles */}
+            <style dangerouslySetInnerHTML={{ __html: `
+                .squircle-clip {
+                    clip-path: url(#card-squircle-clip-mobile) !important;
+                    -webkit-clip-path: url(#card-squircle-clip-mobile) !important;
+                }
+                @media (min-width: 768px) {
+                    .squircle-clip {
+                        clip-path: url(#card-squircle-clip-tablet) !important;
+                        -webkit-clip-path: url(#card-squircle-clip-tablet) !important;
                     }
-                }}
-                className="w-full !overflow-visible !py-2 [transform:translateZ(0)]"
-                wrapperClass="swiper-wrapper [transform:translateZ(0)] will-change-transform"
-                style={maskStyle}
-            >
-                {sliderItems.map((item, index) => {
-                    const isMovie = item.media_type === 'movie' || !item.media_type
-                    const route = isMovie ? 'movie' : 'tv'
-                    const imgPath = item.posterPath || item.poster_path
-                    const title = item.title || item.name
-                    const displayRank = index + 1
-                    const isDoubleDigit = displayRank >= 10
+                }
+                @media (min-width: 1024px) {
+                    .squircle-clip {
+                        clip-path: url(#card-squircle-clip-desktop) !important;
+                        -webkit-clip-path: url(#card-squircle-clip-desktop) !important;
+                    }
+                }
+            `}} />
 
-                    return (
-                        <SwiperSlide
-                            key={item.id}
-                            className="flex items-center [transform:translateZ(0)] will-change-transform"
-                        >
-                            <MovieCard
-                                item={item}
-                                index={index}
-                                imgPath={imgPath}
-                                title={title}
-                                displayRank={displayRank}
-                                isDoubleDigit={isDoubleDigit}
-                            />
-                        </SwiperSlide>
-                    )
-                })}
+            {/* SVG Defs for Static Squaricle clipping - rendered once for all cards */}
+            <svg width="0" height="0" className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
+                <defs>
+                    <clipPath id="card-squircle-clip-mobile" clipPathUnits="userSpaceOnUse">
+                        <path d="M 90.4 0 c 12.77 0 19.15 0 23.51 3.43 a 16 16 0 0 1 2.66 2.66 c 3.43 4.36 3.43 10.74 3.43 23.51 L 120 138.4 c 0 12.77 0 19.15 -3.43 23.51 a 16 16 0 0 1 -2.66 2.66 c -4.36 3.43 -10.74 3.43 -23.51 3.43 L 29.6 168 c -12.77 0 -19.15 0 -23.51 -3.43 a 16 16 0 0 1 -2.66 -2.66 c -3.43 -4.36 -3.43 -10.74 -3.43 -23.51 L 0 29.6 c 0 -12.77 0 -19.15 3.43 -23.51 a 16 16 0 0 1 2.66 -2.66 c 4.36 -3.43 10.74 -3.43 23.51 -3.43 Z" />
+                    </clipPath>
+                    <clipPath id="card-squircle-clip-tablet" clipPathUnits="userSpaceOnUse">
+                        <path d="M 123 0 c 15.96 0 23.94 0 29.38 4.29 a 20 20 0 0 1 3.32 3.32 c 4.29 5.45 4.29 13.42 4.29 29.38 L 160 187 c 0 15.96 0 23.94 -4.29 29.38 a 20 20 0 0 1 -3.32 3.32 c -5.45 4.29 -13.42 4.29 -29.38 4.29 L 37 224 c -15.96 0 -23.94 0 -29.38 -4.29 a 20 20 0 0 1 -3.32 -3.32 c -4.29 -5.45 -4.29 -13.42 -4.29 -29.38 L 0 37 c 0 -15.96 0 -23.94 4.29 -29.38 a 20 20 0 0 1 3.32 -3.32 c 5.45 -4.29 13.42 -4.29 29.38 -4.29 Z" />
+                    </clipPath>
+                    <clipPath id="card-squircle-clip-desktop" clipPathUnits="userSpaceOnUse">
+                        <path d="M 151.9 0 c 20.74 0 31.12 0 38.2 5.58 a 26 26 0 0 1 4.32 4.32 c 5.58 7.08 5.58 17.45 5.58 38.2 L 200 231.9 c 0 20.74 0 31.12 -5.58 38.2 a 26 26 0 0 1 -4.32 4.32 c -7.08 5.58 -17.45 5.58 -38.2 5.58 L 48.1 280 c -20.74 0 -31.12 0 -38.2 -5.58 a 26 26 0 0 1 -4.32 -4.32 c -5.58 -7.08 -5.58 -17.45 -5.58 -38.2 L 0 48.1 c 0 -20.74 0 -31.12 5.58 -38.2 a 26 26 0 0 1 4.32 -4.32 c 7.08 -5.58 17.45 -5.58 38.2 -5.58 Z" />
+                    </clipPath>
+                </defs>
+            </svg>
 
-            </Swiper>
+            {/* Viewport container: aligned exactly with the page layout margins */}
+            <div className="mx-auto w-full relative max-w-[calc(100%-3rem)] md:max-w-[calc(100%-8rem)] lg:max-w-[calc(100%-18.5rem)] overflow-hidden">
+                {/* Native Snap Horizontal Scroll List with start padding matching rank offsets to prevent number clipping */}
+                <div
+                    ref={containerRef}
+                    className="w-full flex overflow-x-auto pb-3 md:pb-6 scroll-smooth snap-x snap-mandatory scrollbar-none [transform:translateZ(0)] pl-[0.75rem] md:pl-[1.1rem] lg:pl-[1.5rem] pr-[0.75rem] md:pr-[1.1rem] lg:pr-[1.5rem] scroll-pl-[0.75rem] md:scroll-pl-[1.1rem] lg:scroll-pl-[1.5rem] gap-[1.25rem] md:gap-[1.5rem] lg:gap-[2rem]"
+                >
+                    {items.map((item, index) => {
+                        const imgPath = item.posterPath || item.poster_path
+                        const title = item.title || item.name
+                        const displayRank = index + 1
+
+                        return (
+                            <div
+                                key={item.id}
+                                className="flex-shrink-0 w-[calc((100%-2.5rem)/3)] max-w-[7rem] md:w-[calc((100%-6rem)/5)] md:max-w-[8.75rem] lg:w-[calc((100%-12rem)/7)] lg:max-w-[11.25rem] h-auto aspect-[2/3] snap-start relative overflow-visible font-sans py-2"
+                            >
+                                <MovieCard
+                                    item={item}
+                                    index={index}
+                                    imgPath={imgPath}
+                                    title={title}
+                                    displayRank={displayRank}
+                                />
+                            </div>
+                        )
+                    })}
+                </div>
+
+                {/* Left Navigation Button & Mask Overlay - placed at inner 148px edge to clip cards on its inner side */}
+                <div 
+                    className={cn(
+                        "absolute z-30",
+                        "top-0 bottom-[12px] md:bottom-[24px]",
+                        "left-0",
+                        "w-[2rem] md:w-[2.5rem] lg:w-[3.5rem]",
+                        "bg-black",
+                        "flex items-center justify-start pl-1 md:pl-2",
+                        "transition-opacity duration-300 ease-in-out pointer-events-none",
+                        isBeginning ? "opacity-0" : "opacity-100"
+                    )}
+                >
+                    <button
+                        onClick={() => scroll("left")}
+                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer"
+                        disabled={isBeginning}
+                        aria-label="Previous"
+                    >
+                        <svg height="18" width="18" className="md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path clipRule="evenodd" d="m8.414 12 7.293 7.293-1.414 1.414-8-8a1 1 0 0 1 0-1.414l8-8 1.414 1.414z" fill="currentColor" fillRule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+
+                {/* Right Navigation Button & Mask Overlay - placed at inner 148px edge to clip cards on its inner side */}
+                <div 
+                    className={cn(
+                        "absolute z-30",
+                        "top-0 bottom-[12px] md:bottom-[24px]",
+                        "right-0",
+                        "w-[2rem] md:w-[2.5rem] lg:w-[3.5rem]",
+                        "bg-black",
+                        "flex items-center justify-end pr-1 md:pr-2",
+                        "transition-opacity duration-300 ease-in-out pointer-events-none",
+                        isEnd ? "opacity-0" : "opacity-100"
+                    )}
+                >
+                    <button
+                        onClick={() => scroll("right")}
+                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer"
+                        disabled={isEnd}
+                        aria-label="Next"
+                    >
+                        <svg height="18" width="18" className="md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path clipRule="evenodd" d="m15.586 12-7.293 7.293 1.414 1.414 8-8a1 1 0 0 0 0-1.414l-8-8-1.414 1.414z" fill="currentColor" fillRule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
     )
 }

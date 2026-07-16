@@ -133,7 +133,7 @@ export function HeroSignupForm() {
                     <div
                         ref={containerRef}
                         className={cn(
-                            "w-full flex items-center bg-zinc-950/80 p-1 sm:p-1.5 transition-all duration-300 shadow-2xl",
+                            "w-full flex items-center bg-zinc-950/80 p-1 sm:p-1.5 transition-all duration-300 shadow-2xl rounded-[1.5rem]",
                             containerStateStyles[inputState]
                         )}
                     >
@@ -165,7 +165,7 @@ export function HeroSignupForm() {
                             size="md"
                             radius={20}
                             smoothing={0.8}
-                            className="py-2.5 sm:py-3 px-5 sm:px-6 flex items-center justify-center gap-2 group"
+                            className="py-2.5 sm:py-3 px-5 sm:px-6 flex items-center justify-center gap-2 group rounded-[20px]"
                         >
                             <span>Get Started</span>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5">

@@ -20,7 +20,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const buttonRef = useSquircle<HTMLButtonElement>({ radius, smoothing, border: finalBorder })
     React.useImperativeHandle(ref, () => buttonRef.current!)
 
-    const baseStyles = "inline-flex items-center justify-center gap-2 font-bold transition-all duration-200 active:scale-95 whitespace-nowrap cursor-pointer shrink-0 disabled:pointer-events-none disabled:opacity-50 outline-none focus:ring-4"
+    const baseStyles = "inline-flex items-center justify-center gap-2 font-bold transition-all duration-200 active:scale-95 whitespace-nowrap cursor-pointer shrink-0 disabled:pointer-events-none disabled:opacity-50 outline-none focus:ring-4 rounded-lg"
     
     const variants = {
       primary: "bg-[#e50914] hover:bg-[#c11119] text-white focus:ring-[#e50914]/20",
