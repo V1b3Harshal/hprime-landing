@@ -24,6 +24,8 @@ export function HeroSignupForm() {
     const [value, setValue] = useState("")
     const [error, setError] = useState<string | null>(null)
     const [touched, setTouched] = useState(false)
+    const [focused, setFocused] = useState(false)
+    const [submitAttempted, setSubmitAttempted] = useState(false)
 
     const validate = (email: string): string | null => {
         if (!email) return "Email is required."
@@ -33,15 +35,23 @@ export function HeroSignupForm() {
     }
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        // Only allow characters valid in email addresses — block XSS/injection chars
         const cleaned = e.target.value.replace(/[^a-zA-Z0-9._%+\-@]/g, "").slice(0, MAX_EMAIL_LENGTH)
         setValue(cleaned)
         if (touched) setError(validate(cleaned))
     }
 
+    const handleFocus = () => {
+        setFocused(true)
+        // If the user previously touched or tried to submit, run validation instantly when focusing
+        if (touched || submitAttempted) {
+            setError(validate(value))
+        }
+    }
+
     const handleBlur = () => {
+        setFocused(false)
         setTouched(true)
-        setError(validate(value))
+        setSubmitAttempted(false)
     }
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -52,16 +62,18 @@ export function HeroSignupForm() {
         const validationError = validate(email)
         if (validationError) {
             setError(validationError)
+            setSubmitAttempted(true)
             return
         }
 
         setError(null)
+        setSubmitAttempted(false)
         const APP_URL = import.meta.env.PUBLIC_APP_URL || "https://app.hprime.xyz"
         window.location.href = `${APP_URL}/signup?email=${encodeURIComponent(email)}`
     }
 
-    const hasError = touched && !!error
-    const inputState = touched ? (error ? "error" : (value ? "success" : "default")) : "default"
+    const showError = !!error && (focused || submitAttempted)
+    const inputState = showError ? "error" : (value && !validate(value) ? "success" : "default")
 
     return (
         <div className="flex flex-col items-center w-full px-3 sm:px-0">
@@ -110,10 +122,11 @@ export function HeroSignupForm() {
                                 maxLength={MAX_EMAIL_LENGTH}
                                 value={value}
                                 onChange={handleChange}
+                                onFocus={handleFocus}
                                 onBlur={handleBlur}
                                 placeholder="Email address"
                                 aria-label="Email address"
-                                aria-invalid={inputState === "error"}
+                                aria-invalid={showError}
                                 state={inputState}
                                 className="h-full py-3"
                                 style={{
@@ -134,7 +147,7 @@ export function HeroSignupForm() {
                             </svg>
                         </Button>
                     </div>
-                    {inputState === "error" && (
+                    {showError && (
                         <Description state="error" className="flex items-center gap-1.5 px-1 animate-pulse">
                             <span>⚠️</span> {error}
                         </Description>
