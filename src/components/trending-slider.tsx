@@ -263,7 +263,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                         "absolute z-30",
                         "top-0 bottom-[12px] md:bottom-[24px]",
                         "left-0",
-                        "w-[2rem] md:w-[2.5rem] lg:w-[3.5rem]",
+                        "w-[1.75rem] md:w-[2.25rem] lg:w-[2.5rem]",
                         "bg-black",
                         "flex items-center justify-start pl-1 md:pl-2",
                         "transition-opacity duration-300 ease-in-out pointer-events-none",
@@ -272,7 +272,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                 >
                     <button
                         onClick={() => scroll("left")}
-                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer"
+                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer"
                         disabled={isBeginning}
                         aria-label="Previous"
                     >
@@ -288,7 +288,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                         "absolute z-30",
                         "top-0 bottom-[12px] md:bottom-[24px]",
                         "right-0",
-                        "w-[2rem] md:w-[2.5rem] lg:w-[3.5rem]",
+                        "w-[1.75rem] md:w-[2.25rem] lg:w-[2.5rem]",
                         "bg-black",
                         "flex items-center justify-end pr-1 md:pr-2",
                         "transition-opacity duration-300 ease-in-out pointer-events-none",
@@ -297,7 +297,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                 >
                     <button
                         onClick={() => scroll("right")}
-                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer"
+                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer"
                         disabled={isEnd}
                         aria-label="Next"
                     >
