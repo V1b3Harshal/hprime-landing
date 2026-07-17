@@ -193,7 +193,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
 
     return (
         <div className="relative group/slider w-full font-sans max-w-[1920px] mx-auto">
-            {/* Custom Styles for Responsive Squircles */}
+            {/* Custom Styles for Responsive Squircles & Edge Fades */}
             <style dangerouslySetInnerHTML={{ __html: `
                 .squircle-clip {
                     clip-path: url(#card-squircle-clip-mobile) !important;
@@ -209,6 +209,30 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                     .squircle-clip {
                         clip-path: url(#card-squircle-clip-desktop) !important;
                         -webkit-clip-path: url(#card-squircle-clip-desktop) !important;
+                    }
+                }
+                .swiper-mask {
+                    --left-mask: rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 1.0rem, rgba(0, 0, 0, 1) 2.5rem;
+                    --right-mask: rgba(0, 0, 0, 1) calc(100% - 2.5rem), rgba(0, 0, 0, 0) calc(100% - 1.0rem), rgba(0, 0, 0, 0) 100%;
+                    -webkit-mask-image: linear-gradient(to right, var(--left-mask), var(--right-mask));
+                    mask-image: linear-gradient(to right, var(--left-mask), var(--right-mask));
+                }
+                .swiper-mask.is-beginning {
+                    --left-mask: rgba(0, 0, 0, 1) 0px;
+                }
+                .swiper-mask.is-end {
+                    --right-mask: rgba(0, 0, 0, 1) 100%;
+                }
+                @media (min-width: 768px) {
+                    .swiper-mask {
+                        --left-mask: rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 1.5rem, rgba(0, 0, 0, 1) 3.6rem;
+                        --right-mask: rgba(0, 0, 0, 1) calc(100% - 3.6rem), rgba(0, 0, 0, 0) calc(100% - 1.5rem), rgba(0, 0, 0, 0) 100%;
+                    }
+                }
+                @media (min-width: 1024px) {
+                    .swiper-mask {
+                        --left-mask: rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 1.75rem, rgba(0, 0, 0, 1) 4.5rem;
+                        --right-mask: rgba(0, 0, 0, 1) calc(100% - 4.5rem), rgba(0, 0, 0, 0) calc(100% - 1.75rem), rgba(0, 0, 0, 0) 100%;
                     }
                 }
             `}} />
@@ -230,10 +254,14 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
 
             {/* Viewport container: aligned exactly with the page layout margins */}
             <div className="mx-auto w-full relative max-w-[calc(100%-3rem)] md:max-w-[calc(100%-8rem)] lg:max-w-[calc(100%-18.5rem)] overflow-hidden">
-                {/* Native Snap Horizontal Scroll List with start padding matching rank offsets to prevent number clipping */}
+                {/* Native Snap Horizontal Scroll List */}
                 <div
                     ref={containerRef}
-                    className="w-full flex overflow-x-auto pb-3 md:pb-6 scroll-smooth snap-x snap-mandatory scrollbar-none [transform:translateZ(0)] pl-[0.75rem] md:pl-[1.1rem] lg:pl-[1.5rem] pr-[0.75rem] md:pr-[1.1rem] lg:pr-[1.5rem] scroll-pl-[0.75rem] md:scroll-pl-[1.1rem] lg:scroll-pl-[1.5rem] gap-[1.25rem] md:gap-[1.5rem] lg:gap-[2rem]"
+                    className={cn(
+                        "swiper-mask w-full flex overflow-x-auto pb-3 md:pb-6 scroll-smooth snap-x snap-mandatory scrollbar-none [transform:translateZ(0)] pl-[0.75rem] md:pl-[1.0rem] lg:pl-[1.25rem] pr-[1.75rem] md:pr-[2.25rem] lg:pr-[2.5rem] scroll-pl-[0.75rem] md:scroll-pl-[1.0rem] lg:scroll-pl-[1.25rem] gap-[1.25rem] md:gap-[1.5rem] lg:gap-[1.75rem]",
+                        isBeginning && "is-beginning",
+                        isEnd && "is-end"
+                    )}
                 >
                     {items.map((item, index) => {
                         const imgPath = item.posterPath || item.poster_path
@@ -243,7 +271,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                         return (
                             <div
                                 key={item.id}
-                                className="flex-shrink-0 w-[calc((100%-2.5rem)/3)] max-w-[7rem] md:w-[calc((100%-6rem)/5)] md:max-w-[8.75rem] lg:w-[calc((100%-12rem)/7)] lg:max-w-[11.25rem] h-auto aspect-[2/3] snap-start relative overflow-visible font-sans py-2"
+                                className="flex-shrink-0 w-[calc((100%-2.5rem)/3)] max-w-[7rem] md:w-[calc((100%-6.0rem)/5)] md:max-w-[8.75rem] lg:w-[calc((100%-10.5rem)/7)] lg:max-w-[11.25rem] h-auto aspect-[2/3] snap-start relative overflow-visible font-sans py-2"
                             >
                                 <MovieCard
                                     item={item}
@@ -257,14 +285,14 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                     })}
                 </div>
 
-                {/* Left Navigation Button & Mask Overlay - placed at inner 148px edge to clip cards on its inner side */}
+                {/* Left Navigation Button & Mask Overlay */}
                 <div 
                     className={cn(
                         "absolute z-30",
-                        "top-0 bottom-[12px] md:bottom-[24px]",
+                        "top-4 bottom-[0.75rem] md:top-5 md:bottom-[1.25rem]",
                         "left-0",
                         "w-[1.75rem] md:w-[2.25rem] lg:w-[2.5rem]",
-                        "bg-black",
+                        "bg-transparent",
                         "flex items-center justify-start pl-1 md:pl-2",
                         "transition-opacity duration-300 ease-in-out pointer-events-none",
                         isBeginning ? "opacity-0" : "opacity-100"
@@ -272,7 +300,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                 >
                     <button
                         onClick={() => scroll("left")}
-                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer"
+                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none"
                         disabled={isBeginning}
                         aria-label="Previous"
                     >
@@ -282,14 +310,14 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                     </button>
                 </div>
 
-                {/* Right Navigation Button & Mask Overlay - placed at inner 148px edge to clip cards on its inner side */}
+                {/* Right Navigation Button & Mask Overlay */}
                 <div 
                     className={cn(
                         "absolute z-30",
-                        "top-0 bottom-[12px] md:bottom-[24px]",
+                        "top-4 bottom-[0.75rem] md:top-5 md:bottom-[1.25rem]",
                         "right-0",
                         "w-[1.75rem] md:w-[2.25rem] lg:w-[2.5rem]",
-                        "bg-black",
+                        "bg-transparent",
                         "flex items-center justify-end pr-1 md:pr-2",
                         "transition-opacity duration-300 ease-in-out pointer-events-none",
                         isEnd ? "opacity-0" : "opacity-100"
@@ -297,7 +325,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                 >
                     <button
                         onClick={() => scroll("right")}
-                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer"
+                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none"
                         disabled={isEnd}
                         aria-label="Next"
                     >
