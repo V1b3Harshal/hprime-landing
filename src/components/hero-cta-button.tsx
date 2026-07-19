@@ -9,8 +9,8 @@ export function HeroCtaButton() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-5 text-center mt-4">
-      {/* Clean Button */}
+    <div className="flex flex-col items-center gap-4 text-center mt-4">
+      {/* Clean Stream Now Button */}
       <Button
         onClick={handleLaunch}
         variant="primary"
@@ -20,50 +20,78 @@ export function HeroCtaButton() {
       >
         <span>Stream Now</span>
         <svg
-          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="12"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
         >
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
+          <path
+            d="M9 18L15 12L9 6"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </Button>
 
-      {/* Avatar Social Proof Section */}
-      <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 backdrop-blur-md">
-        <div className="flex -space-x-2 overflow-hidden">
+      {/* Premium Social Proof Avatar Section (Exact Original) */}
+      <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 select-none">
+        {/* Avatar Stack */}
+        <div className="flex -space-x-3">
           <img
-            className="inline-block h-6 w-6 rounded-full ring-2 ring-black object-cover"
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
-            alt="User 1"
+            className="w-8 h-8 rounded-full border-2 border-zinc-950 object-cover shadow-[0_2px_8px_rgba(0,0,0,0.4)] flex-shrink-0"
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=64&h=64&q=80"
+            alt="Active Member Portrait"
+            width={32}
+            height={32}
+            decoding="async"
           />
           <img
-            className="inline-block h-6 w-6 rounded-full ring-2 ring-black object-cover"
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
-            alt="User 2"
+            className="w-8 h-8 rounded-full border-2 border-zinc-950 object-cover shadow-[0_2px_8px_rgba(0,0,0,0.4)] flex-shrink-0"
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=64&h=64&q=80"
+            alt="Active Member Portrait"
+            width={32}
+            height={32}
+            decoding="async"
           />
           <img
-            className="inline-block h-6 w-6 rounded-full ring-2 ring-black object-cover"
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
-            alt="User 3"
+            className="w-8 h-8 rounded-full border-2 border-zinc-950 object-cover shadow-[0_2px_8px_rgba(0,0,0,0.4)] flex-shrink-0"
+            src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=64&h=64&q=80"
+            alt="Active Member Portrait"
+            width={32}
+            height={32}
+            decoding="async"
           />
           <img
-            className="inline-block h-6 w-6 rounded-full ring-2 ring-black object-cover"
-            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
-            alt="User 4"
+            className="w-8 h-8 rounded-full border-2 border-zinc-950 object-cover shadow-[0_2px_8px_rgba(0,0,0,0.4)] flex-shrink-0"
+            src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=64&h=64&q=80"
+            alt="Active Member Portrait"
+            width={32}
+            height={32}
+            decoding="async"
+          />
+          <img
+            className="w-8 h-8 rounded-full border-2 border-zinc-950 object-cover shadow-[0_2px_8px_rgba(0,0,0,0.4)] flex-shrink-0"
+            src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=64&h=64&q=80"
+            alt="Active Member Portrait"
+            width={32}
+            height={32}
+            decoding="async"
           />
         </div>
-        <div className="flex items-center gap-1.5 text-xs font-medium text-white/80">
-          <span className="relative flex h-2 w-2">
+
+        {/* Original Subtitle Text */}
+        <div className="flex items-center gap-2 text-zinc-400 text-xs sm:text-sm font-medium tracking-wide">
+          <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span>Instant 4K Streaming • 1-Click Access</span>
+          <span>
+            Joined by <strong className="text-white font-semibold">18,240+</strong> movie lovers this week
+          </span>
         </div>
       </div>
     </div>
