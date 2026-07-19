@@ -1,14 +1,13 @@
 ---
 import { Button } from "./tailgrids/core/button";
-const APP_URL = import.meta.env.PUBLIC_APP_URL || "https://app.hprime.xyz";
-const loginUrl = `${APP_URL}/login`;
+const APP_URL = import.meta.env.PUBLIC_APP_URL || "/app";
 ---
 
 <header
     class="absolute top-0 left-0 right-0 z-[100] w-full h-14 md:h-[72px] bg-transparent pointer-events-none"
 >
 
-    {/* Gradient mask: dark at top fading to transparent — no blur, no solid bar */}
+    {/* Gradient mask: dark at top fading to transparent */}
     <div
         class="absolute inset-0 pointer-events-none"
         style="background: linear-gradient(to bottom, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0) 100%);"
@@ -29,17 +28,17 @@ const loginUrl = `${APP_URL}/login`;
             </a>
         </div>
 
-        {/* Auth Action */}
+        {/* Action Button: Launch App */}
         <div class="transition-opacity duration-700 lg:-translate-x-[2px]">
-            <a href={loginUrl} class="block hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.35)] transition-all duration-300">
+            <a href={APP_URL} class="block hover:drop-shadow-[0_0_12px_rgba(229,9,20,0.4)] transition-all duration-300">
                 <Button
                     client:load
                     variant="primary"
                     radius={24}
                     smoothing={0.85}
-                    className="bg-white text-black hover:bg-zinc-200 py-2 md:py-2.5 px-5 md:px-6 font-bold text-xs md:text-sm tracking-wide uppercase transition-all duration-300 ease-out group"
+                    className="bg-[#E50914] text-white hover:bg-[#b20710] py-2 md:py-2.5 px-5 md:px-6 font-bold text-xs md:text-sm tracking-wide transition-all duration-300 ease-out group shadow-lg shadow-[#E50914]/30"
                 >
-                    <span>Sign In</span>
+                    <span>Launch App</span>
                     <svg 
                         xmlns="http://www.w3.org/2000/svg" 
                         viewBox="0 0 24 24" 
