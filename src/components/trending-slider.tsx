@@ -138,7 +138,7 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
                             fontWeight: 700,
                             color: "rgb(0, 0, 0)",
                             textShadow: "rgba(0, 0, 0, 0.5) 0px 0px 1.5rem",
-                            fontFamily: '"Netflix Sans", "Helvetica Neue", "Segoe UI", Roboto, Ubuntu, sans-serif',
+                            fontFamily: '"HPrime Sans", "Helvetica Neue", "Segoe UI", Roboto, Ubuntu, sans-serif',
                         }}
                     >
                         {displayRank}
