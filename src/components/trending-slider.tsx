@@ -61,7 +61,6 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
                 transition: "transform 0.2s ease-in-out",
                 cursor: "pointer",
             }}
-            onClick={handleClick}
         >
             {/* Movie Poster Thumbnail with fluid SVG Figma Squircle clipping */}
             <div className="relative z-10 w-full h-full font-sans">
