@@ -30,7 +30,6 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
     displayRank: number
 }) => {
     const posterUrl = imgPath ? `https://image.tmdb.org/t/p/w342${imgPath}` : ''
-    const appBaseUrl = "/app"
     const mediaType = item.media_type || (item.title ? "movie" : "tv")
 
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -42,20 +41,21 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
         }
         if (item.id) {
             e.preventDefault()
-            // Store pending media in sessionStorage — keeps URL clean
+            document.cookie = "hprime_mode=app; path=/; max-age=31536000"
             try {
                 sessionStorage.setItem(
                     "hprime_open_media",
                     JSON.stringify({ id: String(item.id), type: mediaType })
                 )
             } catch {}
-            window.location.href = appBaseUrl
+            window.location.href = `/?id=${item.id}&type=${mediaType}`
         }
     }
 
     return (
         <a
-            href={appBaseUrl}
+            href={`/?id=${item.id}&type=${mediaType}`}
+            onClick={handleClick}
             className="relative block w-full h-full group select-none overflow-visible font-sans"
             style={{
                 transition: "transform 0.2s ease-in-out",

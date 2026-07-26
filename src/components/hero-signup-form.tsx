@@ -68,8 +68,8 @@ export function HeroSignupForm() {
 
         setError(null)
         setSubmitAttempted(false)
-        const APP_URL = "/app"
-        window.location.href = `${APP_URL}?email=${encodeURIComponent(email)}`
+        document.cookie = "hprime_mode=app; path=/; max-age=31536000"
+        window.location.href = `/?app=true&email=${encodeURIComponent(email)}`
     }
 
     const showError = !!error && (focused || submitAttempted)

@@ -2,10 +2,9 @@ import React from "react"
 import { Button } from "@/components/tailgrids/core/button"
 
 export function HeroCtaButton() {
-  const appUrl = "/app"
-
   const handleLaunch = () => {
-    window.location.href = appUrl
+    document.cookie = "hprime_mode=app; path=/; max-age=31536000"
+    window.location.href = "/?app=true"
   }
 
   return (
