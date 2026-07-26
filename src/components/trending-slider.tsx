@@ -71,18 +71,18 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
                 {/* Mobile SVG Card (0 0 120 168) */}
                 <svg viewBox="0 0 120 168" className="block md:hidden w-full h-full select-none pointer-events-none">
                     <defs>
-                        <clipPath id={`clip-mobile-${displayRank}`}>
+                        <clipPath id={`clip-mobile-${item.id}`}>
                             <path d={SQUIRCLE_PATHS.mobile} />
                         </clipPath>
                     </defs>
-                    <rect width="120" height="168" fill="#18181b" clipPath={`url(#clip-mobile-${displayRank})`} />
+                    <rect width="120" height="168" fill="#18181b" clipPath={`url(#clip-mobile-${item.id})`} />
                     {posterUrl && (
                         <image
                             href={posterUrl}
                             width="120"
                             height="168"
                             preserveAspectRatio="xMidYMid slice"
-                            clipPath={`url(#clip-mobile-${displayRank})`}
+                            clipPath={`url(#clip-mobile-${item.id})`}
                             className="w-full h-full select-none pointer-events-none"
                         />
                     )}
@@ -98,18 +98,18 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
                 {/* Tablet SVG Card (0 0 160 224) */}
                 <svg viewBox="0 0 160 224" className="hidden md:block lg:hidden w-full h-full select-none pointer-events-none">
                     <defs>
-                        <clipPath id={`clip-tablet-${displayRank}`}>
+                        <clipPath id={`clip-tablet-${item.id}`}>
                             <path d={SQUIRCLE_PATHS.tablet} />
                         </clipPath>
                     </defs>
-                    <rect width="160" height="224" fill="#18181b" clipPath={`url(#clip-tablet-${displayRank})`} />
+                    <rect width="160" height="224" fill="#18181b" clipPath={`url(#clip-tablet-${item.id})`} />
                     {posterUrl && (
                         <image
                             href={posterUrl}
                             width="160"
                             height="224"
                             preserveAspectRatio="xMidYMid slice"
-                            clipPath={`url(#clip-tablet-${displayRank})`}
+                            clipPath={`url(#clip-tablet-${item.id})`}
                             className="w-full h-full select-none pointer-events-none"
                         />
                     )}
@@ -125,18 +125,18 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
                 {/* Desktop SVG Card (0 0 200 280) */}
                 <svg viewBox="0 0 200 280" className="hidden lg:block w-full h-full select-none pointer-events-none">
                     <defs>
-                        <clipPath id={`clip-desktop-${displayRank}`}>
+                        <clipPath id={`clip-desktop-${item.id}`}>
                             <path d={SQUIRCLE_PATHS.desktop} />
                         </clipPath>
                     </defs>
-                    <rect width="200" height="280" fill="#18181b" clipPath={`url(#clip-desktop-${displayRank})`} />
+                    <rect width="200" height="280" fill="#18181b" clipPath={`url(#clip-desktop-${item.id})`} />
                     {posterUrl && (
                         <image
                             href={posterUrl}
                             width="200"
                             height="280"
                             preserveAspectRatio="xMidYMid slice"
-                            clipPath={`url(#clip-desktop-${displayRank})`}
+                            clipPath={`url(#clip-desktop-${item.id})`}
                             className="w-full h-full select-none pointer-events-none"
                         />
                     )}
@@ -150,45 +150,28 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
                 </svg>
             </div>
 
-            {/* Giant Rank Number Overlay */}
-            <span
-                className="absolute z-25 bottom-0 left-[-0.75rem] md:left-[-1.1rem] lg:left-[-1.5rem] font-sans text-[4.5rem] md:text-[5.5rem] lg:text-[7rem]"
+            {/* Giant Rank Number Overlay — SVG paint-order stroke fill eliminates intersecting line artifacts on Brave/Chrome Android */}
+            <svg
+                viewBox="0 0 100 120"
+                className="absolute z-25 bottom-[-0.25rem] left-[-0.75rem] md:left-[-1.1rem] lg:left-[-1.5rem] w-[4.5rem] md:w-[5.5rem] lg:w-[7rem] h-[5.5rem] md:h-[6.5rem] lg:h-[8rem] pointer-events-none select-none overflow-visible"
+                aria-label={`Rank ${displayRank}`}
             >
-                <span className="relative" style={{ boxSizing: "border-box" }}>
-                    <span
-                        className="sr-only"
-                        style={{
-                            boxSizing: "border-box",
-                            overflow: "hidden",
-                            whiteSpace: "nowrap",
-                            clip: "rect(0px, 0px, 0px, 0px)",
-                            clipPath: "inset(50%)",
-                            height: "1px",
-                            position: "absolute",
-                            width: "1px",
-                        }}
-                    >
-                        {displayRank}
-                    </span>
-                    <span
-                        aria-hidden="true"
-                        style={{
-                            boxSizing: "border-box",
-                            WebkitTextStroke: "0.0625rem rgb(255, 255, 255)",
-                            lineHeight: 1,
-                            display: "inline-block",
-                            height: "1em",
-                            position: "relative",
-                            fontWeight: 700,
-                            color: "rgb(0, 0, 0)",
-                            textShadow: "rgba(0, 0, 0, 0.5) 0px 0px 1.5rem",
-                            fontFamily: '"HPrime Sans", "Helvetica Neue", "Segoe UI", Roboto, Ubuntu, sans-serif',
-                        }}
-                    >
-                        {displayRank}
-                    </span>
-                </span>
-            </span>
+                <text
+                    x="2"
+                    y="102"
+                    fill="#000000"
+                    stroke="#ffffff"
+                    strokeWidth="6"
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                    style={{ paintOrder: "stroke fill" }}
+                    fontSize="105"
+                    fontWeight="900"
+                    fontFamily='Impact, "Arial Black", "HPrime Sans", "Helvetica Neue", sans-serif'
+                >
+                    {displayRank}
+                </text>
+            </svg>
         </a>
     )
 }
