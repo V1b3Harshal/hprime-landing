@@ -68,7 +68,7 @@ const canonicalUrl = new URL(Astro.url.pathname, "https://hprime.xyz").toString(
       "description": description,
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://app.hprime.xyz/search?q={search_term_string}",
+        "target": "http://localhost:5173/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     })} />

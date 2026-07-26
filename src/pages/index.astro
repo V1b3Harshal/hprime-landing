@@ -4,6 +4,7 @@ import SiteHeader from '@/components/site-header.astro';
 import { HeroCtaButton } from '@/components/hero-cta-button';
 import Top10Trending from '@/components/top-10-trending.astro';
 import { FeaturesSection } from '@/components/features-section';
+import { TestimonialsSection } from '@/components/testimonials-section';
 import { FaqsSection } from '@/components/faqs-section';
 import SiteFooter from '@/components/site-footer.astro';
 import { Enter } from '@/components/ui/enter';
@@ -92,6 +93,9 @@ import { Enter } from '@/components/ui/enter';
 
     {/* Product Features Grid */}
     <FeaturesSection client:visible />
+
+    {/* Testimonials */}
+    <TestimonialsSection client:visible />
 
     {/* Frequently Asked Questions */}
     <FaqsSection client:visible />

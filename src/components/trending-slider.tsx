@@ -15,6 +15,13 @@ interface SliderItem {
     [key: string]: unknown;
 }
 
+// Exact Figma Squircle superellipse SVG path definitions (smoothing: 0.6)
+const SQUIRCLE_PATHS = {
+    mobile: "M 94.4 0 c 8.9608 0 13.4413 0 16.8638 1.7439 a 16.0000 16.0000 0 0 1 6.9923 6.9923 c 1.7439 3.4226 1.7439 7.9030 1.7439 16.8638 L 120 142.4 c 0 8.9608 0 13.4413 -1.7439 16.8638 a 16.0000 16.0000 0 0 1 -6.9923 6.9923 c -3.4226 1.7439 -7.9030 1.7439 -16.8638 1.7439 L 25.6 168 c -8.9608 0 -13.4413 0 -16.8638 -1.7439 a 16.0000 16.0000 0 0 1 -6.9923 -6.9923 c -1.7439 -3.4226 -1.7439 -7.9030 -1.7439 -16.8638 L 0 25.6 c 0 -8.9608 0 -13.4413 1.7439 -16.8638 a 16.0000 16.0000 0 0 1 6.9923 -6.9923 c 3.4226 -1.7439 7.9030 -1.7439 16.8638 -1.7439 Z",
+    tablet: "M 128 0 c 11.2011 0 16.8016 0 21.0798 2.1799 a 20.0000 20.0000 0 0 1 8.7403 8.7403 c 2.1799 4.2782 2.1799 9.8788 2.1799 21.0798 L 160 192 c 0 11.2011 0 16.8016 -2.1799 21.0798 a 20.0000 20.0000 0 0 1 -8.7403 8.7403 c -4.2782 2.1799 -9.8788 2.1799 -21.0798 2.1799 L 32 224 c -11.2011 0 -16.8016 0 -21.0798 -2.1799 a 20.0000 20.0000 0 0 1 -8.7403 -8.7403 c -2.1799 -4.2782 -2.1799 -9.8788 -2.1799 -21.0798 L 0 32 c 0 -11.2011 0 -16.8016 2.1799 -21.0798 a 20.0000 20.0000 0 0 1 8.7403 -8.7403 c 4.2782 -2.1799 9.8788 -2.1799 21.0798 -2.1799 Z",
+    desktop: "M 158.4 0 c 14.5614 0 21.8420 0 27.4038 2.8338 a 26.0000 26.0000 0 0 1 11.3624 11.3624 c 2.8338 5.5617 2.8338 12.8424 2.8338 27.4038 L 200 238.4 c 0 14.5614 0 21.8420 -2.8338 27.4038 a 26.0000 26.0000 0 0 1 -11.3624 11.3624 c -5.5617 2.8338 -12.8424 2.8338 -27.4038 2.8338 L 41.6 280 c -14.5614 0 -21.8420 0 -27.4038 -2.8338 a 26.0000 26.0000 0 0 1 -11.3624 -11.3624 c -2.8338 -5.5617 -2.8338 -12.8424 -2.8338 -27.4038 L 0 41.6 c 0 -14.5614 0 -21.8420 2.8338 -27.4038 a 26.0000 26.0000 0 0 1 11.3624 -11.3624 c 5.5617 -2.8338 12.8424 -2.8338 27.4038 -2.8338 Z",
+}
+
 const MovieCard = ({ item, index, imgPath, title, displayRank }: {
     item: SliderItem
     index: number
@@ -22,85 +29,119 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
     title?: string
     displayRank: number
 }) => {
+    const posterUrl = imgPath ? `https://image.tmdb.org/t/p/w342${imgPath}` : ''
+    const appBaseUrl = (import.meta.env.PUBLIC_APP_URL || "http://localhost:5173").replace(/\/$/, "")
+    const mediaType = item.media_type || (item.title ? "movie" : "tv")
+
+    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        // Block if user was drag-scrolling
+        const target = e.currentTarget as HTMLElement
+        if (target.dataset.wasDragging === "true") {
+            e.preventDefault()
+            return
+        }
+        if (item.id) {
+            e.preventDefault()
+            // Store pending media in sessionStorage — keeps URL clean
+            try {
+                sessionStorage.setItem(
+                    "hprime_open_media",
+                    JSON.stringify({ id: String(item.id), type: mediaType })
+                )
+            } catch {}
+            window.location.href = appBaseUrl + "/"
+        }
+    }
+
     return (
         <a
-            href="https://app.hprime.xyz/"
+            href={appBaseUrl + "/"}
             className="relative block w-full h-full group select-none overflow-visible font-sans"
             style={{
                 transition: "transform 0.2s ease-in-out",
                 cursor: "pointer",
             }}
+            onClick={handleClick}
         >
-            {/* Movie Poster Thumbnail with fluid inline SVG squaricle clipping */}
-            <div className="relative z-10 w-full h-full bg-zinc-950 font-sans">
-                {/* Mobile SVG Image with Squircle Clip */}
+            {/* Movie Poster Thumbnail with fluid SVG Figma Squircle clipping */}
+            <div className="relative z-10 w-full h-full font-sans">
+                {/* Mobile SVG Card (0 0 120 168) */}
                 <svg viewBox="0 0 120 168" className="block md:hidden w-full h-full select-none pointer-events-none">
                     <defs>
                         <clipPath id={`clip-mobile-${displayRank}`}>
-                            <path d="M 90.4 0 c 12.77 0 19.15 0 23.51 3.43 a 16 16 0 0 1 2.66 2.66 c 3.43 4.36 3.43 10.74 3.43 23.51 L 120 138.4 c 0 12.77 0 19.15 -3.43 23.51 a 16 16 0 0 1 -2.66 2.66 c -4.36 3.43 -10.74 3.43 -23.51 3.43 L 29.6 168 c -12.77 0 -19.15 0 -23.51 -3.43 a 16 16 0 0 1 -2.66 -2.66 c -3.43 -4.36 -3.43 -10.74 -3.43 -23.51 L 0 29.6 c 0 -12.77 0 -19.15 3.43 -23.51 a 16 16 0 0 1 2.66 -2.66 c 4.36 -3.43 10.74 -3.43 23.51 -3.43 Z" />
+                            <path d={SQUIRCLE_PATHS.mobile} />
                         </clipPath>
                     </defs>
-                    <image
-                        href={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
-                        width="120"
-                        height="168"
-                        preserveAspectRatio="xMidYMid slice"
-                        clipPath={`url(#clip-mobile-${displayRank})`}
-                        className="w-full h-full select-none pointer-events-none"
-                    />
+                    <rect width="120" height="168" fill="#18181b" clipPath={`url(#clip-mobile-${displayRank})`} />
+                    {posterUrl && (
+                        <image
+                            href={posterUrl}
+                            width="120"
+                            height="168"
+                            preserveAspectRatio="xMidYMid slice"
+                            clipPath={`url(#clip-mobile-${displayRank})`}
+                            className="w-full h-full select-none pointer-events-none"
+                        />
+                    )}
                     <path
                         fill="none"
-                        stroke="rgba(255, 255, 255, 0.08)"
-                        strokeWidth="4" 
-                        d="M 90.4 0 c 12.77 0 19.15 0 23.51 3.43 a 16 16 0 0 1 2.66 2.66 c 3.43 4.36 3.43 10.74 3.43 23.51 L 120 138.4 c 0 12.77 0 19.15 -3.43 23.51 a 16 16 0 0 1 -2.66 2.66 c -4.36 3.43 -10.74 3.43 -23.51 3.43 L 29.6 168 c -12.77 0 -19.15 0 -23.51 -3.43 a 16 16 0 0 1 -2.66 -2.66 c -3.43 -4.36 -3.43 -10.74 -3.43 -23.51 L 0 29.6 c 0 -12.77 0 -19.15 3.43 -23.51 a 16 16 0 0 1 2.66 -2.66 c 4.36 -3.43 10.74 -3.43 23.51 -3.43 Z"
+                        stroke="rgba(255, 255, 255, 0.15)"
+                        strokeWidth="3"
+                        d={SQUIRCLE_PATHS.mobile}
                         vectorEffect="non-scaling-stroke"
                     />
                 </svg>
 
-                {/* Tablet SVG Image with Squircle Clip */}
+                {/* Tablet SVG Card (0 0 160 224) */}
                 <svg viewBox="0 0 160 224" className="hidden md:block lg:hidden w-full h-full select-none pointer-events-none">
                     <defs>
                         <clipPath id={`clip-tablet-${displayRank}`}>
-                            <path d="M 123 0 c 15.96 0 23.94 0 29.38 4.29 a 20 20 0 0 1 3.32 3.32 c 4.29 5.45 4.29 13.42 4.29 29.38 L 160 187 c 0 15.96 0 23.94 -4.29 29.38 a 20 20 0 0 1 -3.32 3.32 c -5.45 4.29 -13.42 4.29 -29.38 4.29 L 37 224 c -15.96 0 -23.94 0 -29.38 -4.29 a 20 20 0 0 1 -3.32 -3.32 c -4.29 -5.45 -4.29 -13.42 -4.29 -29.38 L 0 37 c 0 -15.96 0 -23.94 4.29 -29.38 a 20 20 0 0 1 3.32 -3.32 c 5.45 -4.29 13.42 -4.29 29.38 -4.29 Z" />
+                            <path d={SQUIRCLE_PATHS.tablet} />
                         </clipPath>
                     </defs>
-                    <image
-                        href={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
-                        width="160"
-                        height="224"
-                        preserveAspectRatio="xMidYMid slice"
-                        clipPath={`url(#clip-tablet-${displayRank})`}
-                        className="w-full h-full select-none pointer-events-none"
-                    />
+                    <rect width="160" height="224" fill="#18181b" clipPath={`url(#clip-tablet-${displayRank})`} />
+                    {posterUrl && (
+                        <image
+                            href={posterUrl}
+                            width="160"
+                            height="224"
+                            preserveAspectRatio="xMidYMid slice"
+                            clipPath={`url(#clip-tablet-${displayRank})`}
+                            className="w-full h-full select-none pointer-events-none"
+                        />
+                    )}
                     <path
                         fill="none"
-                        stroke="rgba(255, 255, 255, 0.08)"
-                        strokeWidth="4" 
-                        d="M 123 0 c 15.96 0 23.94 0 29.38 4.29 a 20 20 0 0 1 3.32 3.32 c 4.29 5.45 4.29 13.42 4.29 29.38 L 160 187 c 0 15.96 0 23.94 -4.29 29.38 a 20 20 0 0 1 -3.32 3.32 c -5.45 4.29 -13.42 4.29 -29.38 4.29 L 37 224 c -15.96 0 -23.94 0 -29.38 -4.29 a 20 20 0 0 1 -3.32 -3.32 c -4.29 -5.45 -4.29 -13.42 -4.29 -29.38 L 0 37 c 0 -15.96 0 -23.94 4.29 -29.38 a 20 20 0 0 1 3.32 -3.32 c 5.45 -4.29 13.42 -4.29 29.38 -4.29 Z"
+                        stroke="rgba(255, 255, 255, 0.15)"
+                        strokeWidth="3"
+                        d={SQUIRCLE_PATHS.tablet}
                         vectorEffect="non-scaling-stroke"
                     />
                 </svg>
 
-                {/* Desktop SVG Image with Squircle Clip */}
+                {/* Desktop SVG Card (0 0 200 280) */}
                 <svg viewBox="0 0 200 280" className="hidden lg:block w-full h-full select-none pointer-events-none">
                     <defs>
                         <clipPath id={`clip-desktop-${displayRank}`}>
-                            <path d="M 151.9 0 c 20.74 0 31.12 0 38.2 5.58 a 26 26 0 0 1 4.32 4.32 c 5.58 7.08 5.58 17.45 5.58 38.2 L 200 231.9 c 0 20.74 0 31.12 -5.58 38.2 a 26 26 0 0 1 -4.32 4.32 c -7.08 5.58 -17.45 5.58 -38.2 5.58 L 48.1 280 c -20.74 0 -31.12 0 -38.2 -5.58 a 26 26 0 0 1 -4.32 -4.32 c -5.58 -7.08 -5.58 -17.45 -5.58 -38.2 L 0 48.1 c 0 -20.74 0 -31.12 5.58 -38.2 a 26 26 0 0 1 4.32 -4.32 c 7.08 -5.58 17.45 -5.58 38.2 -5.58 Z" />
+                            <path d={SQUIRCLE_PATHS.desktop} />
                         </clipPath>
                     </defs>
-                    <image
-                        href={`https://image.tmdb.org/t/p/w342${imgPath || ''}`}
-                        width="200"
-                        height="280"
-                        preserveAspectRatio="xMidYMid slice"
-                        clipPath={`url(#clip-desktop-${displayRank})`}
-                        className="w-full h-full select-none pointer-events-none"
-                    />
+                    <rect width="200" height="280" fill="#18181b" clipPath={`url(#clip-desktop-${displayRank})`} />
+                    {posterUrl && (
+                        <image
+                            href={posterUrl}
+                            width="200"
+                            height="280"
+                            preserveAspectRatio="xMidYMid slice"
+                            clipPath={`url(#clip-desktop-${displayRank})`}
+                            className="w-full h-full select-none pointer-events-none"
+                        />
+                    )}
                     <path
                         fill="none"
-                        stroke="rgba(255, 255, 255, 0.08)"
-                        strokeWidth="4" 
-                        d="M 151.9 0 c 20.74 0 31.12 0 38.2 5.58 a 26 26 0 0 1 4.32 4.32 c 5.58 7.08 5.58 17.45 5.58 38.2 L 200 231.9 c 0 20.74 0 31.12 -5.58 38.2 a 26 26 0 0 1 -4.32 4.32 c -7.08 5.58 -17.45 5.58 -38.2 5.58 L 48.1 280 c -20.74 0 -31.12 0 -38.2 -5.58 a 26 26 0 0 1 -4.32 -4.32 c -5.58 -7.08 -5.58 -17.45 -5.58 -38.2 L 0 48.1 c 0 -20.74 0 -31.12 5.58 -38.2 a 26 26 0 0 1 4.32 -4.32 c 7.08 -5.58 17.45 -5.58 38.2 -5.58 Z"
+                        stroke="rgba(255, 255, 255, 0.15)"
+                        strokeWidth="3"
+                        d={SQUIRCLE_PATHS.desktop}
                         vectorEffect="non-scaling-stroke"
                     />
                 </svg>
@@ -157,12 +198,15 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
     const containerRef = useRef<HTMLDivElement>(null)
     const [isBeginning, setIsBeginning] = useState(true)
     const [isEnd, setIsEnd] = useState(false)
+    const isDragging = useRef(false)
+    const startX = useRef(0)
+    const scrollLeftStart = useRef(0)
 
     const checkScroll = () => {
         const el = containerRef.current
         if (!el) return
-        setIsBeginning(el.scrollLeft <= 8)
-        setIsEnd(el.scrollWidth - el.clientWidth - el.scrollLeft <= 8)
+        setIsBeginning(el.scrollLeft <= 16)
+        setIsEnd(el.scrollWidth - el.clientWidth - el.scrollLeft <= 16)
     }
 
     useEffect(() => {
@@ -170,9 +214,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
         if (!el) return
         el.addEventListener("scroll", checkScroll, { passive: true })
         
-        // Initial check after paint
         setTimeout(checkScroll, 150)
-
         window.addEventListener("resize", checkScroll)
 
         return () => {
@@ -184,33 +226,40 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
     const scroll = (direction: "left" | "right") => {
         const el = containerRef.current
         if (!el) return
-        const scrollAmount = el.clientWidth * 0.75
+        const scrollAmount = Math.max(300, el.clientWidth * 0.7)
         el.scrollBy({
             left: direction === "left" ? -scrollAmount : scrollAmount,
             behavior: "smooth"
         })
     }
 
+    // Mouse Drag-to-Scroll Logic for Desktop
+    const handleMouseDown = (e: React.MouseEvent) => {
+        const el = containerRef.current
+        if (!el) return
+        isDragging.current = true
+        startX.current = e.pageX - el.offsetLeft
+        scrollLeftStart.current = el.scrollLeft
+    }
+
+    const handleMouseMove = (e: React.MouseEvent) => {
+        if (!isDragging.current) return
+        const el = containerRef.current
+        if (!el) return
+        e.preventDefault()
+        const x = e.pageX - el.offsetLeft
+        const walk = (x - startX.current) * 1.5
+        el.scrollLeft = scrollLeftStart.current - walk
+    }
+
+    const handleMouseUpOrLeave = () => {
+        isDragging.current = false
+    }
+
     return (
         <div className="relative group/slider w-full font-sans max-w-[1920px] mx-auto">
-            {/* Custom Styles for Responsive Squircles & Edge Fades */}
+            {/* Custom Styles for Responsive Edge Fades */}
             <style dangerouslySetInnerHTML={{ __html: `
-                .squircle-clip {
-                    clip-path: url(#card-squircle-clip-mobile) !important;
-                    -webkit-clip-path: url(#card-squircle-clip-mobile) !important;
-                }
-                @media (min-width: 768px) {
-                    .squircle-clip {
-                        clip-path: url(#card-squircle-clip-tablet) !important;
-                        -webkit-clip-path: url(#card-squircle-clip-tablet) !important;
-                    }
-                }
-                @media (min-width: 1024px) {
-                    .squircle-clip {
-                        clip-path: url(#card-squircle-clip-desktop) !important;
-                        -webkit-clip-path: url(#card-squircle-clip-desktop) !important;
-                    }
-                }
                 .swiper-mask {
                     --left-mask: rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 1.0rem, rgba(0, 0, 0, 1) 2.5rem;
                     --right-mask: rgba(0, 0, 0, 1) calc(100% - 2.5rem), rgba(0, 0, 0, 0) calc(100% - 1.0rem), rgba(0, 0, 0, 0) 100%;
@@ -237,28 +286,17 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                 }
             `}} />
 
-            {/* SVG Defs for Static Squaricle clipping - rendered once for all cards */}
-            <svg width="0" height="0" className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
-                <defs>
-                    <clipPath id="card-squircle-clip-mobile" clipPathUnits="userSpaceOnUse">
-                        <path d="M 90.4 0 c 12.77 0 19.15 0 23.51 3.43 a 16 16 0 0 1 2.66 2.66 c 3.43 4.36 3.43 10.74 3.43 23.51 L 120 138.4 c 0 12.77 0 19.15 -3.43 23.51 a 16 16 0 0 1 -2.66 2.66 c -4.36 3.43 -10.74 3.43 -23.51 3.43 L 29.6 168 c -12.77 0 -19.15 0 -23.51 -3.43 a 16 16 0 0 1 -2.66 -2.66 c -3.43 -4.36 -3.43 -10.74 -3.43 -23.51 L 0 29.6 c 0 -12.77 0 -19.15 3.43 -23.51 a 16 16 0 0 1 2.66 -2.66 c 4.36 -3.43 10.74 -3.43 23.51 -3.43 Z" />
-                    </clipPath>
-                    <clipPath id="card-squircle-clip-tablet" clipPathUnits="userSpaceOnUse">
-                        <path d="M 123 0 c 15.96 0 23.94 0 29.38 4.29 a 20 20 0 0 1 3.32 3.32 c 4.29 5.45 4.29 13.42 4.29 29.38 L 160 187 c 0 15.96 0 23.94 -4.29 29.38 a 20 20 0 0 1 -3.32 3.32 c -5.45 4.29 -13.42 4.29 -29.38 4.29 L 37 224 c -15.96 0 -23.94 0 -29.38 -4.29 a 20 20 0 0 1 -3.32 -3.32 c -4.29 -5.45 -4.29 -13.42 -4.29 -29.38 L 0 37 c 0 -15.96 0 -23.94 4.29 -29.38 a 20 20 0 0 1 3.32 -3.32 c 5.45 -4.29 13.42 -4.29 29.38 -4.29 Z" />
-                    </clipPath>
-                    <clipPath id="card-squircle-clip-desktop" clipPathUnits="userSpaceOnUse">
-                        <path d="M 151.9 0 c 20.74 0 31.12 0 38.2 5.58 a 26 26 0 0 1 4.32 4.32 c 5.58 7.08 5.58 17.45 5.58 38.2 L 200 231.9 c 0 20.74 0 31.12 -5.58 38.2 a 26 26 0 0 1 -4.32 4.32 c -7.08 5.58 -17.45 5.58 -38.2 5.58 L 48.1 280 c -20.74 0 -31.12 0 -38.2 -5.58 a 26 26 0 0 1 -4.32 -4.32 c -5.58 -7.08 -5.58 -17.45 -5.58 -38.2 L 0 48.1 c 0 -20.74 0 -31.12 5.58 -38.2 a 26 26 0 0 1 4.32 -4.32 c 7.08 -5.58 17.45 -5.58 38.2 -5.58 Z" />
-                    </clipPath>
-                </defs>
-            </svg>
-
             {/* Viewport container: aligned exactly with the page layout margins */}
             <div className="mx-auto w-full relative max-w-[calc(100%-3rem)] md:max-w-[calc(100%-8rem)] lg:max-w-[calc(100%-18.5rem)] overflow-hidden">
-                {/* Native Snap Horizontal Scroll List */}
+                {/* Native Snap Horizontal Scroll List with Mouse Dragging */}
                 <div
                     ref={containerRef}
+                    onMouseDown={handleMouseDown}
+                    onMouseMove={handleMouseMove}
+                    onMouseUp={handleMouseUpOrLeave}
+                    onMouseLeave={handleMouseUpOrLeave}
                     className={cn(
-                        "swiper-mask w-full flex overflow-x-auto pb-3 md:pb-6 scroll-smooth snap-x snap-mandatory scrollbar-none [transform:translateZ(0)] pl-[0.75rem] md:pl-[1.0rem] lg:pl-[1.25rem] pr-[1.75rem] md:pr-[2.25rem] lg:pr-[2.5rem] scroll-pl-[0.75rem] md:scroll-pl-[1.0rem] lg:scroll-pl-[1.25rem] gap-[1.25rem] md:gap-[1.5rem] lg:gap-[1.75rem]",
+                        "swiper-mask w-full flex overflow-x-auto pb-3 md:pb-6 scroll-smooth snap-x snap-mandatory scrollbar-none [transform:translateZ(0)] pl-[0.75rem] md:pl-[1.0rem] lg:pl-[1.25rem] pr-[1.75rem] md:pr-[2.25rem] lg:pr-[2.5rem] scroll-pl-[0.75rem] md:scroll-pl-[1.0rem] lg:scroll-pl-[1.25rem] gap-[1.25rem] md:gap-[1.5rem] lg:gap-[1.75rem] select-none cursor-grab active:cursor-grabbing",
                         isBeginning && "is-beginning",
                         isEnd && "is-end"
                     )}
@@ -285,7 +323,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                     })}
                 </div>
 
-                {/* Left Navigation Button & Mask Overlay */}
+                {/* Left Navigation Button */}
                 <div 
                     className={cn(
                         "absolute z-30",
@@ -299,9 +337,11 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                     )}
                 >
                     <button
-                        onClick={() => scroll("left")}
-                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none"
-                        disabled={isBeginning}
+                        onClick={(e) => {
+                            e.preventDefault()
+                            scroll("left")
+                        }}
+                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none shadow-lg z-40"
                         aria-label="Previous"
                     >
                         <svg height="18" width="18" className="md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -310,7 +350,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                     </button>
                 </div>
 
-                {/* Right Navigation Button & Mask Overlay */}
+                {/* Right Navigation Button */}
                 <div 
                     className={cn(
                         "absolute z-30",
@@ -324,9 +364,11 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                     )}
                 >
                     <button
-                        onClick={() => scroll("right")}
-                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none"
-                        disabled={isEnd}
+                        onClick={(e) => {
+                            e.preventDefault()
+                            scroll("right")
+                        }}
+                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none shadow-lg z-40"
                         aria-label="Next"
                     >
                         <svg height="18" width="18" className="md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

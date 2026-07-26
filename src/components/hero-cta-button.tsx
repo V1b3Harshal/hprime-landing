@@ -2,7 +2,7 @@ import React from "react"
 import { Button } from "@/components/tailgrids/core/button"
 
 export function HeroCtaButton() {
-  const appUrl = import.meta.env.PUBLIC_APP_URL || "/app"
+  const appUrl = import.meta.env.PUBLIC_APP_URL || "http://localhost:5173"
 
   const handleLaunch = () => {
     window.location.href = appUrl
@@ -83,7 +83,7 @@ export function HeroCtaButton() {
           />
         </div>
 
-        {/* Original Subtitle Text */}
+        {/* Subtitle Text */}
         <div className="flex items-center gap-2 text-zinc-400 text-xs sm:text-sm font-medium tracking-wide">
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
