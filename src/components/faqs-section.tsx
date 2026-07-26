@@ -11,8 +11,8 @@ import {
 const faqs = [
     {
         id: "item-1",
-        title: "Is Hprime free to use?",
-        content: "Yes! Hprime is a community-driven platform. Creating an account is completely free — no credit card required. Some premium features may be introduced in the future.",
+        title: "Is HPRIME accessible without a subscription?",
+        content: "Yes! HPRIME is an open cinema community platform. You can explore trending media, track watchlists, and view 4K trailers seamlessly without any subscription or hidden fees.",
     },
     {
         id: "item-2",
