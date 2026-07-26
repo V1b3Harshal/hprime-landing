@@ -312,7 +312,7 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                         return (
                             <div
                                 key={item.id}
-                                className="flex-shrink-0 w-[calc((100%-2.5rem)/3)] max-w-[7rem] md:w-[calc((100%-6.0rem)/5)] md:max-w-[8.75rem] lg:w-[calc((100%-10.5rem)/7)] lg:max-w-[11.25rem] h-auto aspect-[2/3] snap-start relative overflow-visible font-sans py-2"
+                                className="flex-shrink-0 w-[calc((100%-2.5rem)/2.3)] max-w-[8.25rem] sm:max-w-[9.25rem] md:w-[calc((100%-5.0rem)/4.3)] md:max-w-[10.25rem] lg:w-[calc((100%-8.5rem)/5.8)] lg:max-w-[12.75rem] h-auto aspect-[2/3] snap-start relative overflow-visible font-sans py-2"
                             >
                                 <MovieCard
                                     item={item}
@@ -330,9 +330,9 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                 <div 
                     className={cn(
                         "absolute z-30",
-                        "top-4 bottom-[0.75rem] md:top-5 md:bottom-[1.25rem]",
+                        "top-0 bottom-6",
                         "left-0",
-                        "w-[1.75rem] md:w-[2.25rem] lg:w-[2.5rem]",
+                        "w-[2.25rem] md:w-[2.75rem] lg:w-[3.25rem]",
                         "bg-transparent",
                         "flex items-center justify-start pl-1 md:pl-2",
                         "transition-opacity duration-300 ease-in-out pointer-events-none",
@@ -344,10 +344,10 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                             e.preventDefault()
                             scroll("left")
                         }}
-                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none shadow-lg z-40"
+                        className="flex w-[1.75rem] md:w-[2.25rem] h-[5.5rem] md:h-[6.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none shadow-lg z-40"
                         aria-label="Previous"
                     >
-                        <svg height="18" width="18" className="md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <svg className="w-5 h-5 md:w-7 md:h-7" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path clipRule="evenodd" d="m8.414 12 7.293 7.293-1.414 1.414-8-8a1 1 0 0 1 0-1.414l8-8 1.414 1.414z" fill="currentColor" fillRule="evenodd" />
                         </svg>
                     </button>
@@ -357,9 +357,9 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                 <div 
                     className={cn(
                         "absolute z-30",
-                        "top-4 bottom-[0.75rem] md:top-5 md:bottom-[1.25rem]",
+                        "top-0 bottom-6",
                         "right-0",
-                        "w-[1.75rem] md:w-[2.25rem] lg:w-[2.5rem]",
+                        "w-[2.25rem] md:w-[2.75rem] lg:w-[3.25rem]",
                         "bg-transparent",
                         "flex items-center justify-end pr-1 md:pr-2",
                         "transition-opacity duration-300 ease-in-out pointer-events-none",
@@ -371,10 +371,10 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
                             e.preventDefault()
                             scroll("right")
                         }}
-                        className="flex w-[1.25rem] md:w-[1.5rem] h-[6.5rem] md:h-[7.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none shadow-lg z-40"
+                        className="flex w-[1.75rem] md:w-[2.25rem] h-[5.5rem] md:h-[6.5rem] max-h-full rounded-[0.35rem] md:rounded-[0.5rem] bg-zinc-900/90 hover:bg-zinc-800 text-white/70 hover:text-white items-center justify-center transition-all pointer-events-auto cursor-pointer border-none shadow-lg z-40"
                         aria-label="Next"
                     >
-                        <svg height="18" width="18" className="md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <svg className="w-5 h-5 md:w-7 md:h-7" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path clipRule="evenodd" d="m15.586 12-7.293 7.293 1.414 1.414 8-8a1 1 0 0 0 0-1.414l-8-8-1.414 1.414z" fill="currentColor" fillRule="evenodd" />
                         </svg>
                     </button>
