@@ -212,7 +212,10 @@ export function TrendingSlider({ items }: TrendingSliderProps) {
     const scroll = (direction: "left" | "right") => {
         const el = containerRef.current
         if (!el) return
-        const scrollAmount = Math.max(300, el.clientWidth * 0.7)
+        const firstCard = el.firstElementChild as HTMLElement
+        const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 0
+        const gap = 20
+        const scrollAmount = (window.innerWidth < 768 && cardWidth > 0) ? (cardWidth + gap) : Math.max(300, el.clientWidth * 0.7)
         el.scrollBy({
             left: direction === "left" ? -scrollAmount : scrollAmount,
             behavior: "smooth"
