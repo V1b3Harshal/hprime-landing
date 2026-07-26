@@ -41,7 +41,7 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
         }
         if (item.id) {
             e.preventDefault()
-            document.cookie = "hprime_mode=app; path=/; max-age=31536000"
+            document.cookie = "hprime_mode=app; path=/; max-age=31536000; SameSite=Lax; Secure"
             try {
                 sessionStorage.setItem(
                     "hprime_open_media",

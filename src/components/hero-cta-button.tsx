@@ -3,7 +3,7 @@ import { Button } from "@/components/tailgrids/core/button"
 
 export function HeroCtaButton() {
   const handleLaunch = () => {
-    document.cookie = "hprime_mode=app; path=/; max-age=31536000"
+    document.cookie = "hprime_mode=app; path=/; max-age=31536000; SameSite=Lax; Secure"
     window.location.href = "/?app=true"
   }
 

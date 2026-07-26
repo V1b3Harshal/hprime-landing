@@ -68,7 +68,7 @@ export function HeroSignupForm() {
 
         setError(null)
         setSubmitAttempted(false)
-        document.cookie = "hprime_mode=app; path=/; max-age=31536000"
+        document.cookie = "hprime_mode=app; path=/; max-age=31536000; SameSite=Lax; Secure"
         window.location.href = `/?app=true&email=${encodeURIComponent(email)}`
     }
 
