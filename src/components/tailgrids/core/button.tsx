@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils"
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "danger" | "success" | "ghost"
   size?: "xs" | "sm" | "md" | "lg"
+  radius?: number
+  smoothing?: number
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
