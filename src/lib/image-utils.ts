@@ -1,4 +1,4 @@
-const WORKER_URL = 'https://content-proxy.v1b3-content.workers.dev';
+const WORKER_URL = import.meta.env.PUBLIC_CONTENT_WORKER_URL || 'https://content.hprime.xyz';
 
 /**
  * Generates a safe image URL that bypasses ISP blocking by proxying through the Cloudflare Worker.
