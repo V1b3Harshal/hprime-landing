@@ -68,8 +68,8 @@ export function HeroSignupForm() {
 
         setError(null)
         setSubmitAttempted(false)
-        const APP_URL = (import.meta.env.PUBLIC_APP_URL || "http://localhost:5173").replace(/\/$/, "")
-        window.location.href = `${APP_URL}/signup?email=${encodeURIComponent(email)}`
+        const APP_URL = (import.meta.env.PUBLIC_APP_URL || "/app").replace(/\/$/, "")
+        window.location.href = `${APP_URL}?email=${encodeURIComponent(email)}`
     }
 
     const showError = !!error && (focused || submitAttempted)

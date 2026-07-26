@@ -244,12 +244,12 @@ export function SiteFooter() {
                 </h4>
                 <div className="flex items-center gap-1.5 w-full">
                   <DownloadBadge
-                    href="http://localhost:5173"
+                    href="/app"
                     label="Download Hprime App for Android"
                     icon={<IconAndroid />}
                   />
                   <DownloadBadge
-                    href="http://localhost:5173"
+                    href="/app"
                     label="Download Hprime App for Android TV"
                     icon={<IconAndroidTV />}
                   />

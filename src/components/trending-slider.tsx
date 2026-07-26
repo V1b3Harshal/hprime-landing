@@ -30,7 +30,7 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
     displayRank: number
 }) => {
     const posterUrl = imgPath ? `https://image.tmdb.org/t/p/w342${imgPath}` : ''
-    const appBaseUrl = (import.meta.env.PUBLIC_APP_URL || "http://localhost:5173").replace(/\/$/, "")
+    const appBaseUrl = (import.meta.env.PUBLIC_APP_URL || "/app").replace(/\/$/, "")
     const mediaType = item.media_type || (item.title ? "movie" : "tv")
 
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -49,13 +49,13 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
                     JSON.stringify({ id: String(item.id), type: mediaType })
                 )
             } catch {}
-            window.location.href = appBaseUrl + "/"
+            window.location.href = appBaseUrl
         }
     }
 
     return (
         <a
-            href={appBaseUrl + "/"}
+            href={appBaseUrl}
             className="relative block w-full h-full group select-none overflow-visible font-sans"
             style={{
                 transition: "transform 0.2s ease-in-out",
