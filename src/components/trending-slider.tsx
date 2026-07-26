@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import { cn } from "../lib/utils"
+import { encodeShareToken } from "../lib/obfuscation"
 
 interface SliderItem {
     id: string | number;
@@ -42,19 +43,22 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
         if (item.id) {
             e.preventDefault()
             document.cookie = "hprime_mode=app; path=/; max-age=31536000; SameSite=Lax; Secure"
+            const token = encodeShareToken(Number(item.id), mediaType)
             try {
                 sessionStorage.setItem(
                     "hprime_open_media",
                     JSON.stringify({ id: String(item.id), type: mediaType })
                 )
             } catch {}
-            window.location.href = `/?id=${item.id}&type=${mediaType}`
+            window.location.href = `/?s=${token}`
         }
     }
 
+    const token = encodeShareToken(Number(item.id), mediaType)
+
     return (
         <a
-            href={`/?id=${item.id}&type=${mediaType}`}
+            href={`/?s=${token}`}
             onClick={handleClick}
             className="relative block w-full h-full group select-none overflow-visible font-sans"
             style={{
