@@ -30,7 +30,7 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
     displayRank: number
 }) => {
     const posterUrl = imgPath ? `https://image.tmdb.org/t/p/w342${imgPath}` : ''
-    const appBaseUrl = (import.meta.env.PUBLIC_APP_URL || "/app").replace(/\/$/, "")
+    const appBaseUrl = "/app"
     const mediaType = item.media_type || (item.title ? "movie" : "tv")
 
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {

@@ -2,7 +2,7 @@ import React from "react"
 import { Button } from "@/components/tailgrids/core/button"
 
 export function HeroCtaButton() {
-  const appUrl = import.meta.env.PUBLIC_APP_URL || "/app"
+  const appUrl = "/app"
 
   const handleLaunch = () => {
     window.location.href = appUrl

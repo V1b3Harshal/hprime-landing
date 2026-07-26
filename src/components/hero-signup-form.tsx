@@ -68,7 +68,7 @@ export function HeroSignupForm() {
 
         setError(null)
         setSubmitAttempted(false)
-        const APP_URL = (import.meta.env.PUBLIC_APP_URL || "/app").replace(/\/$/, "")
+        const APP_URL = "/app"
         window.location.href = `${APP_URL}?email=${encodeURIComponent(email)}`
     }
 
