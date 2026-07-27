@@ -14,7 +14,7 @@ import Top10Trending from '@/components/top-10-trending.astro';
     <SiteHeader />
 
     {/* Hero Section with top padding so header never overlaps */}
-    <div class="relative flex flex-col items-center justify-center pt-24 pb-2 overflow-hidden shrink-0">
+    <div class="relative flex flex-col items-center justify-center pt-20 pb-0 overflow-hidden shrink-0">
       {/* Official Background Image & Fading Vignette */}
       <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
         <img
@@ -35,8 +35,8 @@ import Top10Trending from '@/components/top-10-trending.astro';
       <div class="relative z-40 w-full max-w-[950px] mx-auto px-6 text-center flex flex-col items-center justify-center">
         
         {/* Title & Subtitle */}
-        <div class="relative w-full z-50 pointer-events-none flex flex-col items-center justify-center mb-3">
-          <h1 class="text-[2.75rem] font-black leading-[1.1] mb-2 tracking-[-0.04em] max-w-[850px] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">
+        <div class="relative w-full z-50 pointer-events-none flex flex-col items-center justify-center mb-2">
+          <h1 class="text-[2.65rem] font-black leading-[1.08] mb-1.5 tracking-[-0.04em] max-w-[850px] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">
             Your All-in-One Cinema Experience.
           </h1>
           <p class="text-sm font-medium text-zinc-300 max-w-[640px] leading-relaxed tracking-wide drop-shadow-md">
@@ -45,7 +45,7 @@ import Top10Trending from '@/components/top-10-trending.astro';
         </div>
 
         {/* Call to Action */}
-        <div class="relative z-[60] mt-1 scale-90">
+        <div class="relative z-[60] mt-0.5 scale-90">
           <HeroCtaButton client:load />
         </div>
       </div>
@@ -53,7 +53,7 @@ import Top10Trending from '@/components/top-10-trending.astro';
 
     {/* Official Curved Divider Section */}
     <div
-      class="relative overflow-x-hidden w-full z-40 select-none pointer-events-none h-[2rem] shrink-0"
+      class="relative overflow-x-hidden w-full z-40 select-none pointer-events-none h-[1.75rem] shrink-0"
       style="
         box-sizing: border-box;
         color: rgb(255, 255, 255);
@@ -81,8 +81,8 @@ import Top10Trending from '@/components/top-10-trending.astro';
       </div>
     </div>
 
-    {/* Trending Content Row */}
-    <div class="relative z-40 w-full shrink-0 pb-2 overflow-hidden scale-95 origin-bottom">
+    {/* Trending Content Row shifted upwards */}
+    <div class="relative z-40 w-full shrink-0 -mt-6 pb-2 overflow-hidden scale-95 origin-bottom">
       <Top10Trending />
     </div>
   </main>
