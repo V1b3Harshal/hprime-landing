@@ -9,12 +9,16 @@ import { FeaturesSection } from '@/components/features-section';
 <Layout title="HPRIME — OpenGraph Preview" noindex={true}>
   <style is:inline>
     astro-dev-toolbar { display: none !important; }
-    /* Compact section headings for OG 1200x630 canvas */
+    /* Align section headings on OG 1200x630 canvas */
     #trending h2 { 
       font-size: 1.15rem !important; 
       line-height: 1.2 !important; 
       margin-bottom: 0.25rem !important; 
-      padding-left: 1.5rem !important; 
+      padding-left: 2rem !important; 
+      padding-right: 2rem !important;
+      max-width: 80rem !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
       font-weight: 800 !important;
     }
     #features { 
