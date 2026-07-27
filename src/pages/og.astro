@@ -1,6 +1,5 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import SiteHeader from '@/components/site-header.astro';
 import { HeroCtaButton } from '@/components/hero-cta-button';
 import Top10Trending from '@/components/top-10-trending.astro';
 import { FeaturesSection } from '@/components/features-section';
@@ -9,27 +8,19 @@ import { FeaturesSection } from '@/components/features-section';
 <Layout title="HPRIME — OpenGraph Preview" noindex={true}>
   <style is:inline>
     astro-dev-toolbar { display: none !important; }
-    /* Align section headings on OG 1200x630 canvas */
-    #trending h2 { 
+    /* Both headings share identical styling & padding on OG 1200x630 canvas */
+    #trending h2, #features h2 { 
       font-size: 1.15rem !important; 
       line-height: 1.2 !important; 
-      margin-bottom: 0.25rem !important; 
-      padding-left: 2rem !important; 
-      padding-right: 2rem !important;
-      max-width: 80rem !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
+      margin-bottom: 0.35rem !important; 
+      padding-left: 9.25rem !important; 
+      padding-right: 9.25rem !important;
       font-weight: 800 !important;
+      text-align: left !important;
     }
     #features { 
-      padding-top: 0.5rem !important; 
+      padding-top: 0.25rem !important; 
       padding-bottom: 0.5rem !important; 
-    }
-    #features h2 { 
-      font-size: 1.15rem !important; 
-      line-height: 1.2 !important; 
-      margin-bottom: 0.25rem !important; 
-      font-weight: 800 !important;
     }
     #features > div > div > p { 
       font-size: 0.75rem !important; 
@@ -39,13 +30,20 @@ import { FeaturesSection } from '@/components/features-section';
   </style>
   <main class="w-[1200px] h-[630px] overflow-hidden bg-black selection:bg-red-500/30 relative flex flex-col justify-between select-none">
     
-    {/* Original Site Header with Authentic Button */}
-    <div class="relative w-full z-50 shrink-0">
-      <SiteHeader />
-    </div>
+    {/* Compact Header aligned 1:1 with trending card section padding (px-[9.25rem]) */}
+    <header class="relative z-50 w-full h-12 px-[9.25rem] pt-5 flex justify-between items-center shrink-0">
+      <img src="/logo3.svg" alt="HPrime Logo" class="h-6 w-auto object-contain brightness-200" />
+      <a href="/?app=true" class="bg-[#E50914] text-white py-1.5 px-4 rounded-full font-bold text-xs shadow-md shadow-[#E50914]/30 flex items-center gap-1.5 hover:bg-[#b20710] transition-colors">
+        <span>Launch App</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </header>
 
     {/* Hero Section */}
-    <div class="relative flex flex-col items-center justify-center pt-16 pb-0 overflow-hidden shrink-0">
+    <div class="relative flex flex-col items-center justify-center pt-12 pb-0 overflow-hidden shrink-0">
       {/* Background Image & Vignette */}
       <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
         <img
@@ -72,8 +70,8 @@ import { FeaturesSection } from '@/components/features-section';
           </p>
         </div>
 
-        {/* Original Call to Action Button */}
-        <div class="relative z-[60] mt-0.5 scale-80 origin-center">
+        {/* Call to Action Button */}
+        <div class="relative z-[60] mt-0.5 scale-75 origin-center">
           <HeroCtaButton client:load />
         </div>
       </div>
@@ -106,14 +104,14 @@ import { FeaturesSection } from '@/components/features-section';
       </div>
     </div>
 
-    {/* Top 10 Trending Slider with Compact Heading */}
-    <div class="relative z-40 w-full shrink-0 -mt-4 pb-0 overflow-hidden scale-90 origin-top">
-      <Top10Trending />
-    </div>
-
-    {/* Feature Section with Compact Heading & Cards Peeking */}
-    <div class="relative z-40 w-full shrink-0 -mt-12 scale-85 origin-top opacity-95 overflow-hidden pointer-events-none px-6">
-      <FeaturesSection client:load />
+    {/* Unified Scaled Container for Trending & Features to guarantee 100% pixel-perfect horizontal alignment */}
+    <div class="relative z-40 w-full shrink-0 -mt-5 scale-[0.87] origin-top flex flex-col justify-start">
+      <div class="w-full">
+        <Top10Trending />
+      </div>
+      <div class="-mt-14 w-full opacity-95 pointer-events-none">
+        <FeaturesSection client:load />
+      </div>
     </div>
   </main>
 </Layout>
