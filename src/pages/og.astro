@@ -6,6 +6,9 @@ import Top10Trending from '@/components/top-10-trending.astro';
 ---
 
 <Layout title="HPRIME — OpenGraph Preview" noindex={true}>
+  <style is:inline>
+    astro-dev-toolbar { display: none !important; }
+  </style>
   <main class="w-[1200px] h-[630px] overflow-hidden bg-black selection:bg-red-500/30 relative flex flex-col justify-between select-none">
     {/* Header */}
     <SiteHeader />

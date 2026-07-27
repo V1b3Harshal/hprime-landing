@@ -9,6 +9,9 @@ export default defineConfig({
   site: 'https://hprime.xyz',
   integrations: [react()],
 
+  devToolbar: {
+    enabled: false,
+  },
   server: {
     port: 4501,
   },
