@@ -1,116 +1,53 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import SiteHeader from '@/components/site-header.astro';
 import { HeroCtaButton } from '@/components/hero-cta-button';
-import Top10Trending from '@/components/top-10-trending.astro';
-import { FeaturesSection } from '@/components/features-section';
 ---
 
-<Layout title="HPRIME — OpenGraph Preview" noindex={true}>
+<Layout title="HPRIME — Stream 4K Movies, Trending TV Shows & Cinema Hub" noindex={true}>
   <style is:inline>
     astro-dev-toolbar { display: none !important; }
-    /* Both headings share identical styling & padding on OG 1200x630 canvas */
-    #trending h2, #features h2 { 
-      font-size: 1.15rem !important; 
-      line-height: 1.2 !important; 
-      margin-bottom: 0.35rem !important; 
-      padding-left: 9.25rem !important; 
-      padding-right: 9.25rem !important;
-      font-weight: 800 !important;
-      text-align: left !important;
-    }
-    #features { 
-      padding-top: 0.25rem !important; 
-      padding-bottom: 0.5rem !important; 
-    }
-    #features > div > div > p { 
-      font-size: 0.75rem !important; 
-      margin-bottom: 0.5rem !important; 
-      display: block !important;
-    }
   </style>
-  <main class="w-[1200px] h-[630px] overflow-hidden bg-black selection:bg-red-500/30 relative flex flex-col justify-between select-none">
-    
-    {/* Compact Header aligned 1:1 with trending card section padding (px-[9.25rem]) */}
-    <header class="relative z-50 w-full h-12 px-[9.25rem] pt-5 flex justify-between items-center shrink-0">
-      <img src="/logo3.svg" alt="HPrime Logo" class="h-6 w-auto object-contain brightness-200" />
-      <a href="/?app=true" class="bg-[#E50914] text-white py-1.5 px-4 rounded-full font-bold text-xs shadow-md shadow-[#E50914]/30 flex items-center gap-1.5 hover:bg-[#b20710] transition-colors">
-        <span>Launch App</span>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </a>
-    </header>
+  <main class="w-[1200px] h-[630px] overflow-hidden bg-black relative flex flex-col justify-between items-center selection:bg-red-500/30 select-none">
+    {/* Navigation */}
+    <SiteHeader />
 
     {/* Hero Section */}
-    <div class="relative flex flex-col items-center justify-center pt-12 pb-0 overflow-hidden shrink-0">
-      {/* Background Image & Vignette */}
+    <div class="relative w-full h-full flex flex-col items-center justify-center overflow-hidden">
+      {/* Official Background Image & Fading Vignette */}
       <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
         <img
           src="/hero-bg.jpg"
           alt="HPrime Cinema Background"
-          class="w-full h-full object-cover scale-105 pointer-events-none select-none opacity-90"
+          class="w-full h-full object-cover scale-105 pointer-events-none select-none"
         />
+        {/* Authentic 7deg Gradient Overlay */}
         <div 
           class="absolute inset-0"
-          style="background: linear-gradient(7deg, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0.82) 40%, rgba(0, 0, 0, 0.6) 100%);"
+          style="background: linear-gradient(7deg, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0.847) 17.25%, rgba(0, 0, 0, 0.835) 24.5%, rgba(0, 0, 0, 0.82) 31.75%, rgba(0, 0, 0, 0.796) 39%, rgba(0, 0, 0, 0.765) 46.25%, rgba(0, 0, 0, 0.725) 53.5%, rgba(0, 0, 0, 0.686) 60.75%, rgba(0, 0, 0, 0.655) 68%, rgba(0, 0, 0, 0.63) 75.25%, rgba(0, 0, 0, 0.616) 82.5%, rgba(0, 0, 0, 0.604) 89.75%, rgba(0, 0, 0, 0.6) 97%);"
         ></div>
-        <div class="absolute top-0 left-0 w-full h-[12vh] bg-gradient-to-b from-black to-transparent"></div>
-        <div class="absolute bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-black to-transparent"></div>
+        {/* Soft edge-blends */}
+        <div class="absolute top-0 left-0 w-full h-[15vh] bg-gradient-to-b from-black to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-full h-[25vh] bg-gradient-to-t from-black to-transparent"></div>
       </div>
 
       {/* Brand Hero Content Container */}
-      <div class="relative z-40 w-full max-w-[880px] mx-auto px-6 text-center flex flex-col items-center justify-center">
-        <div class="relative w-full z-50 pointer-events-none flex flex-col items-center justify-center mb-1.5">
-          <h1 class="text-[2.15rem] font-black leading-[1.08] mb-1 tracking-[-0.04em] max-w-[800px] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+      <div class="relative z-40 w-full max-w-[978px] mx-auto px-6 text-center flex flex-col items-center justify-center my-auto pt-16">
+        
+        {/* Title & Subtitle */}
+        <div class="relative w-full z-50 pointer-events-none flex flex-col items-center justify-center mb-6">
+          <h1 class="text-[3.6rem] font-black leading-[1.08] mb-4 tracking-[-0.04em] max-w-[850px] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">
             Your All-in-One Cinema Experience.
           </h1>
-          <p class="text-xs font-medium text-zinc-300 max-w-[560px] leading-relaxed tracking-wide drop-shadow-md">
+          <p class="text-lg font-medium text-zinc-300 max-w-[680px] leading-relaxed tracking-wide drop-shadow-md">
             Discover trending series, global blockbusters, and hidden gems. Track, explore, and experience cinema like never before.
           </p>
         </div>
 
-        {/* Call to Action Button */}
-        <div class="relative z-[60] mt-0.5 scale-75 origin-center">
+        {/* 1-Click Launch Call to Action */}
+        <div class="relative z-[60] w-full mt-2">
           <HeroCtaButton client:load />
         </div>
-      </div>
-    </div>
-
-    {/* Curved Divider Line */}
-    <div
-      class="relative overflow-x-hidden w-full z-40 select-none pointer-events-none h-[1.25rem] shrink-0 -mt-1"
-      style="box-sizing: border-box; color: rgb(255, 255, 255);"
-    >
-      <div style="box-sizing: border-box;">
-        <div
-          class="absolute w-[150%] left-[-25%] top-0 h-full border-t-[2.5px] border-transparent bg-black"
-          style="
-            border-top-left-radius: 50% 100%;
-            border-top-right-radius: 50% 100%;
-            background-clip: padding-box;
-            background-image: radial-gradient(50% 500% at 50% -420%, rgba(64, 97, 231, 0.4) 80%, rgb(0, 0, 0) 100%);
-          "
-        >
-          <div
-            class="absolute inset-x-0 top-[-2.5px] bottom-0 z-[-1]"
-            style="
-              background: linear-gradient(to right, rgba(33, 13, 22, 0) 10%, rgb(184, 40, 105) 40%, rgb(229, 9, 20) 50%, rgb(184, 40, 105) 60%, rgba(33, 13, 22, 0) 90%);
-              border-top-left-radius: 50% 100%;
-              border-top-right-radius: 50% 100%;
-            "
-          ></div>
-        </div>
-      </div>
-    </div>
-
-    {/* Unified Scaled Container for Trending & Features to guarantee 100% pixel-perfect horizontal alignment */}
-    <div class="relative z-40 w-full shrink-0 -mt-5 scale-[0.87] origin-top flex flex-col justify-start">
-      <div class="w-full">
-        <Top10Trending />
-      </div>
-      <div class="-mt-14 w-full opacity-95 pointer-events-none">
-        <FeaturesSection client:load />
       </div>
     </div>
   </main>
