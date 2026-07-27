@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import SiteHeader from '@/components/site-header.astro';
 import { HeroCtaButton } from '@/components/hero-cta-button';
 import Top10Trending from '@/components/top-10-trending.astro';
 import { FeaturesSection } from '@/components/features-section';
@@ -8,27 +9,39 @@ import { FeaturesSection } from '@/components/features-section';
 <Layout title="HPRIME — OpenGraph Preview" noindex={true}>
   <style is:inline>
     astro-dev-toolbar { display: none !important; }
-    /* Hide section headings on OG page to maximize card visibility */
-    #trending h2 { display: none !important; }
-    #features h2, #features > div > div > p { display: none !important; }
-    #features { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; }
+    /* Compact section headings for OG 1200x630 canvas */
+    #trending h2 { 
+      font-size: 1.15rem !important; 
+      line-height: 1.2 !important; 
+      margin-bottom: 0.25rem !important; 
+      padding-left: 1.5rem !important; 
+      font-weight: 800 !important;
+    }
+    #features { 
+      padding-top: 0.5rem !important; 
+      padding-bottom: 0.5rem !important; 
+    }
+    #features h2 { 
+      font-size: 1.15rem !important; 
+      line-height: 1.2 !important; 
+      margin-bottom: 0.25rem !important; 
+      font-weight: 800 !important;
+    }
+    #features > div > div > p { 
+      font-size: 0.75rem !important; 
+      margin-bottom: 0.5rem !important; 
+      display: block !important;
+    }
   </style>
   <main class="w-[1200px] h-[630px] overflow-hidden bg-black selection:bg-red-500/30 relative flex flex-col justify-between select-none">
     
-    {/* Compact Custom Header */}
-    <header class="relative z-50 w-full h-12 px-12 pt-4 flex justify-between items-center shrink-0">
-      <img src="/logo3.svg" alt="HPrime Logo" class="h-7 w-auto object-contain brightness-200" />
-      <a href="/?app=true" class="bg-[#E50914] text-white py-1.5 px-4 rounded-full font-bold text-xs shadow-md shadow-[#E50914]/30 flex items-center gap-1.5">
-        <span>Launch App</span>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </a>
-    </header>
+    {/* Original Site Header with Authentic Button */}
+    <div class="relative w-full z-50 shrink-0">
+      <SiteHeader />
+    </div>
 
-    {/* Compact Hero Section */}
-    <div class="relative flex flex-col items-center justify-center pt-2 pb-1 overflow-hidden shrink-0">
+    {/* Hero Section */}
+    <div class="relative flex flex-col items-center justify-center pt-16 pb-0 overflow-hidden shrink-0">
       {/* Background Image & Vignette */}
       <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
         <img
@@ -40,22 +53,23 @@ import { FeaturesSection } from '@/components/features-section';
           class="absolute inset-0"
           style="background: linear-gradient(7deg, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0.82) 40%, rgba(0, 0, 0, 0.6) 100%);"
         ></div>
-        <div class="absolute top-0 left-0 w-full h-[10vh] bg-gradient-to-b from-black to-transparent"></div>
+        <div class="absolute top-0 left-0 w-full h-[12vh] bg-gradient-to-b from-black to-transparent"></div>
         <div class="absolute bottom-0 left-0 w-full h-[20vh] bg-gradient-to-t from-black to-transparent"></div>
       </div>
 
-      {/* Brand Hero Content */}
-      <div class="relative z-40 w-full max-w-[850px] mx-auto px-6 text-center flex flex-col items-center justify-center">
-        <div class="relative w-full z-50 pointer-events-none flex flex-col items-center justify-center mb-1">
-          <h1 class="text-[2.05rem] font-black leading-[1.08] mb-1 tracking-[-0.04em] max-w-[780px] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+      {/* Brand Hero Content Container */}
+      <div class="relative z-40 w-full max-w-[880px] mx-auto px-6 text-center flex flex-col items-center justify-center">
+        <div class="relative w-full z-50 pointer-events-none flex flex-col items-center justify-center mb-1.5">
+          <h1 class="text-[2.15rem] font-black leading-[1.08] mb-1 tracking-[-0.04em] max-w-[800px] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]">
             Your All-in-One Cinema Experience.
           </h1>
-          <p class="text-[11px] font-medium text-zinc-300 max-w-[540px] leading-relaxed tracking-wide drop-shadow-md">
+          <p class="text-xs font-medium text-zinc-300 max-w-[560px] leading-relaxed tracking-wide drop-shadow-md">
             Discover trending series, global blockbusters, and hidden gems. Track, explore, and experience cinema like never before.
           </p>
         </div>
 
-        <div class="relative z-[60] mt-0.5 scale-75 origin-center">
+        {/* Original Call to Action Button */}
+        <div class="relative z-[60] mt-0.5 scale-80 origin-center">
           <HeroCtaButton client:load />
         </div>
       </div>
@@ -88,13 +102,13 @@ import { FeaturesSection } from '@/components/features-section';
       </div>
     </div>
 
-    {/* Trending Movies Slider (No Heading Text) */}
-    <div class="relative z-40 w-full shrink-0 -mt-8 pb-0 overflow-hidden scale-85 origin-top">
+    {/* Top 10 Trending Slider with Compact Heading */}
+    <div class="relative z-40 w-full shrink-0 -mt-4 pb-0 overflow-hidden scale-90 origin-top">
       <Top10Trending />
     </div>
 
-    {/* Feature Cards Grid (No Heading Text) */}
-    <div class="relative z-40 w-full shrink-0 -mt-16 scale-85 origin-top opacity-95 overflow-hidden pointer-events-none px-6">
+    {/* Feature Section with Compact Heading & Cards Peeking */}
+    <div class="relative z-40 w-full shrink-0 -mt-12 scale-85 origin-top opacity-95 overflow-hidden pointer-events-none px-6">
       <FeaturesSection client:load />
     </div>
   </main>
