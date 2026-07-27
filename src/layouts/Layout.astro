@@ -4,11 +4,13 @@ import '@/styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const { 
   title = "HPRIME — Stream 4K Movies, Trending TV Shows & Cinema Hub", 
-  description = "Discover trending movies, top-rated TV series, cast details, IMDb & TMDB ratings, and watch 4K trailers on HPRIME. Track your personal watchlist on any device." 
+  description = "Discover trending movies, top-rated TV series, cast details, IMDb & TMDB ratings, and watch 4K trailers on HPRIME. Track your personal watchlist on any device.",
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, "https://hprime.xyz").toString();
@@ -19,8 +21,7 @@ const ogImageUrl = "https://hprime.xyz/opengraph-image.png";
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="alternate icon" type="image/png" href="/logo-512.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/logo-512.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -32,7 +33,7 @@ const ogImageUrl = "https://hprime.xyz/opengraph-image.png";
     <meta name="description" content={description} />
     <meta name="keywords" content="HPRIME, cinema platform, 4K movies, trending TV shows, IMDb ratings, TMDB database, movie trailers, watchlist tracker, cinema app, movie discovery" />
     <meta name="author" content="HPRIME Cinema Platform" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Mobile & PWA Application Meta Tags -->

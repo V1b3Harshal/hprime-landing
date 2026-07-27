@@ -1,0 +1,86 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import SiteHeader from '@/components/site-header.astro';
+import { HeroCtaButton } from '@/components/hero-cta-button';
+import Top10Trending from '@/components/top-10-trending.astro';
+---
+
+<Layout title="HPRIME — OpenGraph Preview" noindex={true}>
+  <main class="w-[1200px] h-[630px] overflow-hidden bg-black selection:bg-red-500/30 relative flex flex-col justify-between select-none">
+    {/* Header */}
+    <SiteHeader />
+
+    {/* Hero Section with top padding so header never overlaps */}
+    <div class="relative flex flex-col items-center justify-center pt-24 pb-2 overflow-hidden shrink-0">
+      {/* Official Background Image & Fading Vignette */}
+      <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+        <img
+          src="/hero-bg.jpg"
+          alt="HPrime Cinema Background"
+          class="w-full h-full object-cover scale-105 pointer-events-none select-none"
+        />
+        {/* Authentic 7deg Gradient Overlay */}
+        <div 
+          class="absolute inset-0"
+          style="background: linear-gradient(7deg, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0.847) 17.25%, rgba(0, 0, 0, 0.835) 24.5%, rgba(0, 0, 0, 0.82) 31.75%, rgba(0, 0, 0, 0.796) 39%, rgba(0, 0, 0, 0.765) 46.25%, rgba(0, 0, 0, 0.725) 53.5%, rgba(0, 0, 0, 0.686) 60.75%, rgba(0, 0, 0, 0.655) 68%, rgba(0, 0, 0, 0.63) 75.25%, rgba(0, 0, 0, 0.616) 82.5%, rgba(0, 0, 0, 0.604) 89.75%, rgba(0, 0, 0, 0.6) 97%);"
+        ></div>
+        <div class="absolute top-0 left-0 w-full h-[15vh] bg-gradient-to-b from-black to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-full h-[25vh] bg-gradient-to-t from-black to-transparent"></div>
+      </div>
+
+      {/* Brand Hero Content Container */}
+      <div class="relative z-40 w-full max-w-[950px] mx-auto px-6 text-center flex flex-col items-center justify-center">
+        
+        {/* Title & Subtitle */}
+        <div class="relative w-full z-50 pointer-events-none flex flex-col items-center justify-center mb-3">
+          <h1 class="text-[2.75rem] font-black leading-[1.1] mb-2 tracking-[-0.04em] max-w-[850px] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]">
+            Your All-in-One Cinema Experience.
+          </h1>
+          <p class="text-sm font-medium text-zinc-300 max-w-[640px] leading-relaxed tracking-wide drop-shadow-md">
+            Discover trending series, global blockbusters, and hidden gems. Track, explore, and experience cinema like never before.
+          </p>
+        </div>
+
+        {/* Call to Action */}
+        <div class="relative z-[60] mt-1 scale-90">
+          <HeroCtaButton client:load />
+        </div>
+      </div>
+    </div>
+
+    {/* Official Curved Divider Section */}
+    <div
+      class="relative overflow-x-hidden w-full z-40 select-none pointer-events-none h-[2rem] shrink-0"
+      style="
+        box-sizing: border-box;
+        color: rgb(255, 255, 255);
+      "
+    >
+      <div style="box-sizing: border-box;">
+        <div
+          class="absolute w-[150%] left-[-25%] top-0 h-full border-t-[3px] border-transparent bg-black"
+          style="
+            border-top-left-radius: 50% 100%;
+            border-top-right-radius: 50% 100%;
+            background-clip: padding-box;
+            background-image: radial-gradient(50% 500% at 50% -420%, rgba(64, 97, 231, 0.4) 80%, rgb(0, 0, 0) 100%);
+          "
+        >
+          <div
+            class="absolute inset-x-0 top-[-3px] bottom-0 z-[-1]"
+            style="
+              background: linear-gradient(to right, rgba(33, 13, 22, 0) 10%, rgb(184, 40, 105) 40%, rgb(229, 9, 20) 50%, rgb(184, 40, 105) 60%, rgba(33, 13, 22, 0) 90%);
+              border-top-left-radius: 50% 100%;
+              border-top-right-radius: 50% 100%;
+            "
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    {/* Trending Content Row */}
+    <div class="relative z-40 w-full shrink-0 pb-2 overflow-hidden scale-95 origin-bottom">
+      <Top10Trending />
+    </div>
+  </main>
+</Layout>
