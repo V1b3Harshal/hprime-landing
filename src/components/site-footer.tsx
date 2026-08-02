@@ -253,33 +253,62 @@ export function SiteFooter() {
                 </ul>
               </div>
 
-              {/* Column 3: Daily Release Downloads */}
-              <div className="col-span-2 md:col-span-3 flex flex-col gap-4 font-sans">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-white text-sm font-semibold tracking-wider font-sans uppercase">
-                    Daily Build Downloads
-                  </h4>
-                  <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-bold uppercase tracking-wider">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Live
-                  </span>
-                </div>
-                <div className="flex flex-col gap-2.5 w-full">
-                  <DownloadBadge
-                    href="/HPRIME-Stream-v1.0.apk"
-                    title="Android Phone APK"
-                    sublabel="6.6 MB · Direct Release Build"
-                    version="v1.0.1"
-                    icon={<IconAndroid />}
-                  />
-                  <DownloadBadge
-                    href="/hprime-tv-latest.apk"
-                    title="Android TV APK"
-                    sublabel="Optimized for TV Remote"
-                    version="v1.0.1"
-                    icon={<IconAndroidTV />}
-                  />
-                </div>
+              {/* Column 3: Downloads */}
+              <div className="col-span-1 md:col-span-3 flex flex-col gap-4 font-sans">
+                <h4 className="text-white text-sm font-semibold tracking-wider font-sans uppercase">
+                  Downloads
+                </h4>
+                <ul className="flex flex-col gap-3 font-sans">
+                  <li>
+                    <a
+                      href="/HPRIME-Stream-v1.0.apk"
+                      download
+                      className="text-zinc-400 hover:text-white text-sm transition-colors font-medium flex items-center justify-between font-sans group"
+                    >
+                      <span className="flex items-center gap-2">
+                        <IconAndroid />
+                        <span>Android Phone APK</span>
+                      </span>
+                      <span className="text-[10px] bg-red-500/20 text-red-400 border border-red-500/30 px-1.5 py-0.5 rounded font-bold">
+                        v1.0.1
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/hprime-tv-latest.apk"
+                      download
+                      className="text-zinc-400 hover:text-white text-sm transition-colors font-medium flex items-center justify-between font-sans group"
+                    >
+                      <span className="flex items-center gap-2">
+                        <IconAndroidTV />
+                        <span>Android TV APK</span>
+                      </span>
+                      <span className="text-[10px] bg-red-500/20 text-red-400 border border-red-500/30 px-1.5 py-0.5 rounded font-bold">
+                        v1.0.1
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://api.hprime.xyz/v1/app/download/bundle"
+                      download
+                      className="text-zinc-400 hover:text-white text-sm transition-colors font-medium flex items-center justify-between font-sans group"
+                    >
+                      <span className="flex items-center gap-2">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" className="text-zinc-400">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>OTA Web Bundle</span>
+                      </span>
+                      <span className="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded font-bold">
+                        ZIP
+                      </span>
+                    </a>
+                  </li>
+                </ul>
               </div>
 
             </div>
