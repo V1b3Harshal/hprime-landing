@@ -106,13 +106,15 @@ function SocialLink({ href, label, icon }: SocialLinkProps) {
 
 interface DownloadBadgeProps {
   href: string
-  label: string
+  title: string
+  sublabel: string
+  version?: string
   icon: React.ReactNode
 }
 
-function DownloadBadge({ href, label, icon }: DownloadBadgeProps) {
+function DownloadBadge({ href, title, sublabel, version, icon }: DownloadBadgeProps) {
   return (
-    <div className="relative inline-block">
+    <div className="relative inline-block w-full">
       {/* Extended Borders */}
       <div className="absolute -inset-y-2.5 -left-px w-px bg-zinc-700/60 pointer-events-none" />
       <div className="absolute -inset-y-2.5 -right-px w-px bg-zinc-700/60 pointer-events-none" />
@@ -121,10 +123,24 @@ function DownloadBadge({ href, label, icon }: DownloadBadgeProps) {
 
       <a
         href={href}
-        className="relative z-10 h-11 w-11 flex items-center justify-center bg-zinc-950/80 text-white cursor-pointer outline-none rounded-none"
-        aria-label={label}
+        download
+        className="relative z-10 p-2.5 flex items-center gap-3 bg-zinc-950/90 hover:bg-zinc-900 text-white cursor-pointer outline-none rounded-none border border-white/10 hover:border-red-500/40 transition-all duration-200 group shadow-md"
+        title={`Download ${title}`}
       >
-        {icon}
+        <div className="p-2 rounded bg-zinc-900 group-hover:bg-red-600 text-white transition-colors shrink-0">
+          {icon}
+        </div>
+        <div className="flex flex-col text-left overflow-hidden">
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs font-extrabold text-white tracking-wide truncate">{title}</span>
+            {version && (
+              <span className="px-1.5 py-0.5 bg-red-500/20 border border-red-500/30 text-red-400 text-[9px] font-black uppercase rounded shrink-0">
+                {version}
+              </span>
+            )}
+          </div>
+          <span className="text-[10px] text-zinc-400 font-sans truncate">{sublabel}</span>
+        </div>
       </a>
     </div>
   )
@@ -237,20 +253,30 @@ export function SiteFooter() {
                 </ul>
               </div>
 
-              {/* Column 3: Downloads */}
-              <div className="col-span-1 md:col-span-3 flex flex-col gap-4 font-sans">
-                <h4 className="text-white text-sm font-semibold tracking-wider font-sans uppercase">
-                  Downloads
-                </h4>
-                <div className="flex items-center gap-1.5 w-full">
+              {/* Column 3: Daily Release Downloads */}
+              <div className="col-span-2 md:col-span-3 flex flex-col gap-4 font-sans">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-white text-sm font-semibold tracking-wider font-sans uppercase">
+                    Daily Build Downloads
+                  </h4>
+                  <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-bold uppercase tracking-wider">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Live
+                  </span>
+                </div>
+                <div className="flex flex-col gap-2.5 w-full">
                   <DownloadBadge
-                    href="/app"
-                    label="Download Hprime App for Android"
+                    href="/HPRIME-Stream-v1.0.apk"
+                    title="Android Phone APK"
+                    sublabel="6.6 MB · Direct Release Build"
+                    version="v1.0.1"
                     icon={<IconAndroid />}
                   />
                   <DownloadBadge
-                    href="/app"
-                    label="Download Hprime App for Android TV"
+                    href="/hprime-tv-latest.apk"
+                    title="Android TV APK"
+                    sublabel="Optimized for TV Remote"
+                    version="v1.0.1"
                     icon={<IconAndroidTV />}
                   />
                 </div>
