@@ -28,11 +28,10 @@ const APP_URL = "/app";
             </a>
         </div>
 
-        {/* Action Button: Launch App */}
+        {/* Action Button: Download App */}
         <div class="transition-opacity duration-700 lg:-translate-x-[2px]">
             <a 
-                href="/?app=true" 
-                onclick="document.cookie='hprime_mode=app; path=/; max-age=31536000; SameSite=Lax; Secure'"
+                href="#download" 
                 class="block hover:drop-shadow-[0_0_12px_rgba(229,9,20,0.4)] transition-all duration-300"
             >
                 <Button
@@ -42,7 +41,7 @@ const APP_URL = "/app";
                     smoothing={0.85}
                     className="bg-[#E50914] text-white hover:bg-[#b20710] py-2 md:py-2.5 px-5 md:px-6 font-bold text-xs md:text-sm tracking-wide transition-all duration-300 ease-out group shadow-lg shadow-[#E50914]/30"
                 >
-                    <span>Launch App</span>
+                    <span>Download App</span>
                     <svg 
                         xmlns="http://www.w3.org/2000/svg" 
                         viewBox="0 0 24 24" 
@@ -53,8 +52,9 @@ const APP_URL = "/app";
                         stroke-linejoin="round" 
                         class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                     >
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
                     </svg>
                 </Button>
             </a>

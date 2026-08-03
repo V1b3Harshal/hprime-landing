@@ -3,13 +3,17 @@ import { Button } from "@/components/tailgrids/core/button"
 
 export function HeroCtaButton() {
   const handleLaunch = () => {
-    document.cookie = "hprime_mode=app; path=/; max-age=31536000; SameSite=Lax; Secure"
-    window.location.href = "/?app=true"
+    const downloadEl = document.getElementById("download")
+    if (downloadEl) {
+      downloadEl.scrollIntoView({ behavior: "smooth" })
+    } else {
+      window.location.href = "/HPRIME-Stream-v1.0.apk"
+    }
   }
 
   return (
     <div className="flex flex-col items-center gap-4 text-center mt-4">
-      {/* Clean Stream Now Button */}
+      {/* Clean Download App Button */}
       <Button
         onClick={handleLaunch}
         variant="primary"
@@ -17,22 +21,21 @@ export function HeroCtaButton() {
         smoothing={0.85}
         className="bg-[#E50914] hover:bg-[#b20710] text-white font-bold text-base md:text-lg px-8 py-3.5 tracking-wide transition-all duration-300 ease-out group flex items-center justify-center gap-3 shadow-lg shadow-[#E50914]/20"
       >
-        <span>Stream Now</span>
+        <span>Download App</span>
         <svg
-          width="12"
-          height="12"
+          width="14"
+          height="14"
           viewBox="0 0 24 24"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5"
         >
-          <path
-            d="M9 18L15 12L9 6"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
       </Button>
 

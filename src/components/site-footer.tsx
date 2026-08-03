@@ -254,7 +254,7 @@ export function SiteFooter() {
               </div>
 
               {/* Column 3: Downloads */}
-              <div className="col-span-1 md:col-span-3 flex flex-col gap-4 font-sans">
+              <div id="download" className="col-span-1 md:col-span-3 flex flex-col gap-4 font-sans scroll-mt-24">
                 <h4 className="text-white text-sm font-semibold tracking-wider font-sans uppercase">
                   Downloads
                 </h4>
