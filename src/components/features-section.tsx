@@ -65,7 +65,7 @@ const features: FeatureType[] = [
   {
     title: "Rich Cinematic Data",
     icon: <FilmIcon />,
-    description: "Access detailed cast filmographies, high-resolution backdrops, trailers, streaming links, and deep plot breakdowns tailored for power users.",
+    description: "Access detailed cast filmographies, high-resolution backdrops, 4K trailers, release platform guides, and deep plot breakdowns tailored for movie enthusiasts.",
     gradient: "bg-[radial-gradient(50%_80%_at_25%_0%,rgba(245,158,11,0.12),transparent)]",
     badgeStyle: "border-amber-500/20 bg-amber-500/10 text-amber-400 [&_svg]:text-amber-400",
     decorColor: "stroke-amber-500/40 text-amber-500/40",
