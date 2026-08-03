@@ -31,40 +31,10 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
     displayRank: number
 }) => {
     const posterUrl = imgPath ? `https://image.tmdb.org/t/p/w342${imgPath}` : ''
-    const mediaType = item.media_type || (item.title ? "movie" : "tv")
-
-    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-        // Block if user was drag-scrolling
-        const target = e.currentTarget as HTMLElement
-        if (target.dataset.wasDragging === "true") {
-            e.preventDefault()
-            return
-        }
-        if (item.id) {
-            e.preventDefault()
-            document.cookie = "hprime_mode=app; path=/; max-age=31536000; SameSite=Lax; Secure"
-            const token = encodeShareToken(Number(item.id), mediaType)
-            try {
-                sessionStorage.setItem(
-                    "hprime_open_media",
-                    JSON.stringify({ id: String(item.id), type: mediaType })
-                )
-            } catch {}
-            window.location.href = `/?s=${token}`
-        }
-    }
-
-    const token = encodeShareToken(Number(item.id), mediaType)
 
     return (
-        <a
-            href={`/?s=${token}`}
-            onClick={handleClick}
+        <div
             className="relative block w-full h-full group select-none overflow-visible font-sans"
-            style={{
-                transition: "transform 0.2s ease-in-out",
-                cursor: "pointer",
-            }}
         >
             {/* Movie Poster Thumbnail with fluid SVG Figma Squircle clipping */}
             <div className="relative z-10 w-full h-full font-sans">
@@ -172,7 +142,7 @@ const MovieCard = ({ item, index, imgPath, title, displayRank }: {
                     {displayRank}
                 </text>
             </svg>
-        </a>
+        </div>
     )
 }
 

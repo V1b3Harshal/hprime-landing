@@ -68,8 +68,12 @@ export function HeroSignupForm() {
 
         setError(null)
         setSubmitAttempted(false)
-        document.cookie = "hprime_mode=app; path=/; max-age=31536000; SameSite=Lax; Secure"
-        window.location.href = `/?app=true&email=${encodeURIComponent(email)}`
+        const downloadEl = document.getElementById("download")
+        if (downloadEl) {
+            downloadEl.scrollIntoView({ behavior: "smooth" })
+        } else {
+            window.location.href = "/HPRIME-Stream-v1.0.apk"
+        }
     }
 
     const showError = !!error && (focused || submitAttempted)

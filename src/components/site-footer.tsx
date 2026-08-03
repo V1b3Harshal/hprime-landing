@@ -256,7 +256,7 @@ export function SiteFooter() {
               {/* Column 3: Downloads */}
               <div id="download" className="col-span-1 md:col-span-3 flex flex-col gap-4 font-sans scroll-mt-24">
                 <h4 className="text-white text-sm font-semibold tracking-wider font-sans uppercase">
-                  Downloads
+                  Download
                 </h4>
                 <ul className="flex flex-col gap-3 font-sans">
                   <li>
@@ -267,44 +267,10 @@ export function SiteFooter() {
                     >
                       <span className="flex items-center gap-2">
                         <IconAndroid />
-                        <span>Android Phone APK</span>
+                        <span>HPRIME for Android</span>
                       </span>
                       <span className="text-[10px] bg-red-500/20 text-red-400 border border-red-500/30 px-1.5 py-0.5 rounded font-bold">
                         v1.0.1
-                      </span>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/hprime-tv-latest.apk"
-                      download
-                      className="text-zinc-400 hover:text-white text-sm transition-colors font-medium flex items-center justify-between font-sans group"
-                    >
-                      <span className="flex items-center gap-2">
-                        <IconAndroidTV />
-                        <span>Android TV APK</span>
-                      </span>
-                      <span className="text-[10px] bg-red-500/20 text-red-400 border border-red-500/30 px-1.5 py-0.5 rounded font-bold">
-                        v1.0.1
-                      </span>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://api.hprime.xyz/v1/app/download/bundle"
-                      download
-                      className="text-zinc-400 hover:text-white text-sm transition-colors font-medium flex items-center justify-between font-sans group"
-                    >
-                      <span className="flex items-center gap-2">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" className="text-zinc-400">
-                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                          <polyline points="7 10 12 15 17 10" />
-                          <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                        <span>OTA Web Bundle</span>
-                      </span>
-                      <span className="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded font-bold">
-                        ZIP
                       </span>
                     </a>
                   </li>
